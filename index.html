@@ -161,6 +161,24 @@ button{font:inherit;cursor:pointer}
 @media(max-width:640px){.pie-stage{height:292px}.pie-label{font-size:12.5px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#pieCanvas,.pie-label{transition:none}}
 
+/* monthly 3D pillow donuts (journal) — same texture recipe as overview */
+.monthly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+@media(max-width:900px){.monthly-grid{grid-template-columns:1fr}}
+.month-cell{border:1px solid var(--line2);border-radius:12px;padding:14px 14px 12px;background:#FCFBF8}
+.month-stage{position:relative;height:238px;border-radius:12px;background:radial-gradient(ellipse at 50% 36%,#FFFFFF 0,#F4F2EC 60%,#ECE9E0 100%);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,inset 0 -16px 30px rgba(47,72,88,.08);overflow:hidden}
+.month-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.month-center{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.3;white-space:nowrap}
+.month-center b{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600}
+.month-center span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-left:5px}
+.month-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 2px 2px}
+.month-title h3{font-family:"Noto Serif SC",serif;font-size:16.5px;margin:0}
+.month-title .mono{font-size:12px;color:var(--muted);white-space:nowrap}
+.month-basis{font-size:12px;color:var(--muted);margin:0 2px 9px;line-height:1.55}
+.month-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:0 2px}
+.month-legend span{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600}
+.month-legend .sw{margin-right:5px}
+.month-legend small{color:var(--muted);font-weight:500;margin-left:4px}
+
 /* mini line charts */
 .mini-chart svg{width:100%;height:auto;display:block}
 .spark{display:block;margin-top:4px}
@@ -310,17 +328,12 @@ td.r,th.r{text-align:right}
 .res-verify span{font-weight:500}
 .res-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:13px}
 .res-head h3{font-family:"Noto Serif SC",serif;font-size:17.5px;margin:0;line-height:1.4}
-.res-body{display:grid;grid-template-columns:1fr 148px;gap:16px}
-@media(max-width:560px){.res-body{grid-template-columns:1fr}.info-slot{width:168px}}
 .res-sec{margin-bottom:11px}
 .res-sec:last-child{margin-bottom:0}
 .res-sec h4{margin:0 0 3px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--green)}
 .res-sec.risk h4{color:var(--red)}
 .res-sec.kill h4{color:var(--slate)}
 .res-sec p{margin:0;font-size:13.5px;color:#39443D;line-height:1.7}
-.info-slot{aspect-ratio:4/5;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#FCFBF8,#F2F0E9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center}
-.info-slot svg{width:78%;height:auto;opacity:.85}
-.info-slot span{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.1em}
 
 /* color-direction toggle + non-default pill */
 .color-toggle button{padding:5px 13px}
@@ -648,6 +661,54 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 
   <!-- ============ JOURNAL ============ -->
   <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal">
+    <div class="card">
+      <div class="card-head"><h2>月度仓位结构</h2><span class="card-hint">2026 年 10 月起 · 每月一只 3D 枕形圆环</span></div>
+      <p class="footnote" style="margin:0">口径：10 月、11 月当时未记录市值占比，圆环按该月持有过的股票等分显示，仅表示持有构成、<b>非市值占比</b>；12 月为已知最新占比（12/28 收市）。</p>
+      <div class="monthly-grid">
+        <div class="month-cell">
+          <div class="month-stage" role="img" aria-label="2026年10月3D枕形圆环：该月持有过1只股票DRAL，按股票等分显示，非市值占比">
+            <canvas data-month-pie="oct"></canvas>
+            <div class="month-center"><b>1 只</b><span>持有过</span></div>
+          </div>
+          <div class="month-title"><h3>2026 年 10 月</h3><span class="mono">等分 · 非市值占比</span></div>
+          <p class="month-basis">该月持有过的股票，按只数等分。</p>
+          <div class="month-legend">
+            <span><i class="sw" style="background:oklch(64% 0.12 28)"></i>DRAL</span>
+          </div>
+        </div>
+        <div class="month-cell">
+          <div class="month-stage" role="img" aria-label="2026年11月3D枕形圆环：该月持有过9只股票SKHX、TQQQ、FBL、AVGG、BAC、NVDX、SOXS、SOXL、DRAL，每只等分九分之一，非市值占比">
+            <canvas data-month-pie="nov"></canvas>
+            <div class="month-center"><b>9 只</b><span>等分</span></div>
+          </div>
+          <div class="month-title"><h3>2026 年 11 月</h3><span class="mono">等分 · 非市值占比</span></div>
+          <p class="month-basis">该月持有过的股票，按只数等分（每只 1/9）。</p>
+          <div class="month-legend">
+            <span><i class="sw" style="background:oklch(64% 0.085 20)"></i>SKHX</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 60)"></i>TQQQ</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 100)"></i>FBL</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 140)"></i>AVGG</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 180)"></i>BAC</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 220)"></i>NVDX</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 260)"></i>SOXS</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 300)"></i>SOXL</span>
+            <span><i class="sw" style="background:oklch(64% 0.085 340)"></i>DRAL</span>
+          </div>
+        </div>
+        <div class="month-cell">
+          <div class="month-stage" role="img" aria-label="2026年12月最新3D枕形圆环，12月28日收市市值占比：现金约89.3%，ANTD约10.7%">
+            <canvas data-month-pie="dec"></canvas>
+            <div class="month-center"><b>89.3%</b><span>现金</span></div>
+          </div>
+          <div class="month-title"><h3>2026 年 12 月</h3><span class="mono">12/28 收市占比</span></div>
+          <p class="month-basis">已知最新市值占比（12/28 收市），非全月平均。</p>
+          <div class="month-legend">
+            <span><i class="sw" style="background:oklch(64% 0.045 235)"></i>现金<small class="mono">约 89.3%</small></span>
+            <span><i class="sw" style="background:oklch(64% 0.135 25)"></i>ANTD<small class="mono">约 10.7%</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="extremes">
       <div class="extreme best"><div class="e-label">最佳单笔</div><div class="e-main"><span class="e-tick">AVGG <span class="pill green">2× 做多</span></span><span class="e-val pos">+43.88%</span></div><p>买入 <b class="mono">2026-12-07</b>（12-10加仓） → 卖出 <b class="mono">2026-12-22</b> · 持有15日 · $15.631 → $22.490。标普逼近 200 日线、出口管制法案、长债约 5.01% 下锁定利润。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
       <div class="extreme worst"><div class="e-label">最差单笔</div><div class="e-main"><span class="e-tick">DRAL <span class="pill amber">杠杆工具</span></span><span class="e-val neg">−38.70%</span></div><p>买入 <b class="mono">2026-10-15</b> → 卖出 <b class="mono">2026-11-10</b> · 持有26日（批量平仓） · $7.292 → $4.470。单笔尾部亏损为全期最大回撤来源，纪律重点在尾部控制。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
@@ -1105,6 +1166,108 @@ renderState();
 })();
 
 
+/* monthly 3D pillow donuts: same texture recipe as the overview ring
+   (OKLCH equal-lightness, three-tier faces, pillow crown, white edge
+   highlight, contact shadow). Oct/Nov had no recorded market-value
+   weights, so slices are equal shares per held ticker — never weights. */
+(function(){
+  var tilt=0.64;
+  var novTickers=["SKHX","TQQQ","FBL","AVGG","BAC","NVDX","SOXS","SOXL","DRAL"];
+  var months={
+    oct:{rot:-Math.PI/2,segs:[{pct:100,hue:28,chroma:0.12}]},
+    nov:{rot:-Math.PI/2,segs:novTickers.map(function(t,i){
+      return {pct:100/novTickers.length,hue:20+i*40,chroma:0.085};
+    })},
+    dec:{rot:0.96-(89.3/100*Math.PI*2+10.7/100*Math.PI),segs:[
+      {pct:89.3,hue:235,chroma:0.045},
+      {pct:10.7,hue:25,chroma:0.135}
+    ]}
+  };
+  function drawOne(canvas,cfg){
+    var stage=canvas.parentNode,w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
+    var ctx=canvas.getContext("2d");
+    var sc=Math.min((window.devicePixelRatio||1)*1.75,3);
+    canvas.width=Math.round(w*sc);canvas.height=Math.round(h*sc);
+    ctx.setTransform(sc,0,0,sc,0,0);
+    ctx.clearRect(0,0,w,h);
+    var cx=w/2,cy=h/2-6;
+    var R=Math.min(w*0.34,118),r=R*0.54,thick=R*0.24;
+    function col(seg,L){return "oklch("+L.toFixed(1)+"% "+seg.chroma+" "+seg.hue+")"}
+    function pt(rad,th,dy){return [cx+rad*Math.cos(th),cy+rad*tilt*Math.sin(th)+(dy||0)]}
+    function quad(p1,p2,p3,p4,fill){
+      ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
+      ctx.lineTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);ctx.closePath();
+      ctx.fillStyle=fill;ctx.fill();
+    }
+    ctx.save();ctx.translate(cx,cy+R*tilt+thick*0.72);ctx.scale(1,tilt*0.34);
+    var sh=ctx.createRadialGradient(0,0,R*0.2,0,0,R*1.02);
+    sh.addColorStop(0,"rgba(28,36,32,.20)");sh.addColorStop(0.72,"rgba(28,36,32,.10)");sh.addColorStop(1,"rgba(28,36,32,0)");
+    ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R*1.02,0,Math.PI*2);ctx.fill();ctx.restore();
+    var gap=cfg.segs.length>1?0.014:0,start=cfg.rot;
+    var items=cfg.segs.map(function(seg){
+      var sweep=seg.pct/100*Math.PI*2;
+      var it={seg:seg,a0:start+gap/2,a1:start+sweep-gap/2,mid:start+sweep/2};
+      start+=sweep;return it;
+    });
+    items.sort(function(a,b){return Math.sin(a.mid)-Math.sin(b.mid)});
+    items.forEach(function(it){
+      var seg=it.seg,steps=Math.max(28,Math.round((it.a1-it.a0)*46)),i,th,th2;
+      for(i=0;i<steps;i++){
+        th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+        quad(pt(r,th),pt(r,th2),pt(r,th2,thick),pt(r,th,thick),col(seg,47+5*Math.sin(th)+3*Math.cos(th-0.9)));
+      }
+      for(i=0;i<steps;i++){
+        th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+        quad(pt(R,th),pt(R,th2),pt(R,th2,thick),pt(R,th,thick),col(seg,53+6*Math.sin(th)+4*Math.cos(th-0.9)));
+      }
+      if(cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
+        quad(pt(R,a),pt(r,a),pt(r,a,thick),pt(R,a,thick),col(seg,50+4*Math.cos(a-0.9)));
+      });
+      var bands=10;
+      for(var b=0;b<bands;b++){
+        var f0=b/bands,f1=(b+1)/bands,fc=(f0+f1)/2;
+        var rad0=r+(R-r)*f0,rad1=r+(R-r)*f1,crown=Math.sin(Math.PI*fc);
+        for(i=0;i<steps;i++){
+          th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+          var L=59+12*crown+3.5*Math.cos((th+th2)/2-0.9);
+          quad(pt(rad0-0.6,th-0.002),pt(rad0-0.6,th2+0.002),
+               pt(rad1+0.6,th2+0.002),pt(rad1+0.6,th-0.002),col(seg,L));
+        }
+      }
+      ctx.beginPath();ctx.ellipse(cx,cy,R,R*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(cx,cy,r,r*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(cx,cy,(R+r)/2,(R+r)/2*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=R*0.09;ctx.stroke();
+      if(cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
+        var p1=pt(R,a),p2=pt(r,a);
+        ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
+        ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.6;ctx.stroke();
+      });
+    });
+  }
+  function drawAll(){
+    $$("[data-month-pie]").forEach(function(c){drawOne(c,months[c.dataset.monthPie])});
+  }
+  drawAll();
+  /* journal panel starts hidden (zero width): redraw once it opens */
+  var journalTab=$("#tab-journal");
+  if(journalTab)journalTab.addEventListener("click",function(){
+    requestAnimationFrame(function(){requestAnimationFrame(drawAll)});
+  });
+  if("ResizeObserver" in window){
+    var roT=null;
+    var ro=new ResizeObserver(function(){
+      clearTimeout(roT);roT=setTimeout(drawAll,60);
+    });
+    $$(".month-stage").forEach(function(s){ro.observe(s)});
+  }else{
+    window.addEventListener("resize",drawAll);
+  }
+})();
+
 /* ledger */
 var trades=[
  {date:"2026-12-24",buyDate:"2026-12-10",tick:"GOOX",tag:"2× 做多",dir:"long",lev:1,buy:"$44.26",sell:"$45.50",ret:6.64,approx:1,sub:"2 倍做多谷歌 · 全部清仓",note:"<b>复盘：</b>股价相对成本 +2.80%；12/23 除息、官方派息 $1.6984／股（12/24 派付），连派息总回报约 +6.64%，实际入账以券商为准。清仓后新开 ANTD，只剩 ANTD＋现金。持有14日。"},
@@ -1324,7 +1487,6 @@ $("#triggerBody").innerHTML=triggers.map(function(t){
 }).join("");
 
 /* research */
-var slotSvg='<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="6" y="6" width="108" height="98" rx="6" fill="none" stroke="#D8D5CC"/><line x1="6" y1="78" x2="114" y2="78" stroke="#E6E4DF"/><line x1="6" y1="52" x2="114" y2="52" stroke="#E6E4DF"/><line x1="6" y1="26" x2="114" y2="26" stroke="#E6E4DF"/><polyline points="14,86 38,70 58,76 80,44 104,30" fill="none" stroke="#157A54" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="30" r="4.5" fill="#157A54"/><rect x="14" y="88" width="12" height="10" fill="#2F4858" opacity=".55"/><rect x="32" y="82" width="12" height="16" fill="#2F4858" opacity=".55"/><rect x="50" y="74" width="12" height="24" fill="#C43B3B" opacity=".5"/></svg>';
 var research=[
  {title:"HBM 与存储超级周期",tag:"主题一",
   facts:"SK 海力士计划 2027 年按季以现金向外部 AI 及半导体基金大额出资（金额与时间可调整），属对外投资而非直接扩充 HBM 产能；SNDK 跟踪 2027 年 NAND 报价分歧；TSM 为 CoWoS 核心咽喉，交期约 52–78 周。",
@@ -1371,12 +1533,12 @@ $("#researchGrid").innerHTML=research.map(function(r){
   return '<article class="res-card">'
     +(r.verify?'<div class="res-verify">素材回测 · 未逐项核实<span>以下数字来自素材回测，未逐项核实至 SEC 原文与原始数据</span></div>':'')
     +'<div class="res-head"><h3>'+r.title+'</h3><span class="pill slate">'+r.tag+'</span></div>'
-    +'<div class="res-body"><div>'
+    +'<div>'
     +'<div class="res-sec"><h4>硬事实座标</h4><p>'+r.facts+'</p></div>'
     +'<div class="res-sec"><h4>核心逻辑链</h4><p>'+r.logic+'</p></div>'
     +'<div class="res-sec risk"><h4>反面风险</h4><p>'+r.risk+'</p></div>'
     +'<div class="res-sec kill"><h4>客观证伪线</h4><p>'+r.kill+'</p></div>'
-    +'</div><div class="info-slot">'+slotSvg+'<span>资讯图 · 4:5</span></div></div></article>';
+    +'</div></article>';
 }).join("");
 })();
 </script>

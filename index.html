@@ -176,7 +176,7 @@ button{font:inherit;cursor:pointer}
 .month-reset:hover{color:var(--ink)}
 .month-hint{position:absolute;left:14px;bottom:10px;font-size:11.5px;color:var(--faint);pointer-events:none;z-index:3}
 @media(prefers-reduced-motion:reduce){.month-stage canvas{transition:none}}
-.month-center{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.3;white-space:nowrap}
+.month-center{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.3;white-space:nowrap}
 .month-center b{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600}
 .month-center span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-left:5px}
 .month-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 2px 2px}
@@ -372,6 +372,28 @@ body.color-dir-nondefault .colordir-pill{display:inline-flex}
 .current-plan b{color:var(--ink)}
 .current-plan .pill{margin-right:8px;vertical-align:1px}
 
+.bench-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+.bench-chip[aria-pressed="false"]{opacity:.45}
+.bench-chip[aria-pressed="false"] .bench-name{text-decoration:line-through}
+.bench-chip .key-dash{width:20px}
+.legend .bench-chip{margin:-2px 0}
+.month-legend button{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px 2px 5px;color:var(--ink)}
+.month-legend button:hover{border-color:var(--line);background:#fff}
+.month-legend button[aria-pressed="true"]{border-color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(28,36,32,.12)}
+.month-center small{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.03em;margin-top:1px}
+.month-stage{cursor:pointer}
+.sector-badge{display:none;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--slate);background:var(--slate-bg);color:var(--slate);border-radius:10px;padding:8px 13px;margin-bottom:12px;font-size:13px;font-weight:700}
+.sector-badge.on{display:flex}
+.sector-badge button{border:1px solid var(--slate);background:#fff;color:var(--slate);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700}
+.led-group{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:#F3F1EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px;margin-top:2px}
+.led-group h3{font-family:"Noto Serif SC",serif;font-size:15px;margin:0}
+.led-group .lg-stats{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600}
+.led-group .lg-note{font-size:11.5px;color:var(--muted);font-weight:500}
+.led-row{position:relative;padding-left:13px}
+.led-row::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--faint)}
+.led-row.win::before{background:var(--up)}
+.led-row.loss::before{background:var(--down)}
+.led-empty{padding:22px 13px;color:var(--muted);font-size:13.5px;border-bottom:1px solid var(--line2)}
 footer{margin-top:34px;border-top:2px solid var(--ink);padding-top:18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.75}
 footer .f-mark{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--ink);font-size:16px}
 footer p{margin:6px auto 0;max-width:660px}
@@ -547,21 +569,21 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 
     <div class="kpis">
       <div class="kpi g"><div class="kpi-label">累计收益率</div><div class="kpi-val pos">约 +13.84<small>%</small></div><div class="kpi-note">10/30–12/28 窗口 · 当日约 +0.42% · 已实现与浮盈合并口径</div></div>
-      <div class="kpi g"><div class="kpi-label">累计收益对标普超额</div><div class="kpi-val pos">约 +16.0<small>pp</small></div><div class="kpi-note">累计约 +13.84% vs 标普同期约 −2.13% · 纳指约 −1.36%（超额约 +15.2pp）· 道指约 −2.49%（超额约 +16.3pp）</div></div>
+      <div class="kpi g"><div class="kpi-label">累计收益对标普超额</div><div class="kpi-val pos">约 +16.0<small>pp</small></div><div class="kpi-note">累计约 +13.84% vs 主基准标普 500 同期约 −2.13% · 超额只对标普计</div></div>
       <div class="kpi"><div class="kpi-label">胜率与盈亏比</div><div class="kpi-val">53<small>%</small> <small>·</small> 1.37</div><div class="kpi-note">17 笔 9 胜 8 负 · 胜均 +12.24%／负均 −8.92% · 利润因子约 1.54</div></div>
       <div class="kpi r"><div class="kpi-label">距已记录高位</div><div class="kpi-val neg">−1.81<small>pp</small></div><div class="kpi-note">已记录高位为 12/21 约 +15.65%</div></div>
     </div>
 
     <div class="fact-strip" aria-label="组合事实条">
       <div class="fact"><div class="fact-label">起始日</div><div class="fact-val">2026-10-30</div><div class="fact-sub">窗口起点归一化 0%</div></div>
-      <div class="fact"><div class="fact-label">基准</div><div class="fact-val">标普 500</div><div class="fact-sub">同期 <span class="neg mono">−2.13%</span> · 纳指 <span class="neg mono">−1.36%</span> · 道指 <span class="neg mono">−2.49%</span></div></div>
+      <div class="fact"><div class="fact-label">主基准</div><div class="fact-val">标普 500</div><div class="fact-sub">同期 <span class="neg mono">−2.13%</span> · 超额只对标普计</div></div>
       <div class="fact"><div class="fact-label">现金占比</div><div class="fact-val">约 89.3%</div><div class="fact-sub">12/28 收市</div></div>
       <div class="fact"><div class="fact-label">净敞口</div><div class="fact-val">约 −21.3%</div><div class="fact-sub">ANTD 空头 · 多头 0%</div></div>
       <div class="fact"><div class="fact-label">单仓杠杆上限</div><div class="fact-val">−2×</div><div class="fact-sub">ANTD 约 10.7% 封顶、不再加仓</div></div>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">组合实线 vs 标普／纳指／恒生／上证虚线 · 起点 10-30 归一化 0%</span></div>
+      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">组合实线 · 标普主基准粗虚线 · 纳指／恒生／上证次基准可开关 · 横轴交易日压缩</span></div>
       <div class="chart-wrap" id="equityWrap">
         <div id="equityChart" role="img" aria-label="累计净值对比图：组合10月30日0%，12月17日加12.40%，18日加13.16%，21日加15.65%，22日约加12.78%，23日约加12.74%，24日约加13.37%，28日约加13.84%，点与点连线，10月30日至12月17日为虚线段，该段无逐日记录、直线连接非逐日走势；四条基准虚线均由10月30日0%直连至12月28日终点、无中间逐日点：标普500减2.13%，纳指减1.36%（25437至25090.63），恒生减3.91%（23294.42至22383.55），上证减1.26%（3599.02至3553.67）"></div>
         <div class="tooltip mono" id="equityTip"></div>
@@ -569,12 +591,12 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
       <div class="legend">
         <span><i class="key" style="background:var(--up)"></i>组合累计（实线）约 +13.84%</span>
         <span><i class="key-dash-up"></i>组合 10-30 → 12-17（虚线段）</span>
-        <span style="color:#2F4858"><i class="key-dash"></i>标普 500（虚线）−2.13%</span>
-        <span style="color:#7B5EA7"><i class="key-dash"></i>纳指（虚线）−1.36%（25,437 → 25,090.63）</span>
-        <span style="color:#B07D2B"><i class="key-dash"></i>恒生（虚线）−3.91%（23,294.42 → 22,383.55）</span>
-        <span style="color:#2E86AB"><i class="key-dash"></i>上证（虚线）−1.26%（3,599.02 → 3,553.67）</span>
+        <span style="color:#2F4858;font-weight:700"><i class="key-dash" style="border-top-width:4px"></i>主基准 标普 500 −2.13%</span>
+        <button type="button" class="bench-chip" data-bench-toggle="nasdaq" aria-pressed="true" style="color:#7B5EA7"><i class="key-dash"></i><span class="bench-name">纳指 −1.36%（25,437 → 25,090.63）</span></button>
+        <button type="button" class="bench-chip" data-bench-toggle="hsi" aria-pressed="true" style="color:#B07D2B"><i class="key-dash"></i><span class="bench-name">恒生 −3.91%（23,294.42 → 22,383.55）</span></button>
+        <button type="button" class="bench-chip" data-bench-toggle="sse" aria-pressed="true" style="color:#2E86AB"><i class="key-dash"></i><span class="bench-name">上证 −1.26%（3,599.02 → 3,553.67）</span></button>
       </div>
-      <p class="footnote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。四条基准虚线（标普 −2.13%、纳指 −1.36%、恒生 −3.91%、上证 −1.26%）均按同一窗口起讫直连对比：10-30 归一化 0% → 12-28 终点，无中间逐日点、直线连接非逐日走势，只作起讫对比。归因桥 12/24 → 12/28：累计约 +13.37%，当日约 +0.42%（ANTD 当日约 +4.03%），链式合并 1.1337 × 1.0042 − 1 ＝ 约 +13.84%；ANTD 累计浮盈贡献约 +0.71pp。已记录高位 12/21 约 +15.65%，现距高位 −1.81pp。</p>
+      <p class="footnote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。标普 500 为主基准（粗虚线、线尾标名与 −2.13%），超额只对标普计；纳指 −1.36%、恒生 −3.91%、上证 −1.26% 为次基准（幼浅虚线），点图例 chip 可开关。四条基准均按同一窗口起讫直连对比：10-30 归一化 0% → 12-28 终点，无中间逐日点、直段连接不平滑，只作起讫对比。横轴按交易日压缩：剔除周末与休市日，10-30 → 12-17 无逐日记录段再压缩显示（轴上以 // 标示），12-17 起逐个交易日展开。归因桥 12/24 → 12/28：累计约 +13.37%，当日约 +0.42%（ANTD 当日约 +4.03%），链式合并 1.1337 × 1.0042 − 1 ＝ 约 +13.84%；ANTD 累计浮盈贡献约 +0.71pp。已记录高位 12/21 约 +15.65%，现距高位 −1.81pp。</p>
     </div>
 
     <div class="stack">
@@ -676,48 +698,48 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
   <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal">
     <div class="card">
       <div class="card-head"><h2>月度仓位结构</h2><span class="card-hint">2026 年 11 月起 · 每月一只 3D 枕形圆环</span></div>
-      <p class="footnote" style="margin:0">口径：11 月当时未记录市值占比，圆环按该月持有过的股票等分显示，仅表示持有构成、<b>非市值占比</b>；12 月为已知最新占比（12/28 收市）。</p>
+      <p class="footnote" style="margin:0">口径：11 月当时未记录市值占比，圆环按该月持有过的股票等分显示，仅表示持有构成、<b>非市值占比</b>；12 月为已知最新占比（12/28 收市）。<b>点扇区或图例</b>可筛选下方流水至该月该标的，再点一次或用流水表顶徽章清除。</p>
       <div class="monthly-grid">
         <div class="month-cell">
           <div class="month-stage" role="img" aria-label="2026年11月3D枕形圆环：该月持有过9只股票SKHX、TQQQ、FBL、AVGG、BAC、NVDX、SOXS、SOXL、DRAL，每只等分九分之一，非市值占比。可横向拖动旋转，双指缩放">
             <canvas data-month-pie="nov"></canvas>
-            <div class="month-center"><b>9 只</b><span>等分</span></div>
+            <div class="month-center" data-month-center="nov"><b>9 只</b><span>等分</span></div>
             <button class="month-reset" type="button" data-month-reset="nov">回正</button>
-            <span class="month-hint">横拖旋转 · 双指缩放 · 上下滑动页面</span>
+            <span class="month-hint">点扇区筛流水 · 横拖旋转 · 双指缩放</span>
           </div>
           <div class="month-title"><h3>2026 年 11 月</h3><span class="mono">等分 · 非市值占比</span></div>
           <p class="month-basis">该月持有过的股票，按只数等分（每只 1/9）。</p>
           <div class="month-legend">
-            <span><i class="sw" style="background:oklch(64% 0.085 20)"></i>SKHX</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 60)"></i>TQQQ</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 100)"></i>FBL</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 140)"></i>AVGG</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 180)"></i>BAC</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 220)"></i>NVDX</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 260)"></i>SOXS</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 300)"></i>SOXL</span>
-            <span><i class="sw" style="background:oklch(64% 0.085 340)"></i>DRAL</span>
+            <button type="button" data-sector-legend="nov:SKHX" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 20)"></i>SKHX</button>
+            <button type="button" data-sector-legend="nov:TQQQ" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 60)"></i>TQQQ</button>
+            <button type="button" data-sector-legend="nov:FBL" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 100)"></i>FBL</button>
+            <button type="button" data-sector-legend="nov:AVGG" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 140)"></i>AVGG</button>
+            <button type="button" data-sector-legend="nov:BAC" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 180)"></i>BAC</button>
+            <button type="button" data-sector-legend="nov:NVDX" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 220)"></i>NVDX</button>
+            <button type="button" data-sector-legend="nov:SOXS" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 260)"></i>SOXS</button>
+            <button type="button" data-sector-legend="nov:SOXL" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 300)"></i>SOXL</button>
+            <button type="button" data-sector-legend="nov:DRAL" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.085 340)"></i>DRAL</button>
           </div>
         </div>
         <div class="month-cell">
           <div class="month-stage" role="img" aria-label="2026年12月最新3D枕形圆环，12月28日收市市值占比：现金约89.3%，ANTD约10.7%。可横向拖动旋转，双指缩放">
             <canvas data-month-pie="dec"></canvas>
-            <div class="month-center"><b>89.3%</b><span>现金</span></div>
+            <div class="month-center" data-month-center="dec"><b>89.3%</b><span>现金</span></div>
             <button class="month-reset" type="button" data-month-reset="dec">回正</button>
-            <span class="month-hint">横拖旋转 · 双指缩放 · 上下滑动页面</span>
+            <span class="month-hint">点扇区筛流水 · 横拖旋转 · 双指缩放</span>
           </div>
           <div class="month-title"><h3>2026 年 12 月</h3><span class="mono">12/28 收市占比</span></div>
           <p class="month-basis">已知最新市值占比（12/28 收市），非全月平均。</p>
           <div class="month-legend">
-            <span><i class="sw" style="background:oklch(64% 0.045 235)"></i>现金<small class="mono">约 89.3%</small></span>
-            <span><i class="sw" style="background:oklch(64% 0.135 25)"></i>ANTD<small class="mono">约 10.7%</small></span>
+            <button type="button" data-sector-legend="dec:现金" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.045 235)"></i>现金<small class="mono">约 89.3%</small></button>
+            <button type="button" data-sector-legend="dec:ANTD" aria-pressed="false"><i class="sw" style="background:oklch(64% 0.135 25)"></i>ANTD<small class="mono">约 10.7%</small></button>
           </div>
         </div>
       </div>
     </div>
     <div class="extremes">
-      <div class="extreme best"><div class="e-label">最佳单笔</div><div class="e-main"><span class="e-tick">AVGG <span class="pill green">2× 做多</span></span><span class="e-val pos">+43.88%</span></div><p>买入 <b class="mono">2026-12-07</b>（12-10加仓） → 卖出 <b class="mono">2026-12-22</b> · 持有15日 · $15.631 → $22.490。标普逼近 200 日线、出口管制法案、长债约 5.01% 下锁定利润。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
-      <div class="extreme worst"><div class="e-label">最差单笔</div><div class="e-main"><span class="e-tick">DRAL <span class="pill amber">杠杆工具</span></span><span class="e-val neg">−38.70%</span></div><p>买入 <b class="mono">2026-10-15</b> → 卖出 <b class="mono">2026-11-10</b> · 持有26日（批量平仓） · $7.292 → $4.470。单笔尾部亏损为全期最大回撤来源，纪律重点在尾部控制。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
+      <div class="extreme best"><div class="e-label">最佳单笔</div><div class="e-main"><span class="e-tick">AVGG <span class="pill green">2× 做多</span></span><span class="e-val pos">+43.88%</span></div><p>买入 <b class="mono">2026-12-07</b>（12-10加仓） → 卖出 <b class="mono">2026-12-22</b> · 持有15日 · $15.631 → $22.490。标普逼近 200 日线、出口管制法案、长债约 5.01% 下锁定利润。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b>。单笔收益不等于组合收益。</p></div>
+      <div class="extreme worst"><div class="e-label">最差单笔</div><div class="e-main"><span class="e-tick">DRAL <span class="pill amber">杠杆工具</span></span><span class="e-val neg">−38.70%</span></div><p>买入 <b class="mono">2026-10-15</b> → 卖出 <b class="mono">2026-11-10</b> · 持有26日（批量平仓） · $7.292 → $4.470。单笔尾部亏损为全期最大回撤来源，纪律重点在尾部控制。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b>。单笔收益不等于组合收益。</p></div>
     </div>
     <div class="card">
       <div class="card-head"><h2>逐笔累计收益曲线</h2><span class="card-hint">17 笔已平仓 · 等权复利</span></div>
@@ -741,6 +763,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
         <button class="fbtn" type="button" data-filter="plain" aria-pressed="false">无杠杆</button>
         <button class="fbtn" type="button" data-filter="lev" aria-pressed="false">杠杆工具</button>
       </div>
+      <div class="sector-badge" id="sectorBadge" role="status"><span id="sectorBadgeText"></span><button type="button" id="sectorBadgeClear">清除筛选 ×</button></div>
       <div class="ledger">
         <div class="led-head"><span>买入 → 卖出日期</span><span>标的 · 方向</span><span>买入价 → 卖出价</span><span>入场计划（止损／目标）</span><span>实际偏离</span><span>收益（0% 中轴）</span><span style="text-align:right">收益率</span><span></span></div>
         <div id="ledgerBody"></div>
@@ -886,20 +909,39 @@ var pts=[
  {d:"12/18",v:13.16},{d:"12/21",v:15.65},{d:"12/22",v:12.78,approx:1},{d:"12/23",v:12.74,approx:1},{d:"12/24",v:13.37,approx:1},{d:"12/28",v:13.84,approx:1}
 ];
 var benchmarks=[
- {name:"标普 500",short:"标普",v:-2.13,color:"#2F4858",dash:"8 5",levels:""},
- {name:"纳指",short:"纳指",v:-1.36,color:"#7B5EA7",dash:"5 5",levels:"25,437 → 25,090.63"},
- {name:"恒生",short:"恒生",v:-3.91,color:"#B07D2B",dash:"10 4 2 4",levels:"23,294.42 → 22,383.55"},
- {name:"上证",short:"上证",v:-1.26,color:"#2E86AB",dash:"3 4",levels:"3,599.02 → 3,553.67"}
+ {id:"spx",name:"标普 500",short:"标普",v:-2.13,color:"#2F4858",dash:"9 5",levels:"",primary:1},
+ {id:"nasdaq",name:"纳指",short:"纳指",v:-1.36,color:"#7B5EA7",dash:"5 5",levels:"25,437 → 25,090.63"},
+ {id:"hsi",name:"恒生",short:"恒生",v:-3.91,color:"#B07D2B",dash:"10 4 2 4",levels:"23,294.42 → 22,383.55"},
+ {id:"sse",name:"上证",short:"上证",v:-1.26,color:"#2E86AB",dash:"3 4",levels:"3,599.02 → 3,553.67"}
 ];
-var dayIdx=function(d){var p=d.split("/");return (Date.UTC(2026,+p[0]-1,+p[1])-Date.UTC(2026,9,30))/86400000};
+var benchVisible={nasdaq:true,hsi:true,sse:true};
+/* trading-day index from 10/30: weekends and US market holidays
+   (Thanksgiving 11/26, Christmas 12/25) take no axis space */
+var tradeIdx=function(d){
+  var p=d.split("/"),end=Date.UTC(2026,+p[0]-1,+p[1]),n=0;
+  for(var t=Date.UTC(2026,9,30);t<end;t+=86400000){
+    var dt=new Date(t),dow=dt.getUTCDay();
+    var key=(dt.getUTCMonth()+1)+"/"+dt.getUTCDate();
+    if(dow!==0&&dow!==6&&key!=="11/26"&&key!=="12/25")n++;
+  }
+  return n;
+};
 function renderEquity(){
   var DC=dirColors();
   var W=1040,H=388,L=58,R=124,T=30,B=46,iw=W-L-R,ih=H-T-B;
   var mn=-6,mx=18;
-  var maxDay=dayIdx("12/28");
-  var X=function(d){return L+dayIdx(d)/maxDay*iw};
+  /* trading-day compressed axis: the no-daily-record stretch
+     10/30 -> 12/17 is compressed into the left 38% (marked //),
+     then each trading day 12/17 -> 12/28 expands evenly.
+     Segments stay straight, never smoothed. */
+  var idxBreak=tradeIdx("12/17"),idxEnd=tradeIdx("12/28"),breakFrac=0.38;
+  var X=function(d){
+    var i=tradeIdx(d);
+    if(i<=idxBreak)return L+iw*breakFrac*(idxBreak?i/idxBreak:0);
+    return L+iw*breakFrac+iw*(1-breakFrac)*((i-idxBreak)/(idxEnd-idxBreak));
+  };
   var Y=function(v){return T+(mx-v)/(mx-mn)*ih};
-  var xTicks=["10/30","11/10","11/20","12/01","12/10","12/17","12/21","12/24","12/28"];
+  var xTicks=["10/30","12/17","12/18","12/21","12/22","12/23","12/24","12/28"];
   var yTicks=[-5,0,5,10,15];
   var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
   /* horizontal grid + Y % ticks */
@@ -919,6 +961,10 @@ function renderEquity(){
   /* axes */
   s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
+  var bx=X("12/17");
+  s+='<path d="M'+(bx-7).toFixed(1)+' '+(H-B+7)+' L'+(bx-2).toFixed(1)+' '+(H-B-5)+' M'+(bx+1).toFixed(1)+' '+(H-B+7)+' L'+(bx+6).toFixed(1)+' '+(H-B-5)+'" stroke="#68736C" stroke-width="1.8" fill="none"/>';
+  s+='<text x="'+(L+iw*breakFrac/2).toFixed(1)+'" y="'+(H-B+40)+'" text-anchor="middle" font-size="11" fill="#98A29A">无逐日记录段压缩</text>';
+  s+='<text x="'+(L+iw*breakFrac+iw*(1-breakFrac)/2).toFixed(1)+'" y="'+(H-B+40)+'" text-anchor="middle" font-size="11" fill="#98A29A">逐个交易日展开（周末／休市不占轴）</text>';
   /* area under solid segment (12/17 onward) */
   var solid=pts.slice(1);
   var area="M"+X(solid[0].d).toFixed(1)+" "+Y(0).toFixed(1);
@@ -928,22 +974,25 @@ function renderEquity(){
   /* four dashed benchmarks: 10/30 (0%) straight to 12/28 endpoint;
      end labels sit in lanes (min 18px apart) with leader lines,
      since 上证/纳指/标普 endpoints land within ~11px of each other */
-  benchmarks.forEach(function(b){
-    s+='<line x1="'+X("10/30").toFixed(1)+'" y1="'+Y(0).toFixed(1)+'" x2="'+X("12/28").toFixed(1)+'" y2="'+Y(b.v).toFixed(1)+'" stroke="'+b.color+'" stroke-width="2.2" stroke-dasharray="'+b.dash+'" stroke-linecap="round" opacity=".85"/>';
+  var visBench=benchmarks.filter(function(b){return b.primary||benchVisible[b.id]});
+  /* secondary benchmarks first (thin, pale), primary S&P last on top */
+  visBench.slice().sort(function(a,b){return (a.primary?1:0)-(b.primary?1:0)}).forEach(function(b){
+    var midV=b.v*(idxBreak/idxEnd);
+    s+='<path d="M'+X("10/30").toFixed(1)+' '+Y(0).toFixed(1)+' L'+X("12/17").toFixed(1)+' '+Y(midV).toFixed(1)+' L'+X("12/28").toFixed(1)+' '+Y(b.v).toFixed(1)+'" fill="none" stroke="'+b.color+'" stroke-width="'+(b.primary?3.4:1.4)+'" stroke-dasharray="'+b.dash+'" stroke-linecap="round" opacity="'+(b.primary?0.95:0.45)+'"/>';
   });
   var laneY=null;
-  benchmarks.slice().sort(function(a,b){return b.v-a.v}).forEach(function(b){
+  visBench.slice().sort(function(a,b){return b.v-a.v}).forEach(function(b){
     var ey=Y(b.v);
     var ly=laneY===null?ey:Math.max(ey,laneY+22);
     laneY=ly;
     var ex=X("12/28");
     s+='<path d="M'+(ex+6).toFixed(1)+' '+ey.toFixed(1)+' L'+(ex+10).toFixed(1)+' '+ly.toFixed(1)+'" fill="none" stroke="'+b.color+'" stroke-width="1.2" opacity=".7"/>';
-    s+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="5" fill="'+b.color+'" stroke="#fff" stroke-width="2"><title>'+b.name+' 10-30 0% → 12-28 −'+Math.abs(b.v).toFixed(2)+'%'+(b.levels?'（'+b.levels+'）':'')+'</title></circle>';
-    s+='<text x="'+(ex+13).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" font-size="12.5" font-weight="600" fill="'+b.color+'">'+b.short+' −'+Math.abs(b.v).toFixed(2)+'%</text>';
+    s+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="'+(b.primary?6:4)+'" fill="'+b.color+'" stroke="#fff" stroke-width="2" opacity="'+(b.primary?1:0.65)+'"><title>'+b.name+' 10-30 0% → 12-28 −'+Math.abs(b.v).toFixed(2)+'%'+(b.levels?'（'+b.levels+'）':'')+'</title></circle>';
+    s+='<text x="'+(ex+13).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" font-size="'+(b.primary?13.5:11.5)+'" font-weight="'+(b.primary?700:500)+'" fill="'+b.color+'" opacity="'+(b.primary?1:0.75)+'">'+b.short+' −'+Math.abs(b.v).toFixed(2)+'%</text>';
   });
   /* portfolio dashed segment 10/30 -> 12/17 (no daily records) */
   s+='<line x1="'+X(pts[0].d).toFixed(1)+'" y1="'+Y(pts[0].v).toFixed(1)+'" x2="'+X(pts[1].d).toFixed(1)+'" y2="'+Y(pts[1].v).toFixed(1)+'" stroke="'+DC.up+'" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" opacity=".65"/>';
-  s+='<text x="'+(L+12)+'" y="'+(T+18)+'" font-size="12" fill="#68736C">虚线段 10-30 → 12-17：无逐日记录 · 直线连接非逐日走势</text>';
+  s+='<text x="'+(L+12)+'" y="'+(T+18)+'" font-size="12" fill="#68736C">虚线段 10-30 → 12-17：无逐日记录 · 直段连接不平滑 · 横轴交易日压缩</text>';
   /* portfolio solid line 12/17 onward */
   var line=solid.map(function(p,j){return (j?"L":"M")+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)}).join(" ");
   s+='<path d="'+line+'" fill="none" stroke="'+DC.up+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -970,6 +1019,14 @@ function renderEquity(){
   });
 }
 renderEquity();
+$$("[data-bench-toggle]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var id=btn.dataset.benchToggle;
+    benchVisible[id]=!benchVisible[id];
+    btn.setAttribute("aria-pressed",benchVisible[id]?"true":"false");
+    renderEquity();
+  });
+});
 
 /* bullet scale: domain 2.90 - 5.20 */
 (function(){
@@ -1213,22 +1270,28 @@ renderState();
    per held ticker — never weights. Dec is the known 12/28 mix. */
 (function(){
   var novTickers=["SKHX","TQQQ","FBL","AVGG","BAC","NVDX","SOXS","SOXL","DRAL"];
+  /* counts = closed trades sold in that month for that ticker,
+     matching the ledger below (Nov 11 笔, Dec 6 笔) */
+  var novCounts={SKHX:1,TQQQ:1,FBL:1,AVGG:1,BAC:1,NVDX:2,SOXS:1,SOXL:1,DRAL:1};
   var months={
-    nov:{rot:-Math.PI/2,segs:novTickers.map(function(t,i){
-      return {pct:100/novTickers.length,hue:20+i*40,chroma:0.085};
-    })},
-    dec:{rot:0.96-(89.3/100*Math.PI*2+10.7/100*Math.PI),segs:[
-      {pct:89.3,hue:235,chroma:0.045},
-      {pct:10.7,hue:25,chroma:0.135}
+    nov:{rot:-Math.PI/2,monthKey:"2026-11",monthLabel:"2026 年 11 月",centerDefault:'<b>9 只</b><span>等分</span>',
+      segs:novTickers.map(function(t,i){
+        return {name:t,count:novCounts[t],pctLabel:"1/9 等分",pct:100/novTickers.length,hue:20+i*40,chroma:0.085};
+      })},
+    dec:{rot:0.96-(89.3/100*Math.PI*2+10.7/100*Math.PI),monthKey:"2026-12",monthLabel:"2026 年 12 月",
+      centerDefault:'<b>89.3%</b><span>现金</span>',segs:[
+      {name:"现金",count:0,pctLabel:"约 89.3%",pct:89.3,hue:235,chroma:0.045},
+      {name:"ANTD",count:1,pctLabel:"约 10.7%",pct:10.7,hue:25,chroma:0.135}
     ]}
   };
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var states=$$("[data-month-pie]").map(function(canvas){
     var cfg=months[canvas.dataset.monthPie];
-    return {canvas:canvas,stage:canvas.parentNode,cfg:cfg,initRot:cfg.rot,
-      rot:cfg.rot,tilt:0.64,zoom:1,dragging:false,
+    return {key:canvas.dataset.monthPie,canvas:canvas,stage:canvas.parentNode,cfg:cfg,initRot:cfg.rot,
+      centerEl:canvas.parentNode.querySelector("[data-month-center]"),
+      rot:cfg.rot,tilt:0.64,zoom:1,dragging:false,selected:null,animId:null,
       holdUntil:performance.now()+1600,visible:true,lastT:0,ssTimer:null,
-      pointers:{},pinchD:0,mode:null,sx:0,sy:0};
+      pointers:{},pinchD:0,mode:null,sx:0,sy:0,downT:0};
   });
   function draw(st,scale){
     var stage=st.stage,canvas=st.canvas,w=stage.clientWidth,h=stage.clientHeight;
@@ -1242,7 +1305,8 @@ renderState();
     var tilt=st.tilt,cx=w/2,cy=h/2-6;
     var R=Math.min(w*0.34,132)*st.zoom,r=R*0.54,thick=R*0.24;
     function col(seg,L){return "oklch("+L.toFixed(1)+"% "+seg.chroma+" "+seg.hue+")"}
-    function pt(rad,th,dy){return [cx+rad*Math.cos(th),cy+rad*tilt*Math.sin(th)+(dy||0)]}
+    var ox=0,oy=0;
+    function pt(rad,th,dy){return [cx+ox+rad*Math.cos(th),cy+oy+rad*tilt*Math.sin(th)+(dy||0)]}
     function quad(p1,p2,p3,p4,fill){
       ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
       ctx.lineTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);ctx.closePath();
@@ -1253,14 +1317,18 @@ renderState();
     sh.addColorStop(0,"rgba(28,36,32,.20)");sh.addColorStop(0.72,"rgba(28,36,32,.10)");sh.addColorStop(1,"rgba(28,36,32,0)");
     ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R*1.02,0,Math.PI*2);ctx.fill();ctx.restore();
     var gap=st.cfg.segs.length>1?0.014:0,start=st.rot;
-    var items=st.cfg.segs.map(function(seg){
+    var items=st.cfg.segs.map(function(seg,idx){
       var sweep=seg.pct/100*Math.PI*2;
-      var it={seg:seg,a0:start+gap/2,a1:start+sweep-gap/2,mid:start+sweep/2};
+      var it={seg:seg,idx:idx,a0:start+gap/2,a1:start+sweep-gap/2,mid:start+sweep/2};
       start+=sweep;return it;
     });
     items.sort(function(a,b){return Math.sin(a.mid)-Math.sin(b.mid)});
     items.forEach(function(it){
       var seg=it.seg,steps=Math.max(28,Math.round((it.a1-it.a0)*46)),i,th,th2;
+      var isSel=st.selected===it.idx;
+      var pull=isSel?15:0;
+      ox=Math.cos(it.mid)*pull;oy=Math.sin(it.mid)*tilt*pull;
+      ctx.globalAlpha=(st.selected===null||isSel)?1:0.3;
       for(i=0;i<steps;i++){
         th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
         quad(pt(r,th),pt(r,th2),pt(r,th2,thick),pt(r,th,thick),col(seg,47+5*Math.sin(th)+3*Math.cos(th-0.9)));
@@ -1283,17 +1351,18 @@ renderState();
                pt(rad1+0.6,th2+0.002),pt(rad1+0.6,th-0.002),col(seg,L));
         }
       }
-      ctx.beginPath();ctx.ellipse(cx,cy,R,R*tilt,0,it.a0,it.a1);
+      ctx.beginPath();ctx.ellipse(cx+ox,cy+oy,R,R*tilt,0,it.a0,it.a1);
       ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2;ctx.stroke();
-      ctx.beginPath();ctx.ellipse(cx,cy,r,r*tilt,0,it.a0,it.a1);
+      ctx.beginPath();ctx.ellipse(cx+ox,cy+oy,r,r*tilt,0,it.a0,it.a1);
       ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.stroke();
-      ctx.beginPath();ctx.ellipse(cx,cy,(R+r)/2,(R+r)/2*tilt,0,it.a0,it.a1);
+      ctx.beginPath();ctx.ellipse(cx+ox,cy+oy,(R+r)/2,(R+r)/2*tilt,0,it.a0,it.a1);
       ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=R*0.09;ctx.stroke();
       if(st.cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
         var p1=pt(R,a),p2=pt(r,a);
         ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
         ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.6;ctx.stroke();
       });
+      ctx.globalAlpha=1;ox=0;oy=0;
     });
     st.stage.classList.add("ready");
   }
@@ -1301,6 +1370,73 @@ renderState();
     draw(st,Math.min((window.devicePixelRatio||1)*1.75,3));
   }
   function drawAll(){states.forEach(function(st){supersample(st)})}
+  /* tap a sector (or its legend chip) to filter the ledger below to
+     that month + ticker: the sector rotates to the front, pulls out,
+     the rest dim, and the centre names it. Tap again to clear.
+     Default state is unfiltered. */
+  function syncLegend(){
+    $$("[data-sector-legend]").forEach(function(btn){
+      var parts=btn.dataset.sectorLegend.split(":");
+      var st=states.filter(function(x){return x.key===parts[0]})[0];
+      var on=!!(st&&st.selected!==null&&st.cfg.segs[st.selected].name===parts[1]);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  function animateRot(st,target){
+    if(st.animId)cancelAnimationFrame(st.animId);
+    var delta=((target-st.rot)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;
+    if(reduced){st.rot+=delta;supersample(st);return}
+    var from=st.rot,t0=performance.now(),dur=480;
+    function step(t){
+      var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      st.rot=from+delta*e;draw(st);
+      if(k<1)st.animId=requestAnimationFrame(step);
+      else{st.animId=null;supersample(st)}
+    }
+    st.animId=requestAnimationFrame(step);
+  }
+  function clearSelection(st,quiet){
+    if(st.selected===null)return;
+    st.selected=null;
+    if(st.centerEl)st.centerEl.innerHTML=st.cfg.centerDefault;
+    st.holdUntil=performance.now()+1600;
+    supersample(st);
+    if(!quiet){
+      syncLegend();
+      document.dispatchEvent(new CustomEvent("mokmok-sector-filter",{detail:null}));
+    }
+  }
+  function selectSector(st,idx){
+    if(st.selected===idx){clearSelection(st);return}
+    states.forEach(function(other){if(other!==st)clearSelection(other,true)});
+    st.selected=idx;
+    var seg=st.cfg.segs[idx];
+    if(st.centerEl)st.centerEl.innerHTML="<b>"+seg.name+"</b><small>"+seg.pctLabel+" · "
+      +(st.key==="nov"?"11 月":"12 月")+" "+seg.count+" 笔</small>";
+    var offset=0;
+    for(var i=0;i<idx;i++)offset+=st.cfg.segs[i].pct/100*Math.PI*2;
+    var sweep=seg.pct/100*Math.PI*2;
+    animateRot(st,Math.PI/2-(offset+sweep/2)); /* mid to the front */
+    syncLegend();
+    document.dispatchEvent(new CustomEvent("mokmok-sector-filter",{detail:{
+      monthKey:st.cfg.monthKey,monthLabel:st.cfg.monthLabel,tick:seg.name,count:seg.count
+    }}));
+  }
+  $$("[data-sector-legend]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var parts=btn.dataset.sectorLegend.split(":");
+      var st=states.filter(function(x){return x.key===parts[0]})[0];
+      if(!st)return;
+      for(var i=0;i<st.cfg.segs.length;i++){
+        if(st.cfg.segs[i].name===parts[1]){selectSector(st,i);break}
+      }
+    });
+  });
+  /* ledger badge clear button asks us to reset both rings */
+  document.addEventListener("mokmok-sector-clear",function(){
+    states.forEach(function(st){clearSelection(st,true)});
+    syncLegend();
+  });
   /* shared turntable, throttled to ~30fps: rotation is slow and two
      rings animate at once; dragging still redraws every pointer move */
   var lastFrame=0;
@@ -1309,7 +1445,7 @@ renderState();
     if(reduced||t-lastFrame<33)return;
     lastFrame=t;
     states.forEach(function(st){
-      if(st.dragging||!st.visible||t<st.holdUntil||st.stage.clientWidth===0){st.lastT=t;return}
+      if(st.dragging||st.selected!==null||!st.visible||t<st.holdUntil||st.stage.clientWidth===0){st.lastT=t;return}
       var dt=Math.min(66,t-(st.lastT||t));st.lastT=t;
       st.rot+=dt*0.0001; /* same slow turntable as the overview ring */
       draw(st);
@@ -1342,7 +1478,7 @@ renderState();
     stage.addEventListener("pointerdown",function(e){
       if(e.target.classList&&e.target.classList.contains("month-reset"))return;
       st.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
-      st.dragging=true;st.mode=null;st.sx=e.clientX;st.sy=e.clientY;
+      st.dragging=true;st.mode=null;st.sx=e.clientX;st.sy=e.clientY;st.downT=performance.now();
       clearTimeout(st.ssTimer);
       if(Object.keys(st.pointers).length===2){
         var p=Object.keys(st.pointers).map(function(k){return st.pointers[k]});
@@ -1371,12 +1507,33 @@ renderState();
         draw(st);
       }
     });
+    function hitSector(e){
+      var rect=stage.getBoundingClientRect();
+      var w=stage.clientWidth,h=stage.clientHeight;
+      var cx=w/2,cy=h/2-6,R=Math.min(w*0.34,132)*st.zoom,r=R*0.54;
+      var dx=(e.clientX-rect.left)-cx,dy=((e.clientY-rect.top)-cy)/st.tilt;
+      var rad=Math.hypot(dx,dy);
+      if(rad<r*0.85||rad>R*1.18)return -1;
+      var rel=((Math.atan2(dy,dx)-st.rot)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      var acc=0;
+      for(var i=0;i<st.cfg.segs.length;i++){
+        acc+=st.cfg.segs[i].pct/100*Math.PI*2;
+        if(rel<acc)return i;
+      }
+      return st.cfg.segs.length-1;
+    }
     function endPointer(e){
+      var wasTap=st.mode===null&&Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<8
+        &&performance.now()-st.downT<450&&Object.keys(st.pointers).length===1;
       delete st.pointers[e.pointerId];
       if(Object.keys(st.pointers).length===0){
         st.dragging=false;st.mode=null;st.pinchD=0;
         st.holdUntil=performance.now()+2600;
         clearTimeout(st.ssTimer);st.ssTimer=setTimeout(function(){supersample(st)},300);
+        if(wasTap&&e.type==="pointerup"){
+          var idx=hitSector(e);
+          if(idx>=0)selectSector(st,idx);
+        }
       }
     }
     stage.addEventListener("pointerup",endPointer);
@@ -1390,6 +1547,7 @@ renderState();
     },{passive:false});
     var reset=stage.querySelector("[data-month-reset]");
     if(reset)reset.addEventListener("click",function(){
+      if(st.selected!==null)clearSelection(st);
       st.rot=st.initRot;st.tilt=0.64;st.zoom=1;
       st.holdUntil=performance.now()+2600;supersample(st);
     });
@@ -1439,22 +1597,34 @@ function tradeTimeline(t){
   var days=Math.round((new Date(t.date+"T00:00:00")-new Date(t.buyDate+"T00:00:00"))/86400000);
   return '买入 <b>'+t.buyDate+'</b>'+(t.buyNote?'（'+t.buyNote+'）':'')+' → 卖出 <b>'+t.date+'</b> · 持有'+days+'日';
 }
+var ledgerFilter="all",sectorFilter=null;
+function baseTick(t){return t.tick.split(" ")[0]}
 function renderLedger(filter){
+  if(filter)ledgerFilter=filter;
   var rows=trades.filter(function(t){
-    if(filter==="all")return true;
-    if(filter==="long")return t.dir==="long";
-    if(filter==="short")return t.dir==="short";
-    if(filter==="plain")return !t.lev;
-    if(filter==="lev")return !!t.lev;
+    if(sectorFilter&&(t.date.slice(0,7)!==sectorFilter.monthKey||baseTick(t)!==sectorFilter.tick))return false;
+    if(ledgerFilter==="all")return true;
+    if(ledgerFilter==="long")return t.dir==="long";
+    if(ledgerFilter==="short")return t.dir==="short";
+    if(ledgerFilter==="plain")return !t.lev;
+    if(ledgerFilter==="lev")return !!t.lev;
     return true;
   });
-  $("#ledgerBody").innerHTML=rows.map(function(t){
+  /* group by sell month (descending, as listed) with an equal-weight
+     subtotal per group — never the portfolio cumulative return */
+  var groups=[],byMonth={};
+  rows.forEach(function(t){
+    var mk=t.date.slice(0,7);
+    if(!byMonth[mk]){byMonth[mk]={mk:mk,rows:[]};groups.push(byMonth[mk])}
+    byMonth[mk].rows.push(t);
+  });
+  function rowHtml(t){
     var w=Math.min(50,Math.abs(t.ret)/maxRet*50).toFixed(1);
     var pillCls=t.dir==="short"?"red":(t.lev?"amber":"slate");
     var retTxt=(t.approx?"约 ":"")+(t.ret>=0?"+":"−")+Math.abs(t.ret).toFixed(2)+"%";
     var planTxt=t.plan?("止损 "+t.plan.stop+"／目标 "+t.plan.target):"无计划";
     var devTxt=t.plan?t.deviationLabel:"—";
-    return '<div class="led-item"><button class="led-row" type="button" aria-expanded="false">'
+    return '<div class="led-item"><button class="led-row '+(t.ret>=0?"win":"loss")+'" type="button" aria-expanded="false">'
       +'<span class="led-date">'+tradeTimeline(t)+'</span>'
       +'<span class="led-tick">'+t.tick+'<span class="pill '+pillCls+'">'+t.tag+'</span><small>'+t.sub+'</small></span>'
       +'<span class="led-price"><b>'+t.buy+'</b> → <b>'+t.sell+'</b></span>'
@@ -1464,7 +1634,29 @@ function renderLedger(filter){
       +'<span class="led-ret '+(t.ret>=0?"pos":"neg")+'">'+retTxt+'</span>'
       +'<span class="led-chev">›</span></button>'
       +'<div class="led-note"><div class="led-note-time">'+tradeTimeline(t)+'</div>'+t.note+'</div></div>';
-  }).join("");
+  }
+  $("#ledgerBody").innerHTML=groups.length?groups.map(function(g){
+    var gw=g.rows.filter(function(t){return t.ret>0}).length;
+    var avg=g.rows.reduce(function(a,t){return a+t.ret},0)/g.rows.length;
+    var wr=gw/g.rows.length*100;
+    var wrTxt=(Math.round(wr*10)/10).toString().replace(/\.0$/,"");
+    var avgTxt=(avg>=0?"+":"−")+Math.abs(avg).toFixed(2)+"%";
+    var head='<div class="led-group"><h3>'+g.mk.slice(0,4)+' 年 '+parseInt(g.mk.slice(5),10)+' 月</h3>'
+      +'<span class="lg-stats">'+g.rows.length+' 笔 · 胜率 '+wrTxt+'% · 等权平均 <span class="'+(avg>=0?"pos":"neg")+'">'+avgTxt+'</span></span>'
+      +'<span class="lg-note">等权平均，非组合累计</span></div>';
+    return head+g.rows.map(rowHtml).join("");
+  }).join(""):'<div class="led-empty">'
+    +(sectorFilter?sectorFilter.monthLabel+" · "+sectorFilter.tick+" 无已平仓流水"
+      +(sectorFilter.tick==="现金"?"（现金不产生流水笔次）":"")+"。清除圆环筛选可看全部。"
+      :"当前筛选下无流水。")
+    +'</div>';
+  var badge=$("#sectorBadge");
+  if(sectorFilter){
+    $("#sectorBadgeText").textContent="圆环筛选："+sectorFilter.monthLabel+" · "+sectorFilter.tick+" · 显示 "+rows.length+" 笔";
+    badge.classList.add("on");
+  }else{
+    badge.classList.remove("on");
+  }
   $$(".led-row").forEach(function(r){
     r.addEventListener("click",function(){
       var item=r.parentNode,open=item.classList.toggle("open");
@@ -1472,7 +1664,7 @@ function renderLedger(filter){
     });
   });
   var wins=rows.filter(function(t){return t.ret>0}).length;
-  $("#ledgerCount").textContent="显示 "+rows.length+" 笔 · 其中盈利 "+wins+" 笔、亏损 "+(rows.length-wins)+" 笔。收益横条以全期最佳单笔 +43.88% 为满格基准，0% 为中轴。";
+  $("#ledgerCount").textContent="显示 "+rows.length+" 笔 · 其中盈利 "+wins+" 笔、亏损 "+(rows.length-wins)+" 笔。按卖出月份分组，组头小计为等权平均、非组合累计；每行左缘 3px 边条随当前涨跌色向标盈利／亏损。收益横条以全期最佳单笔 +43.88% 为满格基准，0% 为中轴。";
 }
 renderLedger("all");
 $$("[data-filter]").forEach(function(b){
@@ -1480,6 +1672,15 @@ $$("[data-filter]").forEach(function(b){
     $$("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
     renderLedger(b.dataset.filter);
   });
+});
+document.addEventListener("mokmok-sector-filter",function(e){
+  sectorFilter=e.detail||null;
+  renderLedger();
+});
+$("#sectorBadgeClear").addEventListener("click",function(){
+  sectorFilter=null;
+  document.dispatchEvent(new CustomEvent("mokmok-sector-clear"));
+  renderLedger();
 });
 
 /* journal: per-trade cumulative curve (equal-weight compounding) */

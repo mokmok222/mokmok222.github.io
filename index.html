@@ -89,6 +89,8 @@ button{font:inherit;cursor:pointer}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .key{width:22px;height:3px;border-radius:2px;display:inline-block}
+.key-dash{width:26px;height:0;border-top:3px dashed currentColor;display:inline-block}
+.key-dash-up{width:26px;height:0;border-top:3px dashed var(--up);display:inline-block;opacity:.65}
 .key-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1.5px currentColor}
 .tooltip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:7px 11px;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;transform:translate(-50%,-115%)}
 .tooltip.on{opacity:1}
@@ -161,12 +163,19 @@ button{font:inherit;cursor:pointer}
 @media(max-width:640px){.pie-stage{height:292px}.pie-label{font-size:12.5px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#pieCanvas,.pie-label{transition:none}}
 
-/* monthly 3D pillow donuts (journal) — same texture recipe as overview */
-.monthly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+/* monthly 3D pillow donuts (journal) — same texture recipe and
+   gesture camera as the overview ring */
+.monthly-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
 @media(max-width:900px){.monthly-grid{grid-template-columns:1fr}}
 .month-cell{border:1px solid var(--line2);border-radius:12px;padding:14px 14px 12px;background:#FCFBF8}
-.month-stage{position:relative;height:238px;border-radius:12px;background:radial-gradient(ellipse at 50% 36%,#FFFFFF 0,#F4F2EC 60%,#ECE9E0 100%);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,inset 0 -16px 30px rgba(47,72,88,.08);overflow:hidden}
-.month-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.month-stage{position:relative;height:262px;border-radius:12px;background:radial-gradient(ellipse at 50% 36%,#FFFFFF 0,#F4F2EC 60%,#ECE9E0 100%);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,inset 0 -16px 30px rgba(47,72,88,.08);overflow:hidden;touch-action:none;cursor:grab}
+.month-stage:active{cursor:grabbing}
+.month-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.month-stage.ready canvas{opacity:1}
+.month-reset{position:absolute;right:12px;top:12px;z-index:4;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--muted);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700}
+.month-reset:hover{color:var(--ink)}
+.month-hint{position:absolute;left:14px;bottom:10px;font-size:11.5px;color:var(--faint);pointer-events:none;z-index:3}
+@media(prefers-reduced-motion:reduce){.month-stage canvas{transition:none}}
 .month-center{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.3;white-space:nowrap}
 .month-center b{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600}
 .month-center span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-left:5px}
@@ -551,17 +560,20 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     </div>
 
     <div class="card">
-      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">起点 10/30 归一化 0% · Y 轴自动缩放 · 仅标已记录收市点</span></div>
+      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">组合实线 vs 标普／纳指／恒生／上证虚线 · 起点 10-30 归一化 0%</span></div>
       <div class="chart-wrap" id="equityWrap">
-        <div id="equityChart" role="img" aria-label="累计收益曲线：10月30日0%，11月27日加5.89%，12月15日加3.41%，16日加7.28%，17日加12.40%，18日加13.16%，21日加15.65%，22日约加12.78%，23日约加12.74%，24日约加13.37%，28日约加13.84%；标普窗口终点减2.13%，纳指减1.36%"></div>
+        <div id="equityChart" role="img" aria-label="累计净值对比图：组合10月30日0%，12月17日加12.40%，18日加13.16%，21日加15.65%，22日约加12.78%，23日约加12.74%，24日约加13.37%，28日约加13.84%，点与点连线，10月30日至12月17日为虚线段，该段无逐日记录、直线连接非逐日走势；四条基准虚线均由10月30日0%直连至12月28日终点、无中间逐日点：标普500减2.13%，纳指减1.36%（25437至25090.63），恒生减3.91%（23294.42至22383.55），上证减1.26%（3599.02至3553.67）"></div>
         <div class="tooltip mono" id="equityTip"></div>
       </div>
       <div class="legend">
-        <span><i class="key" style="background:var(--up)"></i>我（已记录收市点，虚线段为缺日）</span>
-        <span style="color:var(--slate)"><i class="key-dot" style="background:var(--slate)"></i>标普 500 仅起讫点、不连线（−2.13%）</span>
-        <span style="color:#8A948E"><i class="key-dot" style="background:#8A948E"></i>纳斯达克综合仅起讫点、不连线（−1.36%）</span>
+        <span><i class="key" style="background:var(--up)"></i>组合累计（实线）约 +13.84%</span>
+        <span><i class="key-dash-up"></i>组合 10-30 → 12-17（虚线段）</span>
+        <span style="color:#2F4858"><i class="key-dash"></i>标普 500（虚线）−2.13%</span>
+        <span style="color:#7B5EA7"><i class="key-dash"></i>纳指（虚线）−1.36%（25,437 → 25,090.63）</span>
+        <span style="color:#B07D2B"><i class="key-dash"></i>恒生（虚线）−3.91%（23,294.42 → 22,383.55）</span>
+        <span style="color:#2E86AB"><i class="key-dash"></i>上证（虚线）−1.26%（3,599.02 → 3,553.67）</span>
       </div>
-      <p class="footnote">归因桥 12/24 → 12/28：累计约 +13.37%，当日约 +0.42%（ANTD 当日约 +4.03%），链式合并 1.1337 × 1.0042 − 1 ＝ 约 +13.84%；ANTD 累计浮盈贡献约 +0.71pp。已记录高位 12/21 约 +15.65%，现距高位 −1.81pp。</p>
+      <p class="footnote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。四条基准虚线（标普 −2.13%、纳指 −1.36%、恒生 −3.91%、上证 −1.26%）均按同一窗口起讫直连对比：10-30 归一化 0% → 12-28 终点，无中间逐日点、直线连接非逐日走势，只作起讫对比。归因桥 12/24 → 12/28：累计约 +13.37%，当日约 +0.42%（ANTD 当日约 +4.03%），链式合并 1.1337 × 1.0042 − 1 ＝ 约 +13.84%；ANTD 累计浮盈贡献约 +0.71pp。已记录高位 12/21 约 +15.65%，现距高位 −1.81pp。</p>
     </div>
 
     <div class="stack">
@@ -662,24 +674,15 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
   <!-- ============ JOURNAL ============ -->
   <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal">
     <div class="card">
-      <div class="card-head"><h2>月度仓位结构</h2><span class="card-hint">2026 年 10 月起 · 每月一只 3D 枕形圆环</span></div>
-      <p class="footnote" style="margin:0">口径：10 月、11 月当时未记录市值占比，圆环按该月持有过的股票等分显示，仅表示持有构成、<b>非市值占比</b>；12 月为已知最新占比（12/28 收市）。</p>
+      <div class="card-head"><h2>月度仓位结构</h2><span class="card-hint">2026 年 11 月起 · 每月一只 3D 枕形圆环</span></div>
+      <p class="footnote" style="margin:0">口径：11 月当时未记录市值占比，圆环按该月持有过的股票等分显示，仅表示持有构成、<b>非市值占比</b>；12 月为已知最新占比（12/28 收市）。</p>
       <div class="monthly-grid">
         <div class="month-cell">
-          <div class="month-stage" role="img" aria-label="2026年10月3D枕形圆环：该月持有过1只股票DRAL，按股票等分显示，非市值占比">
-            <canvas data-month-pie="oct"></canvas>
-            <div class="month-center"><b>1 只</b><span>持有过</span></div>
-          </div>
-          <div class="month-title"><h3>2026 年 10 月</h3><span class="mono">等分 · 非市值占比</span></div>
-          <p class="month-basis">该月持有过的股票，按只数等分。</p>
-          <div class="month-legend">
-            <span><i class="sw" style="background:oklch(64% 0.12 28)"></i>DRAL</span>
-          </div>
-        </div>
-        <div class="month-cell">
-          <div class="month-stage" role="img" aria-label="2026年11月3D枕形圆环：该月持有过9只股票SKHX、TQQQ、FBL、AVGG、BAC、NVDX、SOXS、SOXL、DRAL，每只等分九分之一，非市值占比">
+          <div class="month-stage" role="img" aria-label="2026年11月3D枕形圆环：该月持有过9只股票SKHX、TQQQ、FBL、AVGG、BAC、NVDX、SOXS、SOXL、DRAL，每只等分九分之一，非市值占比。可横向拖动旋转，双指缩放">
             <canvas data-month-pie="nov"></canvas>
             <div class="month-center"><b>9 只</b><span>等分</span></div>
+            <button class="month-reset" type="button" data-month-reset="nov">回正</button>
+            <span class="month-hint">横拖旋转 · 双指缩放 · 上下滑动页面</span>
           </div>
           <div class="month-title"><h3>2026 年 11 月</h3><span class="mono">等分 · 非市值占比</span></div>
           <p class="month-basis">该月持有过的股票，按只数等分（每只 1/9）。</p>
@@ -696,9 +699,11 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           </div>
         </div>
         <div class="month-cell">
-          <div class="month-stage" role="img" aria-label="2026年12月最新3D枕形圆环，12月28日收市市值占比：现金约89.3%，ANTD约10.7%">
+          <div class="month-stage" role="img" aria-label="2026年12月最新3D枕形圆环，12月28日收市市值占比：现金约89.3%，ANTD约10.7%。可横向拖动旋转，双指缩放">
             <canvas data-month-pie="dec"></canvas>
             <div class="month-center"><b>89.3%</b><span>现金</span></div>
+            <button class="month-reset" type="button" data-month-reset="dec">回正</button>
+            <span class="month-hint">横拖旋转 · 双指缩放 · 上下滑动页面</span>
           </div>
           <div class="month-title"><h3>2026 年 12 月</h3><span class="mono">12/28 收市占比</span></div>
           <p class="month-basis">已知最新市值占比（12/28 收市），非全月平均。</p>
@@ -868,61 +873,91 @@ $$("[data-mode-btn]").forEach(function(btn){
   });
 });
 
-/* equity curve */
+/* equity curve: portfolio solid vs four dashed benchmarks
+   (S&P 500 / Nasdaq / Hang Seng / SSE, Maitian-style axes).
+   Benchmarks have start/end only: straight dashed lines from
+   10/30 (0%) to 12/28, never a daily path. */
 var pts=[
  {d:"10/30",v:0,label:"窗口起点（归一化）"},
- {d:"11/27",v:5.89},{d:"12/15",v:3.41},{d:"12/16",v:7.28},{d:"12/17",v:12.40},
+ {d:"12/17",v:12.40},
  {d:"12/18",v:13.16},{d:"12/21",v:15.65},{d:"12/22",v:12.78,approx:1},{d:"12/23",v:12.74,approx:1},{d:"12/24",v:13.37,approx:1},{d:"12/28",v:13.84,approx:1}
+];
+var benchmarks=[
+ {name:"标普 500",short:"标普",v:-2.13,color:"#2F4858",dash:"8 5",levels:""},
+ {name:"纳指",short:"纳指",v:-1.36,color:"#7B5EA7",dash:"5 5",levels:"25,437 → 25,090.63"},
+ {name:"恒生",short:"恒生",v:-3.91,color:"#B07D2B",dash:"10 4 2 4",levels:"23,294.42 → 22,383.55"},
+ {name:"上证",short:"上证",v:-1.26,color:"#2E86AB",dash:"3 4",levels:"3,599.02 → 3,553.67"}
 ];
 var dayIdx=function(d){var p=d.split("/");return (Date.UTC(2026,+p[0]-1,+p[1])-Date.UTC(2026,9,30))/86400000};
 function renderEquity(){
   var DC=dirColors();
-  var W=1040,H=346,L=56,R=96,T=26,B=40,iw=W-L-R,ih=H-T-B;
-  var vals=pts.map(function(p){return p.v}).concat([-2.13,-1.36]);
-  var mn=Math.floor(Math.min.apply(null,vals)-2),mx=Math.ceil(Math.max.apply(null,vals)+2);
+  var W=1040,H=388,L=58,R=124,T=30,B=46,iw=W-L-R,ih=H-T-B;
+  var mn=-6,mx=18;
   var maxDay=dayIdx("12/28");
   var X=function(d){return L+dayIdx(d)/maxDay*iw};
   var Y=function(v){return T+(mx-v)/(mx-mn)*ih};
+  var xTicks=["10/30","11/10","11/20","12/01","12/10","12/17","12/21","12/24","12/28"];
+  var yTicks=[-5,0,5,10,15];
   var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
-  for(var g=mn;g<=mx;g+=4){
-    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="'+(g===0?"#B9BDB4":"#EFEEE9")+'" stroke-width="'+(g===0?1.6:1)+'"/>';
-    s+='<text x="'+(L-9)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="12" fill="#98A29A" font-family="IBM Plex Mono,monospace">'+(g>0?"+":"")+g+'%</text>';
-  }
-  /* area under solid segment (12/15 onward) */
-  var solid=pts.slice(2);
-  var area="M"+X(solid[0].d)+" "+Y(0);
+  /* horizontal grid + Y % ticks */
+  yTicks.forEach(function(g){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="'+(g===0?"#B9BDB4":"#E9E7E0")+'" stroke-width="'+(g===0?1.6:1)+'"/>';
+    s+='<text x="'+(L-10)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#68736C" font-family="IBM Plex Mono,monospace">'+(g>0?"+":"")+g+'%</text>';
+  });
+  /* vertical grid + X date ticks */
+  xTicks.forEach(function(d,i){
+    var x=X(d);
+    s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#EFEEE9" stroke-width="1"/>';
+    s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(H-B)+'" y2="'+(H-B+6)+'" stroke="#B9BDB4" stroke-width="1.4"/>';
+    var anchor=i===0?"start":(i===xTicks.length-1?"end":"middle");
+    var lx=i===0?x-2:(i===xTicks.length-1?x+2:x);
+    s+='<text x="'+lx.toFixed(1)+'" y="'+(H-B+24)+'" text-anchor="'+anchor+'" font-size="12" fill="#68736C" font-family="IBM Plex Mono,monospace">'+d.replace("/","-")+'</text>';
+  });
+  /* axes */
+  s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
+  /* area under solid segment (12/17 onward) */
+  var solid=pts.slice(1);
+  var area="M"+X(solid[0].d).toFixed(1)+" "+Y(0).toFixed(1);
   solid.forEach(function(p){area+=" L"+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)});
-  area+=" L"+X("12/28")+" "+Y(0)+" Z";
+  area+=" L"+X("12/28").toFixed(1)+" "+Y(0).toFixed(1)+" Z";
   s+='<path d="'+area+'" fill="'+DC.upArea+'"/>';
-  /* dashed gap segments */
-  for(var i=0;i<2;i++){
-    s+='<line x1="'+X(pts[i].d)+'" y1="'+Y(pts[i].v)+'" x2="'+X(pts[i+1].d)+'" y2="'+Y(pts[i+1].v)+'" stroke="'+DC.up+'" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round" opacity=".65"/>';
-  }
+  /* four dashed benchmarks: 10/30 (0%) straight to 12/28 endpoint;
+     end labels sit in lanes (min 18px apart) with leader lines,
+     since 上证/纳指/标普 endpoints land within ~11px of each other */
+  benchmarks.forEach(function(b){
+    s+='<line x1="'+X("10/30").toFixed(1)+'" y1="'+Y(0).toFixed(1)+'" x2="'+X("12/28").toFixed(1)+'" y2="'+Y(b.v).toFixed(1)+'" stroke="'+b.color+'" stroke-width="2.2" stroke-dasharray="'+b.dash+'" stroke-linecap="round" opacity=".85"/>';
+  });
+  var laneY=null;
+  benchmarks.slice().sort(function(a,b){return b.v-a.v}).forEach(function(b){
+    var ey=Y(b.v);
+    var ly=laneY===null?ey-18:Math.max(ey,laneY+18);
+    laneY=ly;
+    var ex=X("12/28");
+    s+='<path d="M'+(ex+6).toFixed(1)+' '+ey.toFixed(1)+' L'+(ex+10).toFixed(1)+' '+ly.toFixed(1)+'" fill="none" stroke="'+b.color+'" stroke-width="1.2" opacity=".7"/>';
+    s+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="5" fill="'+b.color+'" stroke="#fff" stroke-width="2"><title>'+b.name+' 10-30 0% → 12-28 −'+Math.abs(b.v).toFixed(2)+'%'+(b.levels?'（'+b.levels+'）':'')+'</title></circle>';
+    s+='<text x="'+(ex+13).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" font-size="12.5" font-weight="600" fill="'+b.color+'">'+b.short+' −'+Math.abs(b.v).toFixed(2)+'%</text>';
+  });
+  /* portfolio dashed segment 10/30 -> 12/17 (no daily records) */
+  s+='<line x1="'+X(pts[0].d).toFixed(1)+'" y1="'+Y(pts[0].v).toFixed(1)+'" x2="'+X(pts[1].d).toFixed(1)+'" y2="'+Y(pts[1].v).toFixed(1)+'" stroke="'+DC.up+'" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" opacity=".65"/>';
+  s+='<text x="'+(L+12)+'" y="'+(T+18)+'" font-size="12" fill="#68736C">虚线段 10-30 → 12-17：无逐日记录 · 直线连接非逐日走势</text>';
+  /* portfolio solid line 12/17 onward */
   var line=solid.map(function(p,j){return (j?"L":"M")+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)}).join(" ");
   s+='<path d="'+line+'" fill="none" stroke="'+DC.up+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-  /* index endpoints only */
-  [["标普 −2.13%",-2.13,"#2F4858"],["纳指 −1.36%",-1.36,"#8A948E"]].forEach(function(ix){
-    s+='<circle cx="'+X("10/30")+'" cy="'+Y(0)+'" r="5" fill="'+ix[2]+'" stroke="#fff" stroke-width="2"/>';
-    s+='<circle cx="'+X("12/28")+'" cy="'+Y(ix[1])+'" r="5.5" fill="'+ix[2]+'" stroke="#fff" stroke-width="2"/>';
-    s+='<text x="'+(X("12/28")+12)+'" y="'+(Y(ix[1])+4)+'" font-size="12.5" font-weight="600" fill="'+ix[2]+'">'+ix[0]+'</text>';
-  });
+  /* known points */
   pts.forEach(function(p){
-    s+='<circle class="eq-pt" data-d="'+p.d+'" data-v="'+p.v+'" data-a="'+(p.approx?1:0)+'" cx="'+X(p.d)+'" cy="'+Y(p.v)+'" r="'+(p.d==="12/28"?6.5:5)+'" fill="'+DC.up+'" stroke="#fff" stroke-width="2.2" style="cursor:pointer"/>';
-    if(["10/30","11/27","12/15","12/18","12/21","12/28"].indexOf(p.d)>=0){
-      var stag=(p.d==="12/18")?16:0;
-      s+='<text x="'+X(p.d)+'" y="'+(H-14+stag)+'" text-anchor="middle" font-size="12" fill="#68736C" font-family="IBM Plex Mono,monospace">'+p.d+'</text>';
-    }
+    s+='<circle class="eq-pt" data-d="'+p.d.replace("/","-")+'" data-v="'+p.v+'" data-a="'+(p.approx?1:0)+'" cx="'+X(p.d).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(p.d==="12/28"?6.5:5)+'" fill="'+DC.up+'" stroke="#fff" stroke-width="2.2" style="cursor:pointer"/>';
   });
-  var peak=pts[6];
-  s+='<text x="'+X(peak.d)+'" y="'+(Y(peak.v)-14)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+DC.up+'" font-family="IBM Plex Mono,monospace">高位 +15.65%</text>';
-  s+='<text x="'+(X("12/28")+12)+'" y="'+(Y(13.84)+4)+'" font-size="13" font-weight="700" fill="'+DC.up+'">我 约 +13.84%</text>';
+  var peak=pts[3];
+  s+='<text x="'+X(peak.d).toFixed(1)+'" y="'+(Y(peak.v)-14).toFixed(1)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+DC.up+'" font-family="IBM Plex Mono,monospace">高位 +15.65%</text>';
+  s+='<text x="'+(X("12/28")+12).toFixed(1)+'" y="'+(Y(13.84)+4).toFixed(1)+'" font-size="13" font-weight="700" fill="'+DC.up+'">组合 约 +13.84%</text>';
   s+='</svg>';
   $("#equityChart").innerHTML=s;
   var tip=$("#equityTip"),wrap=$("#equityWrap");
   $$(".eq-pt").forEach(function(c){
     function show(){
       var r=c.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
-      tip.textContent=c.dataset.d+" · 累计 "+(c.dataset.a==="1"?"约 ":"")+(+c.dataset.v>=0?"+":"")+ (+c.dataset.v).toFixed(2)+"%";
+      tip.textContent=c.dataset.d+" · 组合累计 "+(c.dataset.a==="1"?"约 ":"")+(+c.dataset.v>=0?"+":"")+ (+c.dataset.v).toFixed(2)+"%";
       tip.style.left=(r.left-wr.left+r.width/2)+"px";
       tip.style.top=(r.top-wr.top)+"px";
       tip.classList.add("on");
@@ -1166,15 +1201,15 @@ renderState();
 })();
 
 
-/* monthly 3D pillow donuts: same texture recipe as the overview ring
-   (OKLCH equal-lightness, three-tier faces, pillow crown, white edge
-   highlight, contact shadow). Oct/Nov had no recorded market-value
-   weights, so slices are equal shares per held ticker — never weights. */
+/* monthly 3D pillow donuts (journal, Nov onward): same texture recipe
+   and gesture camera as the overview ring — slow turntable, horizontal
+   drag rotates, vertical touch scrolls the page, pinch / ctrl-wheel
+   zooms, mouse vertical adjusts tilt, stop-time supersampling.
+   Nov had no recorded market-value weights, so slices are equal shares
+   per held ticker — never weights. Dec is the known 12/28 mix. */
 (function(){
-  var tilt=0.64;
   var novTickers=["SKHX","TQQQ","FBL","AVGG","BAC","NVDX","SOXS","SOXL","DRAL"];
   var months={
-    oct:{rot:-Math.PI/2,segs:[{pct:100,hue:28,chroma:0.12}]},
     nov:{rot:-Math.PI/2,segs:novTickers.map(function(t,i){
       return {pct:100/novTickers.length,hue:20+i*40,chroma:0.085};
     })},
@@ -1183,16 +1218,25 @@ renderState();
       {pct:10.7,hue:25,chroma:0.135}
     ]}
   };
-  function drawOne(canvas,cfg){
-    var stage=canvas.parentNode,w=stage.clientWidth,h=stage.clientHeight;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var states=$$("[data-month-pie]").map(function(canvas){
+    var cfg=months[canvas.dataset.monthPie];
+    return {canvas:canvas,stage:canvas.parentNode,cfg:cfg,initRot:cfg.rot,
+      rot:cfg.rot,tilt:0.64,zoom:1,dragging:false,
+      holdUntil:performance.now()+1600,visible:true,lastT:0,ssTimer:null,
+      pointers:{},pinchD:0,mode:null,sx:0,sy:0};
+  });
+  function draw(st,scale){
+    var stage=st.stage,canvas=st.canvas,w=stage.clientWidth,h=stage.clientHeight;
     if(!w||!h)return;
     var ctx=canvas.getContext("2d");
-    var sc=Math.min((window.devicePixelRatio||1)*1.75,3);
+    var dpr=window.devicePixelRatio||1;
+    var sc=scale||Math.min(dpr,2);
     canvas.width=Math.round(w*sc);canvas.height=Math.round(h*sc);
     ctx.setTransform(sc,0,0,sc,0,0);
     ctx.clearRect(0,0,w,h);
-    var cx=w/2,cy=h/2-6;
-    var R=Math.min(w*0.34,118),r=R*0.54,thick=R*0.24;
+    var tilt=st.tilt,cx=w/2,cy=h/2-6;
+    var R=Math.min(w*0.34,132)*st.zoom,r=R*0.54,thick=R*0.24;
     function col(seg,L){return "oklch("+L.toFixed(1)+"% "+seg.chroma+" "+seg.hue+")"}
     function pt(rad,th,dy){return [cx+rad*Math.cos(th),cy+rad*tilt*Math.sin(th)+(dy||0)]}
     function quad(p1,p2,p3,p4,fill){
@@ -1204,8 +1248,8 @@ renderState();
     var sh=ctx.createRadialGradient(0,0,R*0.2,0,0,R*1.02);
     sh.addColorStop(0,"rgba(28,36,32,.20)");sh.addColorStop(0.72,"rgba(28,36,32,.10)");sh.addColorStop(1,"rgba(28,36,32,0)");
     ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R*1.02,0,Math.PI*2);ctx.fill();ctx.restore();
-    var gap=cfg.segs.length>1?0.014:0,start=cfg.rot;
-    var items=cfg.segs.map(function(seg){
+    var gap=st.cfg.segs.length>1?0.014:0,start=st.rot;
+    var items=st.cfg.segs.map(function(seg){
       var sweep=seg.pct/100*Math.PI*2;
       var it={seg:seg,a0:start+gap/2,a1:start+sweep-gap/2,mid:start+sweep/2};
       start+=sweep;return it;
@@ -1221,7 +1265,7 @@ renderState();
         th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
         quad(pt(R,th),pt(R,th2),pt(R,th2,thick),pt(R,th,thick),col(seg,53+6*Math.sin(th)+4*Math.cos(th-0.9)));
       }
-      if(cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
+      if(st.cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
         quad(pt(R,a),pt(r,a),pt(r,a,thick),pt(R,a,thick),col(seg,50+4*Math.cos(a-0.9)));
       });
       var bands=10;
@@ -1241,17 +1285,39 @@ renderState();
       ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.stroke();
       ctx.beginPath();ctx.ellipse(cx,cy,(R+r)/2,(R+r)/2*tilt,0,it.a0,it.a1);
       ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=R*0.09;ctx.stroke();
-      if(cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
+      if(st.cfg.segs.length>1)[it.a0,it.a1].forEach(function(a){
         var p1=pt(R,a),p2=pt(r,a);
         ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
         ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.6;ctx.stroke();
       });
     });
+    st.stage.classList.add("ready");
   }
-  function drawAll(){
-    $$("[data-month-pie]").forEach(function(c){drawOne(c,months[c.dataset.monthPie])});
+  function supersample(st){
+    draw(st,Math.min((window.devicePixelRatio||1)*1.75,3));
+  }
+  function drawAll(){states.forEach(function(st){supersample(st)})}
+  /* shared turntable, throttled to ~30fps: rotation is slow and two
+     rings animate at once; dragging still redraws every pointer move */
+  var lastFrame=0;
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(reduced||t-lastFrame<33)return;
+    lastFrame=t;
+    states.forEach(function(st){
+      if(st.dragging||!st.visible||t<st.holdUntil||st.stage.clientWidth===0){st.lastT=t;return}
+      var dt=Math.min(66,t-(st.lastT||t));st.lastT=t;
+      st.rot+=dt*0.0001; /* same slow turntable as the overview ring */
+      draw(st);
+    });
   }
   drawAll();
+  requestAnimationFrame(loop);
+  if("IntersectionObserver" in window){
+    states.forEach(function(st){
+      new IntersectionObserver(function(en){st.visible=en[0].isIntersecting}).observe(st.stage);
+    });
+  }
   /* journal panel starts hidden (zero width): redraw once it opens */
   var journalTab=$("#tab-journal");
   if(journalTab)journalTab.addEventListener("click",function(){
@@ -1262,10 +1328,68 @@ renderState();
     var ro=new ResizeObserver(function(){
       clearTimeout(roT);roT=setTimeout(drawAll,60);
     });
-    $$(".month-stage").forEach(function(s){ro.observe(s)});
+    states.forEach(function(st){ro.observe(st.stage)});
   }else{
     window.addEventListener("resize",drawAll);
   }
+  /* gesture camera per ring, identical rules to the overview ring */
+  states.forEach(function(st){
+    var stage=st.stage;
+    stage.addEventListener("pointerdown",function(e){
+      if(e.target.classList&&e.target.classList.contains("month-reset"))return;
+      st.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      st.dragging=true;st.mode=null;st.sx=e.clientX;st.sy=e.clientY;
+      clearTimeout(st.ssTimer);
+      if(Object.keys(st.pointers).length===2){
+        var p=Object.keys(st.pointers).map(function(k){return st.pointers[k]});
+        st.pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);st.mode="pinch";
+      }
+      try{stage.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    stage.addEventListener("pointermove",function(e){
+      if(!st.pointers[e.pointerId])return;
+      var prev=st.pointers[e.pointerId];
+      st.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      if(st.mode==="pinch"&&Object.keys(st.pointers).length===2){
+        var p=Object.keys(st.pointers).map(function(k){return st.pointers[k]});
+        var d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+        if(st.pinchD>0)st.zoom=Math.max(0.85,Math.min(1.3,st.zoom*d/st.pinchD));
+        st.pinchD=d;draw(st);return;
+      }
+      var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+      if(!st.mode&&Math.hypot(e.clientX-st.sx,e.clientY-st.sy)>7){
+        st.mode=(e.pointerType==="touch"&&Math.abs(e.clientY-st.sy)>Math.abs(e.clientX-st.sx)*1.35)?"scroll":"rotate";
+      }
+      if(st.mode==="scroll"){window.scrollBy(0,-dy);return}
+      if(st.mode==="rotate"){
+        st.rot+=dx*0.0085;
+        if(e.pointerType==="mouse")st.tilt=Math.max(0.52,Math.min(0.76,st.tilt+dy*0.0012));
+        draw(st);
+      }
+    });
+    function endPointer(e){
+      delete st.pointers[e.pointerId];
+      if(Object.keys(st.pointers).length===0){
+        st.dragging=false;st.mode=null;st.pinchD=0;
+        st.holdUntil=performance.now()+2600;
+        clearTimeout(st.ssTimer);st.ssTimer=setTimeout(function(){supersample(st)},300);
+      }
+    }
+    stage.addEventListener("pointerup",endPointer);
+    stage.addEventListener("pointercancel",endPointer);
+    stage.addEventListener("wheel",function(e){
+      if(!e.ctrlKey)return;
+      e.preventDefault();
+      st.zoom=Math.max(0.85,Math.min(1.3,st.zoom*(e.deltaY<0?1.06:0.94)));
+      st.holdUntil=performance.now()+2600;draw(st);
+      clearTimeout(st.ssTimer);st.ssTimer=setTimeout(function(){supersample(st)},300);
+    },{passive:false});
+    var reset=stage.querySelector("[data-month-reset]");
+    if(reset)reset.addEventListener("click",function(){
+      st.rot=st.initRot;st.tilt=0.64;st.zoom=1;
+      st.holdUntil=performance.now()+2600;supersample(st);
+    });
+  });
 })();
 
 /* ledger */

@@ -234,7 +234,7 @@ button{font:inherit;cursor:pointer}
 .riskbar-track{height:10px;border-radius:999px;background:var(--slate-bg);overflow:hidden}
 .riskbar-fill{height:100%;background:linear-gradient(90deg,#D99A26,var(--red));border-radius:999px}
 .ledger{border-top:2px solid var(--ink)}
-.led-head,.led-row{display:grid;grid-template-columns:198px 1.05fr 118px 100px 88px .9fr 80px 20px;gap:10px;align-items:center}
+.led-head,.led-row{display:grid;grid-template-columns:198px 1.05fr 138px 100px 88px .9fr 80px 20px;gap:10px;align-items:center}
 .led-plan,.led-dev{font-size:12.5px;line-height:1.5}
 .led-plan small,.led-dev small{display:none}
 .led-head{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding:9px 4px;border-bottom:1px solid var(--line)}
@@ -248,7 +248,7 @@ button{font:inherit;cursor:pointer}
 .led-tick{font-weight:700;font-size:14.5px;line-height:1.4}
 .led-tick .pill{margin-left:6px;vertical-align:1px}
 .led-tick small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
-.led-price{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.led-price{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap;padding-right:16px}
 .led-price b{color:var(--ink);font-weight:600}
 .divbar{position:relative;height:16px;background:linear-gradient(90deg,var(--down-tint) 0 50%,var(--up-tint) 50% 100%);border-radius:4px}
 .divbar::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--ink);opacity:.45;transform:translateX(-50%)}
@@ -313,6 +313,7 @@ th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);letter-spac
 td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
 tr:last-child td{border-bottom:none}
 td.r,th.r{text-align:right}
+.tbl-scroll td:first-child,.tbl-scroll th:first-child{white-space:nowrap}
 @media(max-width:680px){.tbl-scroll{overflow:visible}th{white-space:normal}td,th{padding:8px 5px;font-size:12.5px}}
 
 /* triggers */
@@ -395,11 +396,11 @@ body[data-share-variant="wide"] .share-card--wide{display:block}
 .sc-wordmark{font-family:"Noto Serif SC",serif;font-size:5.4cqw;font-weight:700;line-height:1.1;white-space:nowrap}
 .sc-wordmark .o-ring{display:inline-block;width:.56em;height:.56em;border:.11em solid var(--green);border-radius:50%;margin:0 .02em;vertical-align:baseline;position:relative;top:.02em}
 .sc-date{font-size:2.9cqw;color:var(--muted);font-weight:500;white-space:nowrap}
-.sc-title{font-size:4.2cqw;font-weight:700;padding:5.5cqw 0 3cqw}
-.sc-stack{display:flex;height:7cqw;border-radius:1.6cqw;overflow:hidden;border:1px solid var(--line)}
-.sc-stack .seg{display:flex;align-items:center;justify-content:center;font-size:3cqw;font-weight:700;white-space:nowrap}
-.sc-rows{margin-top:3cqw}
-.sc-row{display:flex;align-items:center;gap:2cqw;padding:3.2cqw 0;border-bottom:1px solid var(--line);font-size:3.4cqw;white-space:nowrap}
+.sc-title{font-size:4.2cqw;font-weight:700;padding:7cqw 0 4cqw}
+.sc-stack{display:flex;flex:none;height:max(8.5cqw,36px);border-radius:1.6cqw;overflow:hidden;border:1px solid var(--line)}
+.sc-stack .seg{display:flex;align-items:center;justify-content:center;font-size:3cqw;font-weight:700;white-space:nowrap;padding:0 2.2cqw;min-width:0}
+.sc-rows{margin-top:4.5cqw}
+.sc-row{display:flex;align-items:center;gap:2cqw;padding:4.6cqw 1cqw 4.6cqw 0;border-bottom:1px solid var(--line);font-size:3.4cqw;white-space:nowrap}
 .sc-row:last-child{border-bottom:none}
 .sc-row .t{font-family:"IBM Plex Mono",monospace;font-weight:600;flex:1}
 .sc-row .w{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-weight:600}
@@ -413,7 +414,7 @@ body[data-share-variant="wide"] .share-card--wide{display:block}
 .share-card--wide .sc-wordmark{font-size:3.4cqw}
 .share-card--wide .sc-date{font-size:1.9cqw}
 .share-card--wide .sc-title{font-size:2.7cqw;padding:3.4cqw 0 2cqw}
-.share-card--wide .sc-stack{height:4.6cqw}
+.share-card--wide .sc-stack{height:max(5.2cqw,32px)}
 .share-card--wide .sc-stack .seg{font-size:2cqw}
 .share-card--wide .sc-row{font-size:2.2cqw;padding:2cqw 0}
 .share-card--wide .sc-exp{font-size:2.2cqw}
@@ -529,7 +530,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview"><span class="tab-en">OVERVIEW</span>总览</button>
     <button class="tab" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-tab="journal"><span class="tab-en">JOURNAL</span>交易流水</button>
     <button class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="false" data-tab="radar"><span class="tab-en">RADAR &amp; TRIGGERS</span>雷达与触发</button>
-    <button class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" data-tab="research"><span class="tab-en">RESEARCH</span>深度研究</button>
+    <button class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" data-tab="research"><span class="tab-en">RESEARCH</span>研究</button>
   </nav>
 
   <!-- ============ OVERVIEW ============ -->
@@ -634,7 +635,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           <div class="hold-head">
             <span class="hold-ticker">ANTD</span>
             <span class="pill red">−2× 做空 Anthropic</span>
-            <span class="pill slate">占比约 10.7%</span>
+            <span class="pill slate">占比约 10.7%（开仓约 10%，现因浮盈升至约 10.7%）</span>
             <span class="hold-ret pos">▲ 约 +7.44%</span>
           </div>
           <div class="hold-meta">买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 成本 <b class="mono">$3.36</b> · 收市 <b class="mono">$3.61</b>（当日约 +4.03%）· 浮盈贡献约 +0.71pp · ANT 收 <b class="mono">$154.16</b></div>
@@ -728,7 +729,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
       <p class="footnote" style="margin:0 0 12px">17 笔已平仓买卖日期齐全，持有日数按自然日计（卖出日减买入日）。</p>
       <div class="plan-summary" id="planSummary" aria-label="计划与实际偏离汇总"></div>
       <p class="footnote" id="planSummaryNote" style="margin:0 0 4px"></p>
-      <div class="current-plan"><span class="pill slate">现仓计划 · 未平仓</span><b>ANTD −2×</b> 买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 止盈：浮盈 <b class="mono">+45% 至 +50%</b>（<b class="mono">$4.88–5.05</b>）评估减半 · 止损：ANT <b class="mono">175</b> 与 ANTD <b class="mono">$3.03–3.10</b> 两口径未定，照总览持仓区间尺显示 · 仓位约 10.7% 封顶、不再加仓。现仓未平仓，不入上方已平仓汇总。</div>
+      <div class="current-plan"><span class="pill slate">现仓计划 · 未平仓</span><b>ANTD −2×</b> 买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 止盈：浮盈 <b class="mono">+45% 至 +50%</b>（<b class="mono">$4.88–5.05</b>）评估减半 · 止损：ANT <b class="mono">175</b> 与 ANTD <b class="mono">$3.03–3.10</b> 两口径未定，照总览持仓区间尺显示 · 仓位约 10.7% 封顶、不再加仓（开仓约 10%，现因浮盈升至约 10.7%）。现仓未平仓，不入上方已平仓汇总。</div>
       <div class="riskbar">
         <div class="riskbar-top"><span>风控 · <b>杠杆工具笔数占比</b></span><span class="mono"><b>15 / 17 笔 · 约 88.2%</b>（无杠杆／备兑 2 笔）</span></div>
         <div class="riskbar-track"><div class="riskbar-fill" style="width:88.2%"></div></div>
@@ -758,7 +759,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           <button type="button" data-mode-btn="radar" data-mode="3d" aria-pressed="false">3D</button>
         </span>
       </div>
-      <p class="footnote" style="margin:0 0 6px">红线＝52 周低（证伪参考）· 浅绿带＝目标狙击区 · 圆点＝12/28 最新收市 · 无狙击区者显示 52 周区间与距高幅度。每行细线为「52 周低 → 现价 → 52 周高」三锚点线，横轴是锚点顺序、不是时间轴，不代表逐日走势；ANT 只有现价与止损 $175 两锚点，以虚线连接。</p>
+      <p class="footnote" style="margin:0 0 6px">红线＝52 周低（证伪参考）· 浅绿带＝目标狙击区 · 圆点＝12/28 最新收市 · 无狙击区者显示 52 周区间与距高幅度。每行细线为「52 周低 → 现价 → 52 周高」三锚点线，横轴是锚点顺序、不是时间轴，不代表逐日走势；ANT 只有现价与止损 $175 两锚点，以虚线连接。RKLB／PL 为素材价待核实，未核实前不设 52 周锚点。</p>
       <div id="radarViz"><div id="radarBody"></div></div>
     </div>
 
@@ -773,6 +774,8 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
             <tr><td>A 组</td><td class="mono"><b>VST</b></td><td>现价 $147.99，远高于 $115–120 偏好区；站稳约 $128＋PUCT 无恶化</td></tr>
             <tr><td>A 组</td><td class="mono"><b>ANT</b></td><td>现价 $154.16；ANTD 止损线 $175，距止损约 +13.5%</td></tr>
             <tr><td>A 组</td><td class="mono"><b>CEG</b></td><td>已通电数据中心瓶颈</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>RKLB</b></td><td>太空赛道（见研究归档卡 2）；素材称 12/28 收 $54.21、落入 $50–56 区，素材价待核实</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>PL</b></td><td>太空赛道（见研究归档卡 2）；素材称 12/28 收 $12.13、落入 $11.00–12.80 区，素材价待核实</td></tr>
             <tr><td>B 组</td><td class="mono"><b>GOOG</b></td><td>2027E P/E 约 18×；GOOX 已清仓，现价 $285.76 高于 $265–278 狙击区</td></tr>
             <tr><td>B 组</td><td class="mono"><b>AVGO</b></td><td>AVGG 已止盈清仓；出口管制法案后观察</td></tr>
             <tr><td>B 组</td><td class="mono"><b>GLD + IBIT</b></td><td>12 月中下旬至 1 月初分批窗口</td></tr>
@@ -789,7 +792,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           <tbody>
             <tr><td class="mono">12/22</td><td>众议院 331–0 通过 AI 芯片出口管制法案；消费者信心 92.2（预期 101.9）</td></tr>
             <tr><td class="mono">12/23</td><td>GOOX 除息，官方派息 $1.6984／股，12/24 派付</td></tr>
-            <tr><td class="mono">12/24</td><td>平安夜半日市：GOOX 以 $45.50 清仓；ANTD 以 $3.36 新开仓（约 10%，不再加仓），交易窗 12/28–1/04，止损 ANT 175</td></tr>
+            <tr><td class="mono">12/24</td><td>平安夜半日市：GOOX 以 $45.50 清仓；ANTD 以 $3.36 新开仓（开仓约 10%，现因浮盈升至约 10.7%，不再加仓），交易窗 12/28–1/04，止损 ANT 175</td></tr>
             <tr><td class="mono">12/28</td><td>收市：标普 7,418.97（−0.16%）、纳指 25,090.63（−0.38%）、道指 50,481.92（−0.11%）；ANTD 收 $3.61（当日约 +4.03%），现金约 89.3%</td></tr>
             <tr><td>圣诞周</td><td>短交易周，流动性偏薄</td></tr>
           </tbody>
@@ -931,7 +934,7 @@ function renderEquity(){
   var laneY=null;
   benchmarks.slice().sort(function(a,b){return b.v-a.v}).forEach(function(b){
     var ey=Y(b.v);
-    var ly=laneY===null?ey-18:Math.max(ey,laneY+18);
+    var ly=laneY===null?ey:Math.max(ey,laneY+22);
     laneY=ly;
     var ex=X("12/28");
     s+='<path d="M'+(ex+6).toFixed(1)+' '+ey.toFixed(1)+' L'+(ex+10).toFixed(1)+' '+ly.toFixed(1)+'" fill="none" stroke="'+b.color+'" stroke-width="1.2" opacity=".7"/>';
@@ -1001,8 +1004,9 @@ function renderState(){
     var anchor=i===0?"start":(i===nodes.length-1?"end":"middle");
     var tx=i===0?X(i)-4:(i===nodes.length-1?X(i)+4:X(i));
     s+='<circle cx="'+X(i)+'" cy="'+Y(n.y)+'" r="6" fill="'+n.c+'" stroke="#fff" stroke-width="2.2"><title>'+n.d+" "+n.t+" · "+n.s+'</title></circle>';
-    s+='<text x="'+tx+'" y="'+(Y(n.y)-26)+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="700" fill="#1C2420">'+n.t+'</text>';
-    s+='<text x="'+tx+'" y="'+(Y(n.y)-10)+'" text-anchor="'+anchor+'" font-size="12" fill="#68736C">'+n.s+'</text>';
+    var below=n.t==="ANTD 开仓";
+    s+='<text x="'+tx+'" y="'+(below?Y(n.y)+24:Y(n.y)-26)+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="700" fill="#1C2420">'+n.t+'</text>';
+    s+='<text x="'+tx+'" y="'+(below?Y(n.y)+40:Y(n.y)-10)+'" text-anchor="'+anchor+'" font-size="12" fill="#68736C">'+n.s+'</text>';
     s+='<text x="'+X(i)+'" y="'+(H-16)+'" text-anchor="middle" font-size="12.5" fill="#68736C" font-family="IBM Plex Mono,monospace">'+n.d+'</text>';
   });
   s+='</svg>';
@@ -1506,7 +1510,7 @@ function renderJournal(){
     var isBest=p.tick==="AVGG",isWorst=p.tick==="DRAL";
     s+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="'+(i===points.length-1?6:4.2)+'" fill="'+(p.ret<0?DC.down:DC.up)+'" stroke="#fff" stroke-width="1.8">'
       +'<title>'+(p.tick?p.d+" "+p.tick+" "+(p.ret>=0?"+":"−")+Math.abs(p.ret).toFixed(2)+"% · 累计约 "+(p.v>=0?"+":"−")+Math.abs(p.v).toFixed(2)+"%":"起点 0%")+'</title></circle>';
-    if(isBest)s+='<text x="'+X(i)+'" y="'+(Y(p.v)-13)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+DC.up+'">AVGG +43.88%</text>';
+    if(isBest)s+='<text x="'+(X(i)-10)+'" y="'+(Y(p.v)-14)+'" text-anchor="end" font-size="12" font-weight="700" fill="'+DC.up+'">AVGG +43.88%</text>';
     if(isWorst)s+='<text x="'+(X(i)+6)+'" y="'+(Y(p.v)+20)+'" font-size="12" font-weight="700" fill="'+DC.down+'">DRAL −38.70%</text>';
     if(i%3===0||i===points.length-1){
       s+='<text x="'+X(i)+'" y="'+(H-16)+'" text-anchor="middle" font-size="11.5" fill="#68736C" font-family="IBM Plex Mono,monospace">'+p.d+'</text>';
@@ -1529,12 +1533,15 @@ var radar=[
  {tick:"TSM",name:"CoWoS 核心咽喉",now:348.03,zone:null,low:286.38,high:487.47},
  {tick:"GLD",name:"分批窗口 12 月中下旬–1 月初",now:329.02,zone:null,low:313.96,high:509.70},
  {tick:"IBIT",name:"分批窗口 12 月中下旬–1 月初",now:27.52,zone:null,low:24.02,high:55.60},
- {tick:"MSTR",name:"mNAV 曾低至 0.88 倍 · 不接飞刀",now:63.60,zone:null,low:51.65,high:197.00}
+ {tick:"MSTR",name:"mNAV 曾低至 0.88 倍 · 不接飞刀",now:63.60,zone:null,low:51.65,high:197.00},
+ {tick:"RKLB",name:"太空赛道 · 素材价待核实",now:54.21,zone:[50,56],low:null,high:null,pending:true},
+ {tick:"PL",name:"太空赛道 · 素材价待核实",now:12.13,zone:[11,12.8],low:null,high:null,pending:true}
 ];
 (function(){
   $("#radarBody").innerHTML=radar.map(function(r){
     var lo,hi;
-    if(r.zone){lo=Math.min(r.low,r.zone[0])*0.97;hi=Math.max(r.now,r.zone[1])*1.04;}
+    if(r.pending){lo=r.zone[0]*0.93;hi=Math.max(r.now,r.zone[1])*1.05;}
+    else if(r.zone){lo=Math.min(r.low,r.zone[0])*0.97;hi=Math.max(r.now,r.zone[1])*1.04;}
     else if(r.stop){lo=r.now*0.82;hi=r.stop*1.03;}
     else{lo=r.low*0.97;hi=r.high*1.02;}
     var P=function(v){return ((v-lo)/(hi-lo)*100).toFixed(2)};
@@ -1542,7 +1549,9 @@ var radar=[
     var distHtml,zoneHtml="",labHtml="";
     if(r.zone){
       zoneHtml='<span class="radar-zone" style="left:'+P(r.zone[0])+'%;width:'+(P(r.zone[1])-P(r.zone[0]))+'%"></span>';
-      if(+P(r.zone[0])<24){
+      if(r.pending){
+        labHtml='<span class="radar-lab edge-l" style="left:0%">狙击区 $'+r.zone[0]+'–'+r.zone[1]+' · 素材价待核实</span>';
+      }else if(+P(r.zone[0])<24){
         labHtml='<span class="radar-lab edge-l" style="left:0%">狙击区 $'+r.zone[0]+'–'+r.zone[1]+' · 52周低 $'+r.low.toFixed(2)+'</span>';
       }else{
         labHtml='<span class="radar-lab edge-l" style="left:0%">52周低 $'+r.low.toFixed(2)+'</span>'
@@ -1561,11 +1570,17 @@ var radar=[
         +'<span class="radar-lab edge-r" style="left:100%">52周高 $'+r.high.toFixed(2)+'</span>';
       distHtml='<span class="rd-v mut">−'+((1-r.now/r.high)*100).toFixed(1)+'%</span><small>距 52 周高</small>';
     }
-    var falsify=r.zone?'<span class="radar-falsify" style="left:'+P(r.low)+'%"></span>':(r.stop?'<span class="radar-falsify" style="left:'+P(r.stop)+'%"></span>':"");
+    var falsify=(r.zone&&!r.pending)?'<span class="radar-falsify" style="left:'+P(r.low)+'%"></span>':(r.stop?'<span class="radar-falsify" style="left:'+P(r.stop)+'%"></span>':"");
     /* anchor sparkline: 52w low -> now -> 52w high (not a time series);
        ANT has only now -> stop, drawn dashed */
     var spark;
-    if(r.stop){
+    if(r.pending){
+      var zx1=(16+(r.zone[0]-lo)/(hi-lo)*100).toFixed(1),zx2=(16+(r.zone[1]-lo)/(hi-lo)*100).toFixed(1),nx=(16+(r.now-lo)/(hi-lo)*100).toFixed(1);
+      spark='<svg width="132" height="42" viewBox="0 0 132 42" role="img" aria-label="'+r.tick+'素材价待核实：素材称现价'+r.now.toFixed(2)+'美元，狙击区'+r.zone[0]+'至'+r.zone[1]+'美元">'
+        +'<rect x="'+zx1+'" y="14" width="'+(zx2-zx1).toFixed(1)+'" height="10" rx="3" fill="rgba(21,122,84,.32)" stroke="rgba(21,122,84,.55)"/>'
+        +'<circle cx="'+nx+'" cy="19" r="4.2" fill="#157A54" stroke="#fff" stroke-width="1.6"/>'
+        +'<text x="66" y="41" text-anchor="middle" font-size="9.5" fill="#9A6B12">素材价待核实</text></svg>';
+    }else if(r.stop){
       spark='<svg width="132" height="42" viewBox="0 0 132 42" role="img" aria-label="'+r.tick+'锚点线：现价'+r.now.toFixed(2)+'美元，止损175美元，两点虚线连接，非逐日走势">'
         +'<line x1="16" y1="24" x2="116" y2="8" stroke="#C43B3B" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>'
         +'<circle cx="16" cy="24" r="4" fill="#2F4858" stroke="#fff" stroke-width="1.6"/>'
@@ -1599,10 +1614,13 @@ var triggers=[
  {st:"wait",stTxt:"未触发",cond:"10 年期美债收益率跌破 4.80%",now:"约 5.03%，高于 4.80%",after:"利率主题下限触发，长债论点进一步确认。"},
  {st:"done",stTxt:"已触发",cond:"VIX 回落至 22 以下",now:"15.43，已低于 22",after:"右侧进场信号出现，优先分批布局无杠杆现货。"},
  {st:"wait",stTxt:"未触发",cond:"英伟达升近 $200 且情绪转乐观（Burry 观察位）",now:"收 $141.85，距 $200 仍需约 +41.0%",after:"情绪过热，不追高。"},
- {st:"wait",stTxt:"未触发",cond:"10 月 PCE（核心环比预期 +0.3%）",now:"已公布：核心环比 +0.3%、同比 +3.3%，整体同比 +3.8%，符合预期",after:"12 月加息 25bp 定价约 95%–96%，持仓不变。"},
  {st:"done",stTxt:"已触发",cond:"黄仁勋国会听证（12/03 参议院公开、12/10 众议院情报委员会闭门）",now:"12/10 闭门听证已举行；12/14 新加坡收入回复期限已过，公开回复未见公布",after:"出口管制与芯片流向中国的说法，决定 NVDA 治理折价会否收窄。"},
  {st:"done",stTxt:"已触发",cond:"12 月 9 日 FOMC 与 AVGO 财报",now:"FOMC 已加息 25bp 至 4.00%–4.25%；AVGO 财报节点已过",after:"加息幅度已定案为 25bp；AVGO 澄清 TPU 订单传闻。"},
  {st:"near",stTxt:"接近",cond:"GLD／IBIT 分批买入窗口",now:"12 月中下旬至 2027 年 1 月初；12/28 GLD $329.02、IBIT $27.52",after:"押注 2027 年 2 月 TGA 流动性释放与实际利率回落。"},
+ {st:"near",stTxt:"接近",cond:"12/29 SPY 双死叉确认（MA50 下穿 MA200）",now:"素材称 12/28 收市 MA50 $737.95 vs MA200 $737.40、只差 +$0.54，素材数字待核实；200 日线斜率仍向上（见研究归档卡 1）",after:"若确认死叉而斜率未转负，按回测先防夹空、严控杠杆多头，不杠杆抄底。"},
+ {st:"wait",stTxt:"未触发",cond:"12/30 Fed 会议纪要",now:"本周公布，鹰鸽措辞待看；US10Y 约 5.03%",after:"若纪要转鸽令 10 年期跌穿 4.95%，ANT 空头宏观逆转风险上升，复核 ANTD 仓位。"},
+ {st:"near",stTxt:"接近",cond:"1/01 芯片出口管制立法包自动生效",now:"两院已通过（众议院 331–0）；总统表明不签署、容许 1/01 不经签署自动成法",after:"生效后观察中国反制与半导体链反应，现金底仓不追高。"},
+ {st:"wait",stTxt:"未触发",cond:"1/05 ANT 约 3.03 亿股解禁",now:"流通盘扩大约 +21.2%；ANTD 交易窗 12/28–1/04，抢跑解禁",after:"解禁前按计划评估锁盈，不恋战至解禁日；浮盈 +45% 至 +50% 评估减半。"},
  {st:"wait",stTxt:"未触发",cond:"ANT 逼空至 175（ANTD 止损）",now:"ANT 收 $154.16，距止损线 175 约 +13.5%；ANTD 占约 10.7%，不再加仓，交易窗 12/28–1/04",after:"<b>ANTD 止损离场。</b>"}
 ];
 $("#triggerBody").innerHTML=triggers.map(function(t){

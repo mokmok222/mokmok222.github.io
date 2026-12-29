@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>mokmok trade</title>
+<script id="hatch-space-target">
+(()=>{const p=new URLSearchParams(location.hash.slice(1));const r=document.documentElement;if(p.get("hatch_target")==="tv")r.dataset.hatchTarget="tv";const w=p.get("hatch_view")==="widget";r.dataset.hatchView=w?"widget":"app";if(w){r.dataset.hatchWidget=p.get("hatch_widget")||"default";r.dataset.hatchInstance=p.get("hatch_instance")||"";const s=["small","medium","large","watch","watch_round"];r.dataset.hatchSize=s.includes(p.get("hatch_size"))?p.get("hatch_size"):"small";const st=document.createElement("style");st.textContent='html[data-hatch-view="widget"],html[data-hatch-view="widget"] body{background:transparent}';document.head.prepend(st);}})();
+</script>
+<script>
+try{var _cd=localStorage.getItem("mokmok-color-dir");if(_cd==="green-up"||_cd==="red-up")document.documentElement.dataset.colorDir=_cd;}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#F7F6F3;--card:#FFFFFF;--line:#E6E4DF;--line2:#EFEEE9;
+--ink:#1C2420;--muted:#68736C;--faint:#98A29A;
+--green:#157A54;--green-bg:#E7F2EC;--red:#C43B3B;--red-bg:#F9EAEA;
+--slate:#2F4858;--slate-bg:#E9EEF1;--amber:#9A6B12;--amber-bg:#F6EEDB;
+--up:#C43B3B;--up-soft:#D25454;--up-tint:#FBF3F3;--down:#157A54;--down-soft:#2E9B72;--down-tint:#F2F8F4;
+--shadow:0 1px 2px rgba(28,36,32,.04),0 8px 24px rgba(28,36,32,.045);
+color-scheme:light}
+html[data-color-dir="green-up"]{--up:#157A54;--up-soft:#2E9B72;--up-tint:#F2F8F4;--down:#C43B3B;--down-soft:#D25454;--down-tint:#FBF3F3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.6;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.num,.mono{font-family:"IBM Plex Mono","Noto Sans SC",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pos{color:var(--up)} .neg{color:var(--down)} .mut{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 56px}
+@media(max-width:640px){.wrap{padding:18px 14px 44px}.tab{padding:11px 10px 9px;font-size:13.5px;flex:1}.tab .tab-en{display:none}.kpi-val{font-size:22px}.kpi{padding:13px 13px 11px}}
+
+/* header */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px}
+.wordmark{font-family:"Noto Serif SC",serif;font-size:27px;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.15}
+.wordmark .o-ring{display:inline-block;width:.56em;height:.56em;border:.11em solid var(--green);border-radius:50%;margin:0 .02em;vertical-align:baseline;position:relative;top:.02em}
+.wordmark small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.14em;margin-top:3px}
+.topbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.date-badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.share-entry{border:1px solid var(--slate);background:var(--slate);color:#fff;border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.share-entry:hover{background:#243A47}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;display:flex;gap:2px;background:rgba(247,246,243,.94);backdrop-filter:blur(8px);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:0;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:none;background:none;padding:13px 18px 11px;font-size:14.5px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab .tab-en{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:500;letter-spacing:.12em;color:var(--faint);display:block;line-height:1.3}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
+.tab[aria-selected="true"] .tab-en{color:var(--green)}
+.panel{display:none}.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+@media(max-width:640px){.card{padding:16px 15px;border-radius:12px}}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding-bottom:11px;margin-bottom:15px}
+.card-head h2{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;margin:0;line-height:1.35}
+.card-head h2 .sec{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--green);letter-spacing:.1em;margin-right:8px}
+.card-hint{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin-bottom:0}
+.stack{display:flex;flex-direction:column;gap:16px}.stack>.card{margin-bottom:0}
+
+/* macro ribbon */
+.ribbon{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cap{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;white-space:nowrap}
+.cap b{font-weight:700}.cap .k{color:var(--muted);font-weight:500;font-size:11.5px;letter-spacing:.04em}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sdot.g{background:var(--green)}.sdot.a{background:#D99A26}.sdot.r{background:var(--red)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:12px;padding:15px 16px 13px;box-shadow:var(--shadow)}
+.kpi.g{border-top-color:var(--up)}.kpi.r{border-top-color:var(--down)}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.kpi-val{font-family:"IBM Plex Mono",monospace;font-size:27px;white-space:nowrap;font-weight:600;line-height:1.25;margin:3px 0 2px}
+.kpi-val small{font-size:15px;color:var(--muted)}
+.kpi-note{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* equity chart */
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.key{width:22px;height:3px;border-radius:2px;display:inline-block}
+.key-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1.5px currentColor}
+.tooltip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:7px 11px;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;transform:translate(-50%,-115%)}
+.tooltip.on{opacity:1}
+.footnote{font-size:12px;color:var(--muted);line-height:1.65;margin:10px 0 0}
+
+/* stacked bar */
+.stackbar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.stackbar .seg{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden}
+.seg-cash{background:linear-gradient(180deg,#E9EEF1,#D8E1E7);color:var(--slate)}
+.seg-antd{background:linear-gradient(180deg,#D25454,#B53434);color:#fff}
+.bar-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:9px}
+.bar-legend b{color:var(--ink)}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:6px}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:640px){.layers{grid-template-columns:1fr}}
+.layer{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#FCFBF8}
+.layer-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.layer-tag.slate{background:var(--slate-bg);color:var(--slate)}
+.layer-tag.red{background:var(--red-bg);color:var(--red)}
+.layer p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+.layer p b{color:var(--ink)}
+
+/* toggle */
+.toggle{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.toggle button{border:none;background:none;border-radius:999px;padding:5px 16px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--slate);color:#fff}
+.viz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.viz-head h3{font-size:14.5px;font-weight:700;margin:0}
+.viz-head .sub{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+
+/* net exposure */
+.netexp{padding:8px 2px 2px}
+.ne-row{display:grid;grid-template-columns:118px 1fr 84px;gap:12px;align-items:center;padding:9px 0}
+@media(max-width:560px){.ne-row{grid-template-columns:88px 1fr 72px;gap:8px}}
+.ne-name{font-size:13px;font-weight:700;line-height:1.4}
+.ne-name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ne-track{position:relative;height:26px;background:linear-gradient(90deg,var(--down-tint) 0 50%,var(--up-tint) 50% 100%);border:1px solid var(--line2);border-radius:6px}
+.ne-axis{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55;transform:translateX(-50%);z-index:3;border-radius:2px}
+.ne-bar{position:absolute;top:4px;height:16px;z-index:2;border-radius:3px;transition:width .5s ease}
+.ne-bar.long{left:50%;background:linear-gradient(180deg,var(--up-soft),var(--up))}
+.ne-bar.short{right:50%;background:linear-gradient(180deg,var(--down-soft),var(--down))}
+.ne-bar.zero{left:50%;width:3px;background:var(--faint)}
+.ne-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;text-align:right}
+.ne-scale{display:grid;grid-template-columns:118px 1fr 84px;gap:12px;font-size:11px;color:var(--faint)}
+@media(max-width:560px){.ne-scale{grid-template-columns:88px 1fr 72px;gap:8px}}
+.ne-scale .sc{position:relative;height:16px}
+.ne-scale .sc span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* 3D mode: extruded bars */
+.mode-3d .ne-track{height:34px;background:linear-gradient(180deg,#FDFCFA,#F1EFE8);box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(28,36,32,.07)}
+.mode-3d .ne-bar{top:9px;height:17px;box-shadow:0 7px 10px rgba(28,36,32,.22)}
+.mode-3d .ne-bar::before{content:"";position:absolute;left:3px;right:-3px;top:-6px;height:6px;transform:skewX(-45deg);transform-origin:bottom left;border-radius:2px 2px 0 0}
+.mode-3d .ne-bar.long::before{background:var(--up-soft)}
+.mode-3d .ne-bar.short::before{background:var(--down-soft)}
+.mode-3d .ne-bar::after{content:"";position:absolute;top:-3px;bottom:3px;width:6px;transform:skewY(-45deg);transform-origin:top left}
+.mode-3d .ne-bar.long::after{right:-6px;background:var(--up)}
+.mode-3d .ne-bar.short::after{left:-6px;background:var(--down);transform:skewY(45deg);transform-origin:top right}
+
+/* 3D pillow donut (仓位结构) */
+.pie-stage{position:relative;height:322px;border-radius:14px;background:radial-gradient(ellipse at 50% 36%,#FFFFFF 0,#F4F2EC 60%,#ECE9E0 100%);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,inset 0 -20px 36px rgba(47,72,88,.08);overflow:hidden;touch-action:none;cursor:grab}
+.pie-stage:active{cursor:grabbing}
+#pieCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.pie-stage.ready #pieCanvas{opacity:1}
+.pie-label{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(28,36,32,.10);pointer-events:none;opacity:0;transition:opacity .3s ease;z-index:3}
+.pie-stage.ready .pie-label{opacity:1}
+.pie-label .mono{font-weight:600}
+.pie-label small{color:var(--muted);font-weight:500}
+.pie-reset{position:absolute;right:12px;top:12px;z-index:4;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--muted);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700}
+.pie-reset:hover{color:var(--ink)}
+.pie-hint{position:absolute;left:14px;bottom:10px;font-size:11.5px;color:var(--faint);pointer-events:none;z-index:3}
+@media(max-width:640px){.pie-stage{height:292px}.pie-label{font-size:12.5px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){#pieCanvas,.pie-label{transition:none}}
+
+/* mini line charts */
+.mini-chart svg{width:100%;height:auto;display:block}
+.spark{display:block;margin-top:4px}
+.spark svg{display:block}
+
+/* bullet range */
+.holding{border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;background:#FCFBF8}
+.holding+.holding{margin-top:12px}
+.hold-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hold-ticker{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--green-bg);color:var(--green)}
+.pill.slate{background:var(--slate-bg);color:var(--slate)}
+.pill.amber{background:var(--amber-bg);color:var(--amber)}
+.hold-ret{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600}
+.hold-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.bullet{position:relative;height:96px;margin:10px 6px 2px}
+.bullet-track{position:absolute;left:0;right:0;top:34px;height:8px;border-radius:999px;background:#EAE8E1;box-shadow:inset 0 1px 2px rgba(28,36,32,.12)}
+.bullet-fill{position:absolute;top:34px;height:8px;background:linear-gradient(90deg,var(--down-soft),var(--up));border-radius:999px;opacity:.85}
+.bullet-mark{position:absolute;top:28px;width:3px;height:20px;border-radius:2px;transform:translateX(-50%);z-index:2}
+.bullet-mark.stop{background:var(--down)}
+.bullet-mark.cost{background:var(--slate)}
+.bullet-mark.target{background:var(--up)}
+.bullet-dot{position:absolute;top:38px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--up-soft),var(--up) 70%);border:2.5px solid #fff;box-shadow:0 2px 7px rgba(28,36,32,.35);transform:translate(-50%,-50%);z-index:3}
+.bullet-lab{position:absolute;top:56px;width:104px;transform:translateX(-50%);text-align:center;line-height:1.4}
+.bullet-lab .bl-k{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.bullet-lab .bl-v{display:block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bullet-lab.edge-l{transform:none;text-align:left}
+.bullet-lab.edge-r{transform:translateX(-100%);text-align:right}
+@media(max-width:560px){.bullet-lab{width:82px}.bullet-lab .bl-v{font-size:11.5px}}
+.kill-lines{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.kill-lines p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.kill-lines .kk{display:inline-block;min-width:118px;font-weight:700;color:var(--ink);font-size:12px;letter-spacing:.03em}
+@media(max-width:560px){.kill-lines .kk{display:block;min-width:0}}
+
+/* ledger */
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.fbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 15px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.riskbar{margin:4px 0 16px}
+.riskbar-top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.riskbar-top b{color:var(--ink)}
+.riskbar-track{height:10px;border-radius:999px;background:var(--slate-bg);overflow:hidden}
+.riskbar-fill{height:100%;background:linear-gradient(90deg,#D99A26,var(--red));border-radius:999px}
+.ledger{border-top:2px solid var(--ink)}
+.led-head,.led-row{display:grid;grid-template-columns:198px 1.05fr 118px 100px 88px .9fr 80px 20px;gap:10px;align-items:center}
+.led-plan,.led-dev{font-size:12.5px;line-height:1.5}
+.led-plan small,.led-dev small{display:none}
+.led-head{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding:9px 4px;border-bottom:1px solid var(--line)}
+.led-item{border-bottom:1px solid var(--line2)}
+.led-row{width:100%;text-align:left;background:none;border:none;padding:11px 4px;color:var(--ink)}
+.led-row:hover{background:#FAF9F5}
+.led-date{font-size:12px;line-height:1.55;color:var(--muted)}
+.led-date b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:600;white-space:nowrap}
+.led-note-time{font-size:13px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.led-note-time b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.led-tick{font-weight:700;font-size:14.5px;line-height:1.4}
+.led-tick .pill{margin-left:6px;vertical-align:1px}
+.led-tick small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.led-price{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.led-price b{color:var(--ink);font-weight:600}
+.divbar{position:relative;height:16px;background:linear-gradient(90deg,var(--down-tint) 0 50%,var(--up-tint) 50% 100%);border-radius:4px}
+.divbar::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--ink);opacity:.45;transform:translateX(-50%)}
+.divbar i{position:absolute;top:3px;height:10px;border-radius:3px;display:block}
+.divbar i.p{left:50%;background:linear-gradient(180deg,var(--up-soft),var(--up))}
+.divbar i.n{right:50%;background:linear-gradient(180deg,var(--down-soft),var(--down))}
+.led-ret{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14.5px;text-align:right;white-space:nowrap}
+.led-chev{color:var(--faint);font-size:13px;transition:transform .2s;text-align:center}
+.led-item.open .led-chev{transform:rotate(90deg)}
+.led-note{display:none;padding:2px 4px 14px 208px;font-size:13px;color:var(--muted);line-height:1.7;max-width:860px}
+.led-item.open .led-note{display:block}
+.led-note b{color:var(--ink)}
+@media(max-width:1024px){
+.led-head{display:none}
+.led-row{grid-template-columns:1fr auto 18px;grid-template-areas:"tick ret chev" "date date date" "price price price" "plan dev dev" "bar bar bar";gap:3px 10px;padding:12px 2px}
+.led-tick{grid-area:tick}.led-ret{grid-area:ret}.led-chev{grid-area:chev}.led-date{grid-area:date;font-size:12.5px}.led-price{grid-area:price;text-align:left}.divbar{grid-area:bar;margin-top:6px}
+.led-plan{grid-area:plan}.led-dev{grid-area:dev;text-align:right}
+.led-plan small,.led-dev small{display:block;font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.04em}
+.led-note{padding-left:2px}}
+.extremes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:640px){.extremes{grid-template-columns:1fr}}
+.extreme{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--card);box-shadow:var(--shadow)}
+.extreme.best{border-top:3px solid var(--up)}.extreme.worst{border-top:3px solid var(--down)}
+.extreme .e-context{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px}
+.extreme .e-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.extreme .e-main{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0}
+.extreme .e-tick{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600}
+.extreme .e-val{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600}
+.extreme p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* radar */
+.radar-row{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line2)}
+.radar-row:last-child{border-bottom:none}
+@media(max-width:680px){.radar-row{grid-template-columns:1fr auto;grid-template-areas:"id dist" "track track";gap:6px 10px}.radar-id{grid-area:id}.radar-dist{grid-area:dist}.radar-track-wrap{grid-area:track}}
+.radar-id{line-height:1.4}
+.radar-id .rt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15.5px}
+.radar-id small{display:block;color:var(--muted);font-size:11.5px}
+.radar-track-wrap{position:relative;height:44px}
+.radar-track{position:absolute;left:0;right:0;top:8px;height:10px;border-radius:999px;background:#EAE8E1;box-shadow:inset 0 1px 2px rgba(28,36,32,.12);transition:all .3s}
+.radar-zone{position:absolute;top:8px;height:10px;background:rgba(21,122,84,.32);border:1px solid rgba(21,122,84,.55);border-radius:4px;transition:all .3s}
+.radar-range52{position:absolute;top:8px;height:10px;background:rgba(47,72,88,.14);border-radius:4px}
+.radar-falsify{position:absolute;top:3px;width:3px;height:20px;background:var(--red);border-radius:2px;transform:translateX(-50%);z-index:2}
+.radar-dot{position:absolute;top:13px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5B7A8C,var(--slate) 72%);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(47,72,88,.4);transform:translate(-50%,-50%);z-index:3}
+.radar-dot.in{background:radial-gradient(circle at 35% 30%,#4DB58C,var(--green) 72%);box-shadow:0 2px 8px rgba(21,122,84,.5)}
+.radar-lab{position:absolute;top:27px;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.radar-lab.edge-l{transform:none}.radar-lab.edge-r{transform:translateX(-100%)}
+.radar-dist{text-align:right;line-height:1.45}
+.radar-dist .rd-v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;display:block}
+.radar-dist small{color:var(--muted);font-size:11px}
+.inrange{display:inline-block;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap}
+/* radar 3D */
+.mode-3d .radar-track{top:12px;height:13px;background:linear-gradient(180deg,#F3F1EA,#DDDAD0);box-shadow:0 7px 12px rgba(28,36,32,.16),inset 0 1px 0 #fff}
+.mode-3d .radar-zone{top:9px;height:16px;background:linear-gradient(180deg,rgba(77,181,140,.55),rgba(21,122,84,.42));box-shadow:0 5px 9px rgba(21,122,84,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+.mode-3d .radar-range52{top:9px;height:16px;background:linear-gradient(180deg,rgba(91,122,140,.3),rgba(47,72,88,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.mode-3d .radar-dot{top:18px;width:18px;height:18px;box-shadow:0 6px 10px rgba(28,36,32,.3)}
+.mode-3d .radar-falsify{top:5px;height:26px;box-shadow:2px 3px 5px rgba(196,59,59,.35)}
+.mode-3d .radar-lab{top:33px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right}
+@media(max-width:680px){.tbl-scroll{overflow:visible}th{white-space:normal}td,th{padding:8px 5px;font-size:12.5px}}
+
+/* triggers */
+.trig{display:grid;grid-template-columns:86px 1.15fr 1.25fr 1fr;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line2);align-items:start}
+.trig:last-child{border-bottom:none}
+@media(max-width:860px){.trig{grid-template-columns:78px 1fr;grid-template-areas:"st cond" "st now" "st after";gap:4px 12px}.trig-st{grid-area:st}.trig-cond{grid-area:cond}.trig-now{grid-area:now}.trig-after{grid-area:after}}
+.trig-cond{font-weight:700;line-height:1.55}
+.trig-now,.trig-after{font-size:13px;color:var(--muted);line-height:1.65}
+.trig-after b{color:var(--ink)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.done{background:var(--red-bg);color:var(--red)}
+.st.near{background:var(--amber-bg);color:var(--amber)}
+.st.wait{background:#EFEFEA;color:var(--muted)}
+
+/* research */
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.research-grid{grid-template-columns:1fr}}
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px}
+.res-verify{display:flex;align-items:center;gap:8px;background:var(--amber-bg);border:1px solid #E3D2A4;color:var(--amber);border-radius:8px;padding:7px 11px;margin-bottom:14px;font-size:12px;font-weight:700;line-height:1.5}
+.res-verify::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.res-verify span{font-weight:500}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:13px}
+.res-head h3{font-family:"Noto Serif SC",serif;font-size:17.5px;margin:0;line-height:1.4}
+.res-body{display:grid;grid-template-columns:1fr 148px;gap:16px}
+@media(max-width:560px){.res-body{grid-template-columns:1fr}.info-slot{width:168px}}
+.res-sec{margin-bottom:11px}
+.res-sec:last-child{margin-bottom:0}
+.res-sec h4{margin:0 0 3px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--green)}
+.res-sec.risk h4{color:var(--red)}
+.res-sec.kill h4{color:var(--slate)}
+.res-sec p{margin:0;font-size:13.5px;color:#39443D;line-height:1.7}
+.info-slot{aspect-ratio:4/5;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#FCFBF8,#F2F0E9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center}
+.info-slot svg{width:78%;height:auto;opacity:.85}
+.info-slot span{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.1em}
+
+/* color-direction toggle + non-default pill */
+.color-toggle button{padding:5px 13px}
+.colordir-pill{display:none;align-items:center;border:1px solid var(--amber);background:var(--amber-bg);color:var(--amber);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+body.color-dir-nondefault .colordir-pill{display:inline-flex}
+.sc-colordir{font-size:2.45cqw;padding:0.6cqw 2cqw;margin-left:2cqw;vertical-align:middle}
+.share-card--wide .sc-colordir{font-size:1.7cqw}
+/* fact strip before equity chart */
+.fact-strip{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.fact{padding:13px 16px 11px;border-left:1px solid var(--line2)}
+.fact:first-child{border-left:none}
+.fact-label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.fact-val{font-family:"IBM Plex Mono","Noto Sans SC",monospace;font-size:18px;font-weight:600;line-height:1.35;margin:2px 0 1px;white-space:nowrap}
+.fact-sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+@media(max-width:860px){.fact-strip{grid-template-columns:repeat(3,1fr)}.fact{border-top:1px solid var(--line2)}.fact:nth-child(-n+3){border-top:none}.fact:nth-child(4){border-left:none}}
+@media(max-width:560px){.fact-strip{grid-template-columns:1fr 1fr}.fact{padding:11px 13px 9px}.fact-val{font-size:16px}.fact:nth-child(3){border-left:none;border-top:1px solid var(--line2)}.fact:nth-child(4){border-left:1px solid var(--line2)}.fact:nth-child(5){border-left:none;grid-column:span 2}}
+/* plan vs actual summary */
+.plan-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+@media(max-width:640px){.plan-summary{grid-template-columns:1fr}}
+.plan-cell{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#FCFBF8}
+.plan-cell .pc-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.plan-cell .pc-val{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;line-height:1.3;margin:2px 0}
+.plan-cell .pc-val small{font-size:13px;color:var(--muted);font-weight:500}
+.plan-cell .pc-sub{font-size:12px;color:var(--muted);line-height:1.55}
+.current-plan{border:1px dashed var(--line);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--muted);line-height:1.65;margin:10px 0 16px;background:#FCFBF8}
+.current-plan b{color:var(--ink)}
+.current-plan .pill{margin-right:8px;vertical-align:1px}
+
+footer{margin-top:34px;border-top:2px solid var(--ink);padding-top:18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.75}
+footer .f-mark{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--ink);font-size:16px}
+footer p{margin:6px auto 0;max-width:660px}
+
+/* share view */
+.share-view{display:none}
+body.share-mode .app{display:none}
+body.share-mode .share-view{display:block}
+html[data-hatch-view="widget"] .share-view{display:none!important}
+.share-shell{max-width:960px;margin:0 auto;padding:28px 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.share-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.share-controls button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+.share-controls button[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.share-stage{display:flex;justify-content:center}
+.share-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(28,36,32,.1);container-type:inline-size;overflow:hidden}
+.share-card--portrait{width:min(540px,94vw);aspect-ratio:3/4;display:none}
+.share-card--wide{width:min(880px,94vw);aspect-ratio:1200/630;display:none}
+body[data-share-variant="portrait"] .share-card--portrait{display:block}
+body[data-share-variant="wide"] .share-card--wide{display:block}
+.sc-inner{height:100%;display:flex;flex-direction:column;padding:7.5% 8% 8%}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw;padding-bottom:3.5cqw;border-bottom:2px solid var(--ink)}
+.sc-wordmark{font-family:"Noto Serif SC",serif;font-size:5.4cqw;font-weight:700;line-height:1.1;white-space:nowrap}
+.sc-wordmark .o-ring{display:inline-block;width:.56em;height:.56em;border:.11em solid var(--green);border-radius:50%;margin:0 .02em;vertical-align:baseline;position:relative;top:.02em}
+.sc-date{font-size:2.9cqw;color:var(--muted);font-weight:500;white-space:nowrap}
+.sc-title{font-size:4.2cqw;font-weight:700;padding:5.5cqw 0 3cqw}
+.sc-stack{display:flex;height:7cqw;border-radius:1.6cqw;overflow:hidden;border:1px solid var(--line)}
+.sc-stack .seg{display:flex;align-items:center;justify-content:center;font-size:3cqw;font-weight:700;white-space:nowrap}
+.sc-rows{margin-top:3cqw}
+.sc-row{display:flex;align-items:center;gap:2cqw;padding:3.2cqw 0;border-bottom:1px solid var(--line);font-size:3.4cqw;white-space:nowrap}
+.sc-row:last-child{border-bottom:none}
+.sc-row .t{font-family:"IBM Plex Mono",monospace;font-weight:600;flex:1}
+.sc-row .w{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-weight:600}
+.sc-row .r{font-family:"IBM Plex Mono",monospace;font-weight:600;min-width:17cqw;text-align:right}
+.sc-foot{margin-top:auto;padding-top:4cqw}
+.sc-exp{font-size:3.4cqw;line-height:1.65;font-weight:500}
+.sc-exp b{color:var(--ink)}
+.sc-disc{margin-top:2.6cqw;padding-top:2.6cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:4cqw;font-size:2.45cqw;color:var(--muted);line-height:1.6}
+.sc-disc .id{font-weight:700;color:var(--ink);white-space:nowrap}
+.share-card--wide .sc-inner{padding:5.5% 6.5% 6%}
+.share-card--wide .sc-wordmark{font-size:3.4cqw}
+.share-card--wide .sc-date{font-size:1.9cqw}
+.share-card--wide .sc-title{font-size:2.7cqw;padding:3.4cqw 0 2cqw}
+.share-card--wide .sc-stack{height:4.6cqw}
+.share-card--wide .sc-stack .seg{font-size:2cqw}
+.share-card--wide .sc-row{font-size:2.2cqw;padding:2cqw 0}
+.share-card--wide .sc-exp{font-size:2.2cqw}
+.share-card--wide .sc-disc{font-size:1.7cqw}
+
+/* widget */
+.widget{display:none}
+html[data-hatch-view="widget"] .app{display:none}
+html[data-hatch-view="widget"] .widget{display:flex}
+.widget{width:100%;height:100%;max-height:100vh;overflow:hidden;align-items:flex-start;justify-content:center;padding:10px}
+.widget-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.widget-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.widget-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;white-space:nowrap}
+.widget-title .o-ring{display:inline-block;width:.56em;height:.56em;border:.12em solid var(--green);border-radius:50%;vertical-align:baseline;position:relative;top:.02em}
+.widget-date{font-size:11px;color:var(--muted);white-space:nowrap}
+.widget-big{display:flex;align-items:baseline;gap:8px}
+.widget-big strong{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;color:var(--slate);line-height:1.05}
+.widget-big span{color:var(--muted);font-weight:500}
+.widget-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.widget-row{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.widget-date--short{display:none}
+html[data-hatch-size="small"] .widget{padding:8px}
+html[data-hatch-size="small"] .widget-card{padding:12px 14px}
+html[data-hatch-size="small"] .widget-date--full{display:none}
+html[data-hatch-size="small"] .widget-date--short{display:inline}
+html[data-hatch-size="small"] .widget-big strong{font-size:27px}
+html[data-hatch-size="small"] .widget-sub,html[data-hatch-size="small"] .widget-row{display:none}
+html[data-hatch-size="small"] .widget-title{font-size:12px}
+html[data-hatch-size="small"] .widget-date{font-size:11px}
+html[data-hatch-size="small"] .widget-card{padding:12px 10px}
+html[data-hatch-size="small"] .widget-top{gap:4px}
+html[data-hatch-size="medium"] .widget{padding:8px}
+html[data-hatch-size="medium"] .widget-card{padding:12px 16px}
+html[data-hatch-size="medium"] .widget-top{margin-bottom:6px}
+html[data-hatch-size="medium"] .widget-big strong{font-size:28px}
+html[data-hatch-size="medium"] .widget-row{margin-top:8px;padding-top:8px;font-size:12px}
+html[data-hatch-size="medium"] .widget-sub{display:none}
+@media(max-width:640px){.tabs{overflow:visible}.tab{padding:11px 4px 9px;font-size:13.5px;flex:1 1 0;min-width:0}.tab .tab-en{display:none}.kpi-val{font-size:22px}}
+</style>
+</head>
+<body>
+
+<!-- WIDGET -->
+<div class="widget" aria-label="mokmok trade 摘要">
+  <div class="widget-card">
+    <div class="widget-top"><span class="widget-title">mokm<span class="o-ring"></span>k trade</span><span class="widget-date widget-date--full">截至 2026-12-28 收市</span><span class="widget-date widget-date--short">12.28 收市</span></div>
+    <div class="widget-big"><strong>89.3%</strong><span>现金</span></div>
+    <div class="widget-sub">只剩 ANTD＋现金，已部署约 10.7%</div>
+    <div class="widget-row"><span class="mut">ANTD 占比</span><b class="mono">约 10.7%</b></div>
+    <div class="widget-row"><span class="mut">空头敞口</span><b class="mono">约 −21.3%</b></div>
+  </div>
+</div>
+
+<!-- SHARE VIEW -->
+<section class="share-view" aria-label="分享卡预览">
+  <div class="share-shell">
+    <div class="share-controls">
+      <button type="button" data-share-variant-btn="portrait" aria-pressed="true">直式 3:4</button>
+      <button type="button" data-share-variant-btn="wide" aria-pressed="false">横版 1200×630</button>
+      <button type="button" data-share-close>返回</button>
+    </div>
+    <div class="share-stage">
+      <article class="share-card share-card--portrait" aria-label="分享卡：现金约89.3%，ANTD约10.7%">
+        <div class="sc-inner">
+          <div class="sc-top"><div class="sc-wordmark">mokm<span class="o-ring"></span>k trade</div><div class="sc-date">更新至 2026-12-28 收市<span class="colordir-pill sc-colordir" data-colordir-pill>绿涨红跌</span></div></div>
+          <div class="sc-title">当前配置</div>
+          <div class="sc-stack"><div class="seg seg-cash" style="width:89.3%">现金 89.3%</div><div class="seg seg-antd" style="width:10.7%">10.7%</div></div>
+          <div class="sc-rows">
+            <div class="sc-row"><span class="sw" style="background:#D8E1E7"></span><span class="t">现金</span><span class="w">约 89.3%</span><span class="r mut">—</span></div>
+            <div class="sc-row"><span class="sw" style="background:var(--red)"></span><span class="t">ANTD −2×</span><span class="w">约 10.7%</span><span class="r pos">▲ +7.44%</span></div>
+          </div>
+          <div class="sc-foot">
+            <div class="sc-exp">名义部署约 <b>10.7%</b> · 净敞口约 <b class="neg">−21.3%</b>（ANT 空头）</div>
+            <div class="sc-disc"><span>个人延迟交易记录，不构成投资建议</span><span class="id">mokmok trade</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="share-card share-card--wide" aria-label="横版分享预览：现金约89.3%，ANTD约10.7%">
+        <div class="sc-inner">
+          <div class="sc-top"><div class="sc-wordmark">mokm<span class="o-ring"></span>k trade</div><div class="sc-date">更新至 2026-12-28 收市<span class="colordir-pill sc-colordir" data-colordir-pill>绿涨红跌</span></div></div>
+          <div class="sc-title">当前配置 · 现金约 89.3% · ANTD 约 10.7%</div>
+          <div class="sc-stack"><div class="seg seg-cash" style="width:89.3%">现金 89.3%</div><div class="seg seg-antd" style="width:10.7%">10.7%</div></div>
+          <div class="sc-rows">
+            <div class="sc-row"><span class="t">ANTD −2× 做空 Anthropic</span><span class="w">约 10.7%</span><span class="r pos">▲ +7.44%</span></div>
+          </div>
+          <div class="sc-foot">
+            <div class="sc-exp">名义部署约 <b>10.7%</b> · 净敞口约 <b class="neg">−21.3%</b>（ANT 空头）</div>
+            <div class="sc-disc"><span>个人延迟交易记录，不构成投资建议</span><span class="id">mokmok trade</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app">
+<main class="wrap">
+  <div class="topbar">
+    <h1 class="wordmark">mokm<span class="o-ring"></span>k trade<small>FUND FACT SHEET · 个人交易记录</small></h1>
+    <div class="topbar-right">
+      <span class="toggle color-toggle" role="group" aria-label="涨跌色向切换">
+        <button type="button" data-color-dir-btn="red-up" aria-pressed="true">红涨</button>
+        <button type="button" data-color-dir-btn="green-up" aria-pressed="false">绿涨</button>
+      </span>
+      <span class="colordir-pill" data-colordir-pill>当前色向：绿涨红跌</span>
+      <div class="date-badge mono">截至 2026-12-28 收市</div>
+      <button class="share-entry" type="button" data-share-open="portrait">分享卡</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="分页">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview"><span class="tab-en">OVERVIEW</span>总览</button>
+    <button class="tab" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-tab="journal"><span class="tab-en">JOURNAL</span>交易流水</button>
+    <button class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="false" data-tab="radar"><span class="tab-en">RADAR &amp; TRIGGERS</span>雷达与触发</button>
+    <button class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" data-tab="research"><span class="tab-en">RESEARCH</span>深度研究</button>
+  </nav>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="ribbon" aria-label="宏观状态条">
+      <span class="cap"><span class="sdot r"></span><span class="k">SPX</span><b class="mono">7,418.97</b><span class="mono neg">▽ −0.16%</span></span>
+      <span class="cap"><span class="sdot r"></span><span class="k">US10Y</span><b class="mono">约 5.03%</b></span>
+      <span class="cap"><span class="sdot g"></span><span class="k">VIX</span><b class="mono">15.43</b></span>
+      <span class="cap"><span class="sdot r"></span><span class="k">纳指</span><b class="mono">25,090.63</b><span class="mono neg">▽ −0.38%</span></span>
+      <span class="cap"><span class="sdot r"></span><span class="k">道指</span><b class="mono">50,481.92</b><span class="mono neg">▽ −0.11%</span></span>
+      <span class="cap"><span class="sdot a"></span><span class="k">布伦特（2月）</span><b class="mono">$90.15</b></span>
+      <span class="cap"><span class="sdot a"></span><span class="k">WTI（2月）</span><b class="mono">$79.89</b></span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi g"><div class="kpi-label">累计收益率</div><div class="kpi-val pos">约 +13.84<small>%</small></div><div class="kpi-note">10/30–12/28 窗口 · 当日约 +0.42% · 已实现与浮盈合并口径</div></div>
+      <div class="kpi g"><div class="kpi-label">累计收益对标普超额</div><div class="kpi-val pos">约 +16.0<small>pp</small></div><div class="kpi-note">累计约 +13.84% vs 标普同期约 −2.13% · 纳指约 −1.36%（超额约 +15.2pp）· 道指约 −2.49%（超额约 +16.3pp）</div></div>
+      <div class="kpi"><div class="kpi-label">胜率与盈亏比</div><div class="kpi-val">53<small>%</small> <small>·</small> 1.37</div><div class="kpi-note">17 笔 9 胜 8 负 · 胜均 +12.24%／负均 −8.92% · 利润因子约 1.54</div></div>
+      <div class="kpi r"><div class="kpi-label">距已记录高位</div><div class="kpi-val neg">−1.81<small>pp</small></div><div class="kpi-note">已记录高位为 12/21 约 +15.65%</div></div>
+    </div>
+
+    <div class="fact-strip" aria-label="组合事实条">
+      <div class="fact"><div class="fact-label">起始日</div><div class="fact-val">2026-10-30</div><div class="fact-sub">窗口起点归一化 0%</div></div>
+      <div class="fact"><div class="fact-label">基准</div><div class="fact-val">标普 500</div><div class="fact-sub">同期 <span class="neg mono">−2.13%</span> · 纳指 <span class="neg mono">−1.36%</span> · 道指 <span class="neg mono">−2.49%</span></div></div>
+      <div class="fact"><div class="fact-label">现金占比</div><div class="fact-val">约 89.3%</div><div class="fact-sub">12/28 收市</div></div>
+      <div class="fact"><div class="fact-label">净敞口</div><div class="fact-val">约 −21.3%</div><div class="fact-sub">ANTD 空头 · 多头 0%</div></div>
+      <div class="fact"><div class="fact-label">单仓杠杆上限</div><div class="fact-val">−2×</div><div class="fact-sub">ANTD 约 10.7% 封顶、不再加仓</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">起点 10/30 归一化 0% · Y 轴自动缩放 · 仅标已记录收市点</span></div>
+      <div class="chart-wrap" id="equityWrap">
+        <div id="equityChart" role="img" aria-label="累计收益曲线：10月30日0%，11月27日加5.89%，12月15日加3.41%，16日加7.28%，17日加12.40%，18日加13.16%，21日加15.65%，22日约加12.78%，23日约加12.74%，24日约加13.37%，28日约加13.84%；标普窗口终点减2.13%，纳指减1.36%"></div>
+        <div class="tooltip mono" id="equityTip"></div>
+      </div>
+      <div class="legend">
+        <span><i class="key" style="background:var(--up)"></i>我（已记录收市点，虚线段为缺日）</span>
+        <span style="color:var(--slate)"><i class="key-dot" style="background:var(--slate)"></i>标普 500 仅起讫点、不连线（−2.13%）</span>
+        <span style="color:#8A948E"><i class="key-dot" style="background:#8A948E"></i>纳斯达克综合仅起讫点、不连线（−1.36%）</span>
+      </div>
+      <p class="footnote">归因桥 12/24 → 12/28：累计约 +13.37%，当日约 +0.42%（ANTD 当日约 +4.03%），链式合并 1.1337 × 1.0042 − 1 ＝ 约 +13.84%；ANTD 累计浮盈贡献约 +0.71pp。已记录高位 12/21 约 +15.65%，现距高位 −1.81pp。</p>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2><span class="sec">02</span>仓位与多空净敞口</h2><span class="card-hint">名义 100%</span></div>
+        <div class="stackbar" role="img" aria-label="仓位组成：现金约89.3%，ANTD约10.7%">
+          <div class="seg seg-cash" style="width:89.3%">现金 89.3%</div>
+          <div class="seg seg-antd" style="width:10.7%">10.7%</div>
+        </div>
+        <div class="bar-legend">
+          <span><i class="sw" style="background:#D8E1E7"></i>现金 <b class="mono">约 89.3%</b></span>
+          <span><i class="sw" style="background:var(--red)"></i>ANTD −2× <b class="mono">约 10.7%</b></span>
+          <span>风险贡献：ANTD <b class="mono">100%</b>（资金 10.7%，差额 +89.3pp）</span>
+        </div>
+        <div class="layers">
+          <div class="layer"><span class="layer-tag slate">中长线底仓层</span><p>无杠杆现货／债券底仓：<b>现金约 89.3%</b>，现货与债券仓位为 0%，等待右侧分批窗口。</p></div>
+          <div class="layer"><span class="layer-tag red">短打波段层</span><p>杠杆／反向波段：<b>ANTD −2× 约 10.7%</b>，仓位封顶、不再加仓，交易窗 12/28–1/04。</p></div>
+        </div>
+        <div class="viz-head">
+          <h3>多空净敞口<span class="sub">0% 中轴 · 杠杆调整后</span></h3>
+          <span class="toggle" role="group" aria-label="净敞口图 2D 3D 切换">
+            <button type="button" data-mode-btn="netexp" data-mode="2d" aria-pressed="true">2D</button>
+            <button type="button" data-mode-btn="netexp" data-mode="3d" aria-pressed="false">3D</button>
+          </span>
+        </div>
+        <div class="netexp" id="netexpViz">
+          <div class="ne-row"><div class="ne-name">做多敞口<small>无多头持仓</small></div><div class="ne-track"><span class="ne-axis"></span><span class="ne-bar zero"></span></div><div class="ne-val">0%</div></div>
+          <div class="ne-row"><div class="ne-name">做空敞口<small>ANTD 10.7% × −2</small></div><div class="ne-track"><span class="ne-axis"></span><span class="ne-bar short" style="width:35.5%"></span></div><div class="ne-val neg">−21.3%</div></div>
+          <div class="ne-row"><div class="ne-name">净敞口<small>多 − 空</small></div><div class="ne-track"><span class="ne-axis"></span><span class="ne-bar short" style="width:35.5%"></span></div><div class="ne-val neg">约 −21.3%</div></div>
+          <div class="ne-scale"><span></span><span class="sc"><span style="left:0%">−30%</span><span style="left:25%">−15%</span><span style="left:50%">0%</span><span style="left:75%">+15%</span><span style="left:100%">+30%</span></span><span></span></div>
+        </div>
+        <div class="viz-head">
+          <h3>仓位状态演变<span class="sub">已记录事件节点 · 横轴为节点顺序，非等距日期</span></h3>
+        </div>
+        <div class="mini-chart" id="stateChart" role="img" aria-label="仓位状态演变线：12月16日SOXL清仓后仍持有多头杠杆，12月21日XVGL清仓，12月22日AVGG清仓后仅剩GOOX多头，12月24日GOOX清仓并新开ANTD，净敞口约负20.6%；12月28日持仓不变，净敞口约负21.3%。纵轴为方向状态，非敞口百分比"></div>
+        <p class="footnote">纵轴只表示方向状态（多头杠杆 → 去杠杆 → 现金为主 → 净做空），不是敞口百分比；12/24 净敞口约 −20.6%、12/28 约 −21.3% 为已记录数值。缺日不补点，连线只连接已记录事件节点。</p>
+        <p class="footnote">穿透敞口：半导体相关 0%（AVGG 12/22 已清仓）· 谷歌相关 0%（GOOX 12/24 已清仓）· ANT 空头约 21.3%。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>仓位结构</h2><span class="card-hint">现金约 89.3% · ANTD 约 10.7% · 12/28 收市</span></div>
+        <div class="pie-stage" id="pieStage" role="img" aria-label="3D枕形圆环图：现金约89.3%，ANTD约10.7%。可横向拖动旋转，双指缩放">
+          <canvas id="pieCanvas"></canvas>
+          <span class="pie-label" id="pieLabCash"><i class="sw" style="background:oklch(64% 0.045 235)"></i>现金 <span class="mono">约 89.3%</span></span>
+          <span class="pie-label" id="pieLabAntd"><i class="sw" style="background:oklch(64% 0.135 25)"></i>ANTD <small>−2×</small> <span class="mono">约 10.7%</span></span>
+          <button class="pie-reset" type="button" id="pieReset">回正</button>
+          <span class="pie-hint">横拖旋转 · 双指缩放 · 上下滑动页面</span>
+        </div>
+        <div class="bar-legend">
+          <span><i class="sw" style="background:oklch(64% 0.045 235)"></i>现金 <b class="mono">约 89.3%</b>（防御底仓层）</span>
+          <span><i class="sw" style="background:oklch(64% 0.135 25)"></i>ANTD −2× <b class="mono">约 10.7%</b>（短打波段层）</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="sec">03</span>当前持仓区间尺</h2><span class="card-hint">12/28 收市</span></div>
+        <div class="holding">
+          <div class="hold-head">
+            <span class="hold-ticker">ANTD</span>
+            <span class="pill red">−2× 做空 Anthropic</span>
+            <span class="pill slate">占比约 10.7%</span>
+            <span class="hold-ret pos">▲ 约 +7.44%</span>
+          </div>
+          <div class="hold-meta">买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 成本 <b class="mono">$3.36</b> · 收市 <b class="mono">$3.61</b>（当日约 +4.03%）· 浮盈贡献约 +0.71pp · ANT 收 <b class="mono">$154.16</b></div>
+          <div class="bullet" role="img" aria-label="ANTD价格区间尺：硬止损区3.03至3.10美元，成本3.36美元，最新收市3.61美元，目标减半区4.88至5.05美元">
+            <div class="bullet-track"></div>
+            <div class="bullet-fill" id="bulletFill"></div>
+            <span class="bullet-mark stop" data-bullet="3.03"></span>
+            <span class="bullet-mark cost" data-bullet="3.36"></span>
+            <span class="bullet-mark target" data-bullet="4.88"></span>
+            <span class="bullet-dot" data-bullet="3.61"></span>
+            <span class="bullet-lab edge-l" data-bullet-lab="3.03"><span class="bl-k" style="color:var(--down)">硬止损区</span><span class="bl-v">$3.03–3.10</span></span>
+            <span class="bullet-lab" data-bullet-lab="3.36" style="top:78px;transform:translateX(-18%)"><span class="bl-k">成本锚</span><span class="bl-v">$3.36</span></span>
+            <span class="bullet-lab" data-bullet-lab="3.61" style="top:2px;transform:translateX(-30%)"><span class="bl-k" style="color:var(--up)">最新收市</span><span class="bl-v">$3.61</span></span>
+            <span class="bullet-lab edge-r" data-bullet-lab="4.88"><span class="bl-k" style="color:var(--up)">目标减半区</span><span class="bl-v">$4.88–5.05</span></span>
+          </div>
+          <div class="kill-lines">
+            <p><span class="kk">事件／催化窗口</span>交易窗 12/28–1/04，抢跑 1/05 股份解禁（流通盘扩大约 +21.2%）；其后 1/19、2/02 再有解禁。</p>
+            <p><span class="kk">事前证伪线</span>ANT 逼空至 <b class="mono">175</b>（距现价约 +13.5%）即止损离场；另一口径为 ANTD 硬止损 <b class="mono">$3.03–3.10</b>（相对入场约 −8% 至 −10%），两条口径未确认前以 ANT 175 为准并在此注明。不再加仓。</p>
+          </div>
+        </div>
+        <div class="holding">
+          <div class="hold-head">
+            <span class="hold-ticker" style="font-family:'Noto Sans TC',sans-serif">现金</span>
+            <span class="pill slate">防御底仓层</span>
+            <span class="hold-ret" style="color:var(--slate)">约 89.3%</span>
+          </div>
+          <div class="hold-meta">GOOX 12/24 清仓后多头敞口归零，现金为组合主体。</div>
+          <div class="kill-lines">
+            <p><span class="kk">事件／催化窗口</span>GLD／IBIT 分批买入窗口：12 月中下旬至 2027 年 1 月初（GLD <b class="mono">$329.02</b> · IBIT <b class="mono">$27.52</b>）。</p>
+            <p><span class="kk">事前证伪线</span>VIX 已回落至 22 以下（15.43），右侧信号出现；部署优先无杠杆现货，不以杠杆工具追高。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal">
+    <div class="extremes">
+      <div class="extreme best"><div class="e-label">最佳单笔</div><div class="e-main"><span class="e-tick">AVGG <span class="pill green">2× 做多</span></span><span class="e-val pos">+43.88%</span></div><p>买入 <b class="mono">2026-12-07</b>（12-10加仓） → 卖出 <b class="mono">2026-12-22</b> · 持有15日 · $15.631 → $22.490。标普逼近 200 日线、出口管制法案、长债约 5.01% 下锁定利润。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
+      <div class="extreme worst"><div class="e-label">最差单笔</div><div class="e-main"><span class="e-tick">DRAL <span class="pill amber">杠杆工具</span></span><span class="e-val neg">−38.70%</span></div><p>买入 <b class="mono">2026-10-15</b> → 卖出 <b class="mono">2026-11-10</b> · 持有26日（批量平仓） · $7.292 → $4.470。单笔尾部亏损为全期最大回撤来源，纪律重点在尾部控制。</p><p class="e-context">同框整体：组合累计约 <b class="pos">+13.84%</b>（10/30–12/28）· 标普同期 <b class="neg">−2.13%</b> · 纳指 <b class="neg">−1.36%</b>。单笔收益不等于组合收益。</p></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>逐笔累计收益曲线</h2><span class="card-hint">17 笔已平仓 · 等权复利</span></div>
+      <div class="mini-chart" id="journalChart" role="img" aria-label="逐笔累计收益曲线：按平仓顺序等权复利累计每笔已平仓收益率，不按实际仓位加权"></div>
+      <p class="footnote" id="journalNote"></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2><span class="sec">04</span>机构交易流水</h2><span class="card-hint">17 笔已平仓 · 9 胜 8 负 · 点击展开复盘</span></div>
+      <p class="footnote" style="margin:0 0 12px">17 笔已平仓买卖日期齐全，持有日数按自然日计（卖出日减买入日）。</p>
+      <div class="plan-summary" id="planSummary" aria-label="计划与实际偏离汇总"></div>
+      <p class="footnote" id="planSummaryNote" style="margin:0 0 4px"></p>
+      <div class="current-plan"><span class="pill slate">现仓计划 · 未平仓</span><b>ANTD −2×</b> 买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 止盈：浮盈 <b class="mono">+45% 至 +50%</b>（<b class="mono">$4.88–5.05</b>）评估减半 · 止损：ANT <b class="mono">175</b> 与 ANTD <b class="mono">$3.03–3.10</b> 两口径未定，照总览持仓区间尺显示 · 仓位约 10.7% 封顶、不再加仓。现仓未平仓，不入上方已平仓汇总。</div>
+      <div class="riskbar">
+        <div class="riskbar-top"><span>风控 · <b>杠杆工具笔数占比</b></span><span class="mono"><b>15 / 17 笔 · 约 88.2%</b>（无杠杆／备兑 2 笔）</span></div>
+        <div class="riskbar-track"><div class="riskbar-fill" style="width:88.2%"></div></div>
+      </div>
+      <div class="filters" role="group" aria-label="流水筛选" style="margin-bottom:14px">
+        <button class="fbtn" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="fbtn" type="button" data-filter="long" aria-pressed="false">多头</button>
+        <button class="fbtn" type="button" data-filter="short" aria-pressed="false">空头</button>
+        <button class="fbtn" type="button" data-filter="plain" aria-pressed="false">无杠杆</button>
+        <button class="fbtn" type="button" data-filter="lev" aria-pressed="false">杠杆工具</button>
+      </div>
+      <div class="ledger">
+        <div class="led-head"><span>买入 → 卖出日期</span><span>标的 · 方向</span><span>买入价 → 卖出价</span><span>入场计划（止损／目标）</span><span>实际偏离</span><span>收益（0% 中轴）</span><span style="text-align:right">收益率</span><span></span></div>
+        <div id="ledgerBody"></div>
+      </div>
+      <p class="footnote" id="ledgerCount"></p>
+    </div>
+  </section>
+
+  <!-- ============ RADAR ============ -->
+  <section class="panel" id="panel-radar" role="tabpanel" aria-labelledby="tab-radar">
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="sec">05</span>猎物池狙击雷达</h2>
+        <span class="toggle" role="group" aria-label="雷达图 2D 3D 切换">
+          <button type="button" data-mode-btn="radar" data-mode="2d" aria-pressed="true">2D</button>
+          <button type="button" data-mode-btn="radar" data-mode="3d" aria-pressed="false">3D</button>
+        </span>
+      </div>
+      <p class="footnote" style="margin:0 0 6px">红线＝52 周低（证伪参考）· 浅绿带＝目标狙击区 · 圆点＝12/28 最新收市 · 无狙击区者显示 52 周区间与距高幅度。每行细线为「52 周低 → 现价 → 52 周高」三锚点线，横轴是锚点顺序、不是时间轴，不代表逐日走势；ANT 只有现价与止损 $175 两锚点，以虚线连接。</p>
+      <div id="radarViz"><div id="radarBody"></div></div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-head"><h2>猎物池观察名单</h2><span class="card-hint">A 组短线 · B 组中长线</span></div>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>组别</th><th>标的</th><th>观察重点</th></tr></thead>
+          <tbody>
+            <tr><td>A 组</td><td class="mono"><b>TSM</b></td><td>CoWoS 核心咽喉</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>SNDK</b></td><td>跟踪 2027 年 NAND 报价分歧</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>VST</b></td><td>现价 $147.99，远高于 $115–120 偏好区；站稳约 $128＋PUCT 无恶化</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>ANT</b></td><td>现价 $154.16；ANTD 止损线 $175，距止损约 +13.5%</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>CEG</b></td><td>已通电数据中心瓶颈</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>GOOG</b></td><td>2027E P/E 约 18×；GOOX 已清仓，现价 $285.76 高于 $265–278 狙击区</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>AVGO</b></td><td>AVGG 已止盈清仓；出口管制法案后观察</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>GLD + IBIT</b></td><td>12 月中下旬至 1 月初分批窗口</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>MSTR</b></td><td>mNAV 曾低至 0.88 倍；不接飞刀，等 12 月中下旬窗口</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>VCLT 等</b></td><td>投资级科技债观察池</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>CRCL</b></td><td>年底税损盘，留意 $45–50 区间</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>近期检验事件</h2><span class="card-hint">12/28 收市</span></div>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>日期</th><th>事件</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">12/22</td><td>众议院 331–0 通过 AI 芯片出口管制法案；消费者信心 92.2（预期 101.9）</td></tr>
+            <tr><td class="mono">12/23</td><td>GOOX 除息，官方派息 $1.6984／股，12/24 派付</td></tr>
+            <tr><td class="mono">12/24</td><td>平安夜半日市：GOOX 以 $45.50 清仓；ANTD 以 $3.36 新开仓（约 10%，不再加仓），交易窗 12/28–1/04，止损 ANT 175</td></tr>
+            <tr><td class="mono">12/28</td><td>收市：标普 7,418.97（−0.16%）、纳指 25,090.63（−0.38%）、道指 50,481.92（−0.11%）；ANTD 收 $3.61（当日约 +4.03%），现金约 89.3%</td></tr>
+            <tr><td>圣诞周</td><td>短交易周，流动性偏薄</td></tr>
+          </tbody>
+        </table></div>
+        <p class="footnote">宏观座标：SPX 7,418.97（仍站上约 7,385–7,388 的 200 日线）· VIX 15.43 · US10Y 约 5.03% · 布伦特（2月）$90.15 · WTI（2月）$79.89。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2><span class="sec">06</span>前瞻触发清单</h2><span class="card-hint">如果 — 就 · 状态截至 12/28 收市</span></div>
+      <div id="triggerBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
+    <div class="research-grid" id="researchGrid"></div>
+  </section>
+
+  <footer>
+    <div class="f-mark">mokm<span class="o-ring" style="display:inline-block;width:.56em;height:.56em;border:.11em solid var(--green);border-radius:50%;vertical-align:baseline;position:relative;top:.02em"></span>k trade</div>
+    <p>本页面仅用于个人延迟交易记录与宏观数据备忘，不构成任何证券买卖建议或投资咨询服务，亦不设带单、群组或任何收费项目。市场有风险，决策需独立判断。</p>
+    <p class="mono">截至：2026 年 12 月 28 日收市 · ANTD＋现金</p>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* colour direction: simplified edition defaults to red-up / green-down;
+   green-up is the non-default direction and shows a pill so screenshots
+   are not misread. Categorical colours (cash vs ANTD, long vs short,
+   stop vs target) never swap. */
+function dirColors(){
+  return document.documentElement.dataset.colorDir==="green-up"
+    ? {up:"#157A54",down:"#C43B3B",upArea:"rgba(21,122,84,.08)"}
+    : {up:"#C43B3B",down:"#157A54",upArea:"rgba(196,59,59,.08)"};
+}
+function syncColorDirUI(){
+  var dir=document.documentElement.dataset.colorDir==="green-up"?"green-up":"red-up";
+  $$("[data-color-dir-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.colorDirBtn===dir?"true":"false")});
+  document.body.classList.toggle("color-dir-nondefault",dir!=="red-up");
+}
+$$("[data-color-dir-btn]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.documentElement.dataset.colorDir=btn.dataset.colorDirBtn;
+    try{localStorage.setItem("mokmok-color-dir",btn.dataset.colorDirBtn)}catch(e){}
+    syncColorDirUI();
+    renderEquity();renderJournal();renderState();
+  });
+});
+syncColorDirUI();
+
+/* tabs */
+$$("[data-tab]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $$("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b===btn?"true":"false")});
+    $$(".panel").forEach(function(p){p.classList.toggle("active",p.id==="panel-"+btn.dataset.tab)});
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
+/* share */
+function openShare(v){document.body.classList.add("share-mode");document.body.dataset.shareVariant=v||"portrait";
+  $$("[data-share-variant-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.shareVariantBtn===document.body.dataset.shareVariant?"true":"false")});window.scrollTo(0,0);}
+$$("[data-share-open]").forEach(function(b){b.addEventListener("click",function(){openShare(b.dataset.shareOpen)})});
+$$("[data-share-variant-btn]").forEach(function(b){b.addEventListener("click",function(){openShare(b.dataset.shareVariantBtn)})});
+$$("[data-share-close]").forEach(function(b){b.addEventListener("click",function(){document.body.classList.remove("share-mode")})});
+
+/* 2D/3D toggles */
+$$("[data-mode-btn]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.dataset.modeBtn;
+    $$('[data-mode-btn="'+key+'"]').forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+    var viz=document.getElementById(key==="netexp"?"netexpViz":"radarViz");
+    if(viz)viz.classList.toggle("mode-3d",btn.dataset.mode==="3d");
+  });
+});
+
+/* equity curve */
+var pts=[
+ {d:"10/30",v:0,label:"窗口起点（归一化）"},
+ {d:"11/27",v:5.89},{d:"12/15",v:3.41},{d:"12/16",v:7.28},{d:"12/17",v:12.40},
+ {d:"12/18",v:13.16},{d:"12/21",v:15.65},{d:"12/22",v:12.78,approx:1},{d:"12/23",v:12.74,approx:1},{d:"12/24",v:13.37,approx:1},{d:"12/28",v:13.84,approx:1}
+];
+var dayIdx=function(d){var p=d.split("/");return (Date.UTC(2026,+p[0]-1,+p[1])-Date.UTC(2026,9,30))/86400000};
+function renderEquity(){
+  var DC=dirColors();
+  var W=1040,H=346,L=56,R=96,T=26,B=40,iw=W-L-R,ih=H-T-B;
+  var vals=pts.map(function(p){return p.v}).concat([-2.13,-1.36]);
+  var mn=Math.floor(Math.min.apply(null,vals)-2),mx=Math.ceil(Math.max.apply(null,vals)+2);
+  var maxDay=dayIdx("12/28");
+  var X=function(d){return L+dayIdx(d)/maxDay*iw};
+  var Y=function(v){return T+(mx-v)/(mx-mn)*ih};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  for(var g=mn;g<=mx;g+=4){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="'+(g===0?"#B9BDB4":"#EFEEE9")+'" stroke-width="'+(g===0?1.6:1)+'"/>';
+    s+='<text x="'+(L-9)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="12" fill="#98A29A" font-family="IBM Plex Mono,monospace">'+(g>0?"+":"")+g+'%</text>';
+  }
+  /* area under solid segment (12/15 onward) */
+  var solid=pts.slice(2);
+  var area="M"+X(solid[0].d)+" "+Y(0);
+  solid.forEach(function(p){area+=" L"+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)});
+  area+=" L"+X("12/28")+" "+Y(0)+" Z";
+  s+='<path d="'+area+'" fill="'+DC.upArea+'"/>';
+  /* dashed gap segments */
+  for(var i=0;i<2;i++){
+    s+='<line x1="'+X(pts[i].d)+'" y1="'+Y(pts[i].v)+'" x2="'+X(pts[i+1].d)+'" y2="'+Y(pts[i+1].v)+'" stroke="'+DC.up+'" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round" opacity=".65"/>';
+  }
+  var line=solid.map(function(p,j){return (j?"L":"M")+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)}).join(" ");
+  s+='<path d="'+line+'" fill="none" stroke="'+DC.up+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* index endpoints only */
+  [["标普 −2.13%",-2.13,"#2F4858"],["纳指 −1.36%",-1.36,"#8A948E"]].forEach(function(ix){
+    s+='<circle cx="'+X("10/30")+'" cy="'+Y(0)+'" r="5" fill="'+ix[2]+'" stroke="#fff" stroke-width="2"/>';
+    s+='<circle cx="'+X("12/28")+'" cy="'+Y(ix[1])+'" r="5.5" fill="'+ix[2]+'" stroke="#fff" stroke-width="2"/>';
+    s+='<text x="'+(X("12/28")+12)+'" y="'+(Y(ix[1])+4)+'" font-size="12.5" font-weight="600" fill="'+ix[2]+'">'+ix[0]+'</text>';
+  });
+  pts.forEach(function(p){
+    s+='<circle class="eq-pt" data-d="'+p.d+'" data-v="'+p.v+'" data-a="'+(p.approx?1:0)+'" cx="'+X(p.d)+'" cy="'+Y(p.v)+'" r="'+(p.d==="12/28"?6.5:5)+'" fill="'+DC.up+'" stroke="#fff" stroke-width="2.2" style="cursor:pointer"/>';
+    if(["10/30","11/27","12/15","12/18","12/21","12/28"].indexOf(p.d)>=0){
+      var stag=(p.d==="12/18")?16:0;
+      s+='<text x="'+X(p.d)+'" y="'+(H-14+stag)+'" text-anchor="middle" font-size="12" fill="#68736C" font-family="IBM Plex Mono,monospace">'+p.d+'</text>';
+    }
+  });
+  var peak=pts[6];
+  s+='<text x="'+X(peak.d)+'" y="'+(Y(peak.v)-14)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+DC.up+'" font-family="IBM Plex Mono,monospace">高位 +15.65%</text>';
+  s+='<text x="'+(X("12/28")+12)+'" y="'+(Y(13.84)+4)+'" font-size="13" font-weight="700" fill="'+DC.up+'">我 约 +13.84%</text>';
+  s+='</svg>';
+  $("#equityChart").innerHTML=s;
+  var tip=$("#equityTip"),wrap=$("#equityWrap");
+  $$(".eq-pt").forEach(function(c){
+    function show(){
+      var r=c.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+      tip.textContent=c.dataset.d+" · 累计 "+(c.dataset.a==="1"?"约 ":"")+(+c.dataset.v>=0?"+":"")+ (+c.dataset.v).toFixed(2)+"%";
+      tip.style.left=(r.left-wr.left+r.width/2)+"px";
+      tip.style.top=(r.top-wr.top)+"px";
+      tip.classList.add("on");
+    }
+    c.addEventListener("mouseenter",show);c.addEventListener("click",show);
+    c.addEventListener("mouseleave",function(){tip.classList.remove("on")});
+  });
+}
+renderEquity();
+
+/* bullet scale: domain 2.90 - 5.20 */
+(function(){
+  var lo=2.90,hi=5.20;
+  var pct=function(v){return ((v-lo)/(hi-lo)*100).toFixed(2)+"%"};
+  $$("[data-bullet]").forEach(function(el){el.style.left=pct(+el.dataset.bullet)});
+  $$("[data-bullet-lab]").forEach(function(el){el.style.left=pct(+el.dataset.bulletLab)});
+  var f=$("#bulletFill");
+  f.style.left=pct(3.36);f.style.width=((3.61-3.36)/(hi-lo)*100)+"%";
+})();
+
+/* overview: position-state evolution line (recorded event nodes only) */
+function renderState(){
+  var DC=dirColors();
+  var nodes=[
+    {d:"12/16",y:2,t:"SOXL 清仓",s:"仍持有多头杠杆",c:"#2F4858"},
+    {d:"12/21",y:1.5,t:"XVGL 清仓",s:"谷歌组开始退出",c:"#2F4858"},
+    {d:"12/22",y:1,t:"AVGG 清仓",s:"仅剩 GOOX 多头",c:"#2F4858"},
+    {d:"12/24",y:-1,t:"ANTD 开仓",s:"净敞口约 −20.6%",c:DC.down},
+    {d:"12/28",y:-1,t:"持仓不变",s:"净敞口约 −21.3%",c:DC.down}
+  ];
+  var W=720,H=252,L=92,R=30,T=34,B=44,iw=W-L-R,ih=H-T-B;
+  var X=function(i){return L+iw*(i/(nodes.length-1))};
+  var Y=function(v){return T+(2.35-v)/(2.35-(-1.45))*ih};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  [[2,"多头杠杆"],[1,"去杠杆"],[0,"现金为主"],[-1,"净做空"]].forEach(function(g){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g[0])+'" y2="'+Y(g[0])+'" stroke="'+(g[0]===0?"#B9BDB4":"#EFEEE9")+'" stroke-width="'+(g[0]===0?1.6:1)+'"/>';
+    s+='<text x="'+(L-10)+'" y="'+(Y(g[0])+4)+'" text-anchor="end" font-size="12.5" fill="#68736C">'+g[1]+'</text>';
+  });
+  s+='<polyline points="'+nodes.map(function(n,i){return X(i).toFixed(1)+","+Y(n.y).toFixed(1)}).join(" ")+'" fill="none" stroke="#2F4858" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>';
+  nodes.forEach(function(n,i){
+    var anchor=i===0?"start":(i===nodes.length-1?"end":"middle");
+    var tx=i===0?X(i)-4:(i===nodes.length-1?X(i)+4:X(i));
+    s+='<circle cx="'+X(i)+'" cy="'+Y(n.y)+'" r="6" fill="'+n.c+'" stroke="#fff" stroke-width="2.2"><title>'+n.d+" "+n.t+" · "+n.s+'</title></circle>';
+    s+='<text x="'+tx+'" y="'+(Y(n.y)-26)+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="700" fill="#1C2420">'+n.t+'</text>';
+    s+='<text x="'+tx+'" y="'+(Y(n.y)-10)+'" text-anchor="'+anchor+'" font-size="12" fill="#68736C">'+n.s+'</text>';
+    s+='<text x="'+X(i)+'" y="'+(H-16)+'" text-anchor="middle" font-size="12.5" fill="#68736C" font-family="IBM Plex Mono,monospace">'+n.d+'</text>';
+  });
+  s+='</svg>';
+  $("#stateChart").innerHTML=s;
+}
+renderState();
+
+/* 3D pillow donut: OKLCH equal-lightness, three-tier faces, white edge
+   highlight, label lanes, gesture camera, stop-time supersampling */
+(function(){
+  var stage=$("#pieStage"),canvas=$("#pieCanvas");
+  if(!stage||!canvas)return;
+  var ctx=canvas.getContext("2d");
+  var segs=[
+    {name:"现金",pct:89.3,hue:235,chroma:0.045,lab:$("#pieLabCash")},
+    {name:"ANTD",pct:10.7,hue:25,chroma:0.135,lab:$("#pieLabAntd")}
+  ];
+  var cashSweep=segs[0].pct/100*Math.PI*2,antdSweep=segs[1].pct/100*Math.PI*2;
+  var INIT_ROT=0.96-(cashSweep+antdSweep/2); /* ANTD mid front-right, cash opposite */
+  var rot=INIT_ROT,tilt=0.64,zoom=1;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dragging=false,holdUntil=performance.now()+1600,visible=true,lastT=0,ssTimer=null;
+  function col(seg,L){return "oklch("+L.toFixed(1)+"% "+seg.chroma+" "+seg.hue+")"}
+  function pt(cx,cy,rad,th,dy){return [cx+rad*Math.cos(th),cy+rad*tilt*Math.sin(th)+(dy||0)]}
+  function quad(p1,p2,p3,p4,fill){
+    ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();
+  }
+  function draw(scale){
+    var w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
+    var dpr=window.devicePixelRatio||1;
+    var sc=scale||Math.min(dpr,2);
+    canvas.width=Math.round(w*sc);canvas.height=Math.round(h*sc);
+    ctx.setTransform(sc,0,0,sc,0,0);
+    ctx.clearRect(0,0,w,h);
+    var cx=w/2,cy=h/2-8;
+    var R=Math.min(w*0.35,158)*zoom,r=R*0.54,thick=R*0.24;
+    /* contact shadow on tray */
+    ctx.save();ctx.translate(cx,cy+R*tilt+thick*0.72);ctx.scale(1,tilt*0.34);
+    var sh=ctx.createRadialGradient(0,0,R*0.2,0,0,R*1.02);
+    sh.addColorStop(0,"rgba(28,36,32,.20)");sh.addColorStop(0.72,"rgba(28,36,32,.10)");sh.addColorStop(1,"rgba(28,36,32,0)");
+    ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R*1.02,0,Math.PI*2);ctx.fill();ctx.restore();
+    var gap=0.014,start=rot;
+    var items=segs.map(function(seg){
+      var sweep=seg.pct/100*Math.PI*2;
+      var it={seg:seg,a0:start+gap/2,a1:start+sweep-gap/2,mid:start+sweep/2};
+      start+=sweep;return it;
+    });
+    items.sort(function(a,b){return Math.sin(a.mid)-Math.sin(b.mid)});
+    items.forEach(function(it){
+      var seg=it.seg,steps=Math.max(28,Math.round((it.a1-it.a0)*46)),i,th,th2;
+      /* inner wall (darkest tier) */
+      for(i=0;i<steps;i++){
+        th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+        var il=47+5*Math.sin(th)+3*Math.cos(th-0.9);
+        quad(pt(cx,cy,r,th),pt(cx,cy,r,th2),pt(cx,cy,r,th2,thick),pt(cx,cy,r,th,thick),col(seg,il));
+      }
+      /* outer wall (mid tier, front lighter) */
+      for(i=0;i<steps;i++){
+        th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+        var ol=53+6*Math.sin(th)+4*Math.cos(th-0.9);
+        quad(pt(cx,cy,R,th),pt(cx,cy,R,th2),pt(cx,cy,R,th2,thick),pt(cx,cy,R,th,thick),col(seg,ol));
+      }
+      /* radial cut faces */
+      [it.a0,it.a1].forEach(function(a){
+        quad(pt(cx,cy,R,a),pt(cx,cy,r,a),pt(cx,cy,r,a,thick),pt(cx,cy,R,a,thick),col(seg,50+4*Math.cos(a-0.9)));
+      });
+      /* pillow top: radial bands, crown lightest at mid-radius */
+      var bands=10;
+      for(var b=0;b<bands;b++){
+        var f0=b/bands,f1=(b+1)/bands,fc=(f0+f1)/2;
+        var rad0=r+(R-r)*f0,rad1=r+(R-r)*f1;
+        var crown=Math.sin(Math.PI*fc);
+        for(i=0;i<steps;i++){
+          th=it.a0+(it.a1-it.a0)*i/steps;th2=it.a0+(it.a1-it.a0)*(i+1)/steps;
+          var L=59+12*crown+3.5*Math.cos((th+th2)/2-0.9);
+          quad(pt(cx,cy,rad0-0.6,th-0.002),pt(cx,cy,rad0-0.6,th2+0.002),
+               pt(cx,cy,rad1+0.6,th2+0.002),pt(cx,cy,rad1+0.6,th-0.002),col(seg,L));
+        }
+      }
+      /* white edge highlights */
+      ctx.beginPath();ctx.ellipse(cx,cy,R,R*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(cx,cy,r,r*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(cx,cy,(R+r)/2,(R+r)/2*tilt,0,it.a0,it.a1);
+      ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=R*0.09;ctx.stroke();
+      [it.a0,it.a1].forEach(function(a){
+        var p1=pt(cx,cy,R,a),p2=pt(cx,cy,r,a);
+        ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
+        ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.6;ctx.stroke();
+      });
+    });
+    /* labels in lanes, leader lines, never overlapping (mids are opposite) */
+    var labs=items.map(function(it){
+      var anchor=pt(cx,cy,(R+r)/2,it.mid);
+      var lx=Math.max(76,Math.min(w-76,cx+Math.cos(it.mid)*(R+62)));
+      var ly=Math.max(30,Math.min(h-32,cy+Math.sin(it.mid)*(R*tilt+46)));
+      return {it:it,anchor:anchor,lx:lx,ly:ly};
+    });
+    if(Math.abs(labs[0].ly-labs[1].ly)<48){
+      var midY=(labs[0].ly+labs[1].ly)/2,dir=labs[0].ly<=labs[1].ly?1:-1;
+      labs[0].ly=Math.max(30,Math.min(h-32,midY-24*dir));
+      labs[1].ly=Math.max(30,Math.min(h-32,midY+24*dir));
+    }
+    labs.forEach(function(o){
+      var el=o.it.seg.lab,half=(el.offsetWidth||120)/2;
+      var edgeX=o.lx+(o.lx<cx?half:-half);
+      ctx.beginPath();ctx.moveTo(o.anchor[0],o.anchor[1]);
+      ctx.lineTo((o.anchor[0]+edgeX)/2,o.ly);ctx.lineTo(edgeX,o.ly);
+      ctx.strokeStyle="rgba(104,115,108,.65)";ctx.lineWidth=1.3;ctx.stroke();
+      ctx.beginPath();ctx.arc(o.anchor[0],o.anchor[1],4,0,Math.PI*2);
+      ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="rgba(104,115,108,.8)";ctx.lineWidth=1.4;ctx.stroke();
+      el.style.left=o.lx+"px";el.style.top=o.ly+"px";
+    });
+  }
+  function supersample(){
+    var dpr=window.devicePixelRatio||1;
+    draw(Math.min(dpr*1.75,3)); /* stop-time refinement frame */
+  }
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(reduced||dragging||!visible||t<holdUntil||stage.clientWidth===0){lastT=t;return}
+    var dt=Math.min(50,t-(lastT||t));lastT=t;
+    rot+=dt*0.0001; /* slow turntable */
+    draw();
+  }
+  draw(Math.min((window.devicePixelRatio||1)*1.75,3));
+  stage.classList.add("ready");
+  requestAnimationFrame(loop);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting}).observe(stage);
+  }
+  if("ResizeObserver" in window){
+    var roT=null;
+    new ResizeObserver(function(){clearTimeout(roT);roT=setTimeout(function(){draw()},60)}).observe(stage);
+  }
+  /* gesture camera: horizontal drag rotates, vertical touch scrolls page,
+     pinch zooms within limits, mouse vertical adjusts tilt */
+  var pointers={},pinchD=0,mode=null,sx=0,sy=0,lx=0,ly=0;
+  stage.addEventListener("pointerdown",function(e){
+    if(e.target.id==="pieReset")return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    dragging=true;mode=null;sx=lx=e.clientX;sy=ly=e.clientY;
+    clearTimeout(ssTimer);
+    if(Object.keys(pointers).length===2){
+      var p=Object.keys(pointers).map(function(k){return pointers[k]});
+      pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);mode="pinch";
+    }
+    try{stage.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!pointers[e.pointerId])return;
+    var prev=pointers[e.pointerId];
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(mode==="pinch"&&Object.keys(pointers).length===2){
+      var p=Object.keys(pointers).map(function(k){return pointers[k]});
+      var d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+      if(pinchD>0)zoom=Math.max(0.85,Math.min(1.3,zoom*d/pinchD));
+      pinchD=d;draw();return;
+    }
+    var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+    if(!mode&&Math.hypot(e.clientX-sx,e.clientY-sy)>7){
+      mode=(e.pointerType==="touch"&&Math.abs(e.clientY-sy)>Math.abs(e.clientX-sx)*1.35)?"scroll":"rotate";
+    }
+    if(mode==="scroll"){window.scrollBy(0,-dy);return}
+    if(mode==="rotate"){
+      rot+=dx*0.0085;
+      if(e.pointerType==="mouse")tilt=Math.max(0.52,Math.min(0.76,tilt+dy*0.0012));
+      draw();
+    }
+    lx=e.clientX;ly=e.clientY;
+  });
+  function endPointer(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length===0){
+      dragging=false;mode=null;pinchD=0;
+      holdUntil=performance.now()+2600;
+      clearTimeout(ssTimer);ssTimer=setTimeout(supersample,300);
+    }
+  }
+  stage.addEventListener("pointerup",endPointer);
+  stage.addEventListener("pointercancel",endPointer);
+  stage.addEventListener("wheel",function(e){
+    if(!e.ctrlKey)return;
+    e.preventDefault();
+    zoom=Math.max(0.85,Math.min(1.3,zoom*(e.deltaY<0?1.06:0.94)));
+    holdUntil=performance.now()+2600;draw();
+    clearTimeout(ssTimer);ssTimer=setTimeout(supersample,300);
+  },{passive:false});
+  $("#pieReset").addEventListener("click",function(){
+    rot=INIT_ROT;tilt=0.64;zoom=1;
+    holdUntil=performance.now()+2600;supersample();
+  });
+})();
+
+
+/* ledger */
+var trades=[
+ {date:"2026-12-24",buyDate:"2026-12-10",tick:"GOOX",tag:"2× 做多",dir:"long",lev:1,buy:"$44.26",sell:"$45.50",ret:6.64,approx:1,sub:"2 倍做多谷歌 · 全部清仓",note:"<b>复盘：</b>股价相对成本 +2.80%；12/23 除息、官方派息 $1.6984／股（12/24 派付），连派息总回报约 +6.64%，实际入账以券商为准。清仓后新开 ANTD，只剩 ANTD＋现金。持有14日。"},
+ {date:"2026-12-22",buyDate:"2026-12-07",buyNote:"12-10加仓",tick:"AVGG",tag:"2× 做多",dir:"long",lev:1,buy:"$15.631",sell:"$22.490",ret:43.88,sub:"2 倍做多博通 AVGO · 全部止盈",note:"<b>复盘：</b>标普逼近 200 日线 7,377、出口管制法案、布伦特逼近 $92、10 年期约 5.01%、消费者信心跌至 92.2、PCE 在即、圣诞短周：锁定利润，剥离高波动杠杆。昨日高点约 $25.10 未卖，按阻力位与宏观日历纪律锁利。持有15日。"},
+ {date:"2026-12-22",buyDate:"2026-12-21",tick:"ANTD",tag:"−2× 做空",dir:"short",lev:1,buy:"$4.412",sell:"$4.420",ret:0.18,sub:"2 倍做空 Anthropic · 清仓",note:"<b>复盘：</b>ANT 正股早盘急跌至 $140.82，触及 $140 首道主动承接警戒线，清仓规避支撑位反抽。持有1日。"},
+ {date:"2026-12-21",buyDate:"2026-12-07",tick:"XVGL",tag:"备兑",dir:"long",lev:0,buy:"$24.06",sell:"$24.00",ret:-0.25,sub:"谷歌目标收益 ETF · 全数清仓",note:"<b>复盘：</b>12 月 21 日全数清仓，卖出所得已转入现金。"},
+ {date:"2026-12-16",buyDate:"2026-12-10",tick:"SOXL",tag:"3× 做多",dir:"long",lev:1,buy:"$36.350",sell:"$34.200",ret:-5.91,sub:"3 倍做多半导体 · 清仓",note:"<b>复盘：</b>高波动下每日重置耗损、事件二元风险集中，去弱留强；不因踏空在急涨后情绪化追回 3 倍杠杆工具。"},
+ {date:"2026-12-07",buyDate:"2026-11-06",tick:"FBL 尾仓",tag:"2× 做多",dir:"long",lev:1,buy:"$23.854",sell:"$23.84",ret:-0.06,sub:"2 倍做多 Meta · 尾仓全清",note:"<b>复盘：</b>尾仓于 12 月 7 日全清，清仓后轮换至 AVGG。"},
+ {date:"2026-11-27",buyDate:"2026-11-06",tick:"FBL 第二波",tag:"2× 做多",dir:"long",lev:1,buy:"$23.854",sell:"$22.70",ret:-4.89,sub:"九成仓位卖出",note:"<b>复盘：</b>半日市借 META 反弹卖出九成，退出高波幅二倍杠杆耗损；余下尾仓后于 12 月 7 日全清。"},
+ {date:"2026-11-23",buyDate:"2026-11-10",tick:"NVDX 第二波",tag:"2× 做多",dir:"long",lev:1,buy:"$9.530",sell:"$9.130",ret:-4.20,sub:"财报前小仓试错",note:"<b>复盘：</b>高波动市杠杆损耗实证——同期正股 NVDA 由 $158.20 涨至 $165.19（+4.4%），2 倍 ETF 反亏 −4.2%。"},
+ {date:"2026-11-23",buyDate:"2026-11-17",tick:"SOXL",tag:"3× 做多",dir:"long",lev:1,buy:"$48.800",sell:"$42.000",ret:-13.93,sub:"主动止损清仓",note:"<b>复盘：</b>借 11/23 盘中大幅反弹主动止损清仓，收窄回撤并脱离 3 倍高损耗工具。"},
+ {date:"2026-11-13",buyDate:"2026-11-12",tick:"SOXS",tag:"做空",dir:"short",lev:1,buy:"—",sell:"$54.000",ret:23,approx:1,sub:"对冲做空半导体 · 盘中止盈",note:"<b>复盘：</b>单笔收益率约 +23%（+22.6% 至 +23.8%）；费半大跌 5% 时盘中全数止盈，随后反手建仓 FBL 底仓。"},
+ {date:"2026-11-12",buyDate:"2026-11-10",tick:"NVDX 第一波",tag:"2× 做多",dir:"long",lev:1,buy:"$10.580",sell:"$10.220",ret:-3.40,sub:"全数平仓",note:"<b>复盘：</b>黄仁勋辞职消息引发半导体异动期间清仓离场。"},
+ {date:"2026-11-11",buyDate:"2026-11-06",tick:"BAC",tag:"1× 现货",dir:"long",lev:0,buy:"$49.980",sell:"$50.820",ret:1.68,sub:"无杠杆现货",note:"<b>复盘：</b>趁标普反弹至 7,640 附近微利清仓，规避 5% 高美债收益率下银行旧债浮亏及 AI 融资敞口风险。"},
+ {date:"2026-11-10",buyDate:"2026-11-06",tick:"AVGG 批量",tag:"2× 做多",dir:"long",lev:1,buy:"$14.720",sell:"$17.880",ret:21.47,sub:"前期 5 只杠杆 ETF 组合（组合 +4.94%）",note:"<b>复盘：</b>CTA 标普 500 期货卖压延续，盘中盯盘四小时后决定全数离场锁定利润。"},
+ {date:"2026-11-10",buyDate:"2026-11-06",tick:"FBL 第一波",tag:"2× 做多",dir:"long",lev:1,buy:"$22.600",sell:"$24.110",ret:6.68,sub:"批量平仓",note:"<b>复盘：</b>同日批量平仓，锁定利润离场。"},
+ {date:"2026-11-10",buyDate:"2026-11-06",tick:"TQQQ",tag:"3× 做多",dir:"long",lev:1,buy:"$53.380",sell:"$55.800",ret:4.53,sub:"批量平仓",note:"<b>复盘：</b>同日批量平仓，锁定利润离场。"},
+ {date:"2026-11-10",buyDate:"2026-11-06",tick:"SKHX",tag:"杠杆工具",dir:"long",lev:1,buy:"$7.270",sell:"$7.420",ret:2.06,sub:"批量平仓",note:"<b>复盘：</b>同日批量平仓，锁定利润离场。"},
+ {date:"2026-11-10",buyDate:"2026-10-15",tick:"DRAL",tag:"杠杆工具",dir:"long",lev:1,buy:"$7.292",sell:"$4.470",ret:-38.70,sub:"批量平仓 · 全期最差单笔",note:"<b>复盘：</b>同日批量平仓。单笔尾部亏损 −38.70% 为全期最大回撤来源，印证尾部控制先于胜率。"}
+];
+var maxRet=43.88;
+/* plan vs actual: only trades with an entry-time plan enter the
+   denominator; no-plan trades are never back-filled. */
+function renderPlanSummary(){
+  var planned=trades.filter(function(t){return !!t.plan});
+  function cell(label,cat,avgLabel){
+    var rows=planned.filter(function(t){return t.planOutcome===cat});
+    var wins=rows.filter(function(t){return t.ret>0}).length;
+    var avg=rows.length?rows.reduce(function(a,t){return a+Math.abs(t.deviationPct||0)},0)/rows.length:null;
+    return '<div class="plan-cell"><div class="pc-label">'+label+'</div>'
+      +'<div class="pc-val">'+rows.length+' <small>笔</small></div>'
+      +'<div class="pc-sub">'+(avgLabel?avgLabel+" "+(avg===null?"—":avg.toFixed(2)+"pp")+" · ":"")
+      +"赢 "+wins+" 笔 · 输 "+(rows.length-wins)+" 笔</div></div>";
+  }
+  $("#planSummary").innerHTML=cell("到目标","target",null)+cell("提早走","early","平均差")+cell("超出止损","overstop","平均超");
+  $("#planSummaryNote").textContent="计划样本：已平仓 "+trades.length+" 笔中，有入场计划 "+planned.length+" 笔；无计划 "+(trades.length-planned.length)+" 笔不入分母、不事后补写。赢／输按已平仓收益率正负分开计，偏离以百分点（pp）计。";
+}
+renderPlanSummary();
+function tradeTimeline(t){
+  if(!t.buyDate)return '卖出 <b>'+t.date+'</b>';
+  var days=Math.round((new Date(t.date+"T00:00:00")-new Date(t.buyDate+"T00:00:00"))/86400000);
+  return '买入 <b>'+t.buyDate+'</b>'+(t.buyNote?'（'+t.buyNote+'）':'')+' → 卖出 <b>'+t.date+'</b> · 持有'+days+'日';
+}
+function renderLedger(filter){
+  var rows=trades.filter(function(t){
+    if(filter==="all")return true;
+    if(filter==="long")return t.dir==="long";
+    if(filter==="short")return t.dir==="short";
+    if(filter==="plain")return !t.lev;
+    if(filter==="lev")return !!t.lev;
+    return true;
+  });
+  $("#ledgerBody").innerHTML=rows.map(function(t){
+    var w=Math.min(50,Math.abs(t.ret)/maxRet*50).toFixed(1);
+    var pillCls=t.dir==="short"?"red":(t.lev?"amber":"slate");
+    var retTxt=(t.approx?"约 ":"")+(t.ret>=0?"+":"−")+Math.abs(t.ret).toFixed(2)+"%";
+    var planTxt=t.plan?("止损 "+t.plan.stop+"／目标 "+t.plan.target):"无计划";
+    var devTxt=t.plan?t.deviationLabel:"—";
+    return '<div class="led-item"><button class="led-row" type="button" aria-expanded="false">'
+      +'<span class="led-date">'+tradeTimeline(t)+'</span>'
+      +'<span class="led-tick">'+t.tick+'<span class="pill '+pillCls+'">'+t.tag+'</span><small>'+t.sub+'</small></span>'
+      +'<span class="led-price"><b>'+t.buy+'</b> → <b>'+t.sell+'</b></span>'
+      +'<span class="led-plan'+(t.plan?"":" mut")+'"><small>入场计划</small>'+planTxt+'</span>'
+      +'<span class="led-dev'+(t.plan?"":" mut")+'"><small>实际偏离</small>'+devTxt+'</span>'
+      +'<span class="divbar"><i class="'+(t.ret>=0?"p":"n")+'" style="width:'+w+'%"></i></span>'
+      +'<span class="led-ret '+(t.ret>=0?"pos":"neg")+'">'+retTxt+'</span>'
+      +'<span class="led-chev">›</span></button>'
+      +'<div class="led-note"><div class="led-note-time">'+tradeTimeline(t)+'</div>'+t.note+'</div></div>';
+  }).join("");
+  $$(".led-row").forEach(function(r){
+    r.addEventListener("click",function(){
+      var item=r.parentNode,open=item.classList.toggle("open");
+      r.setAttribute("aria-expanded",open?"true":"false");
+    });
+  });
+  var wins=rows.filter(function(t){return t.ret>0}).length;
+  $("#ledgerCount").textContent="显示 "+rows.length+" 笔 · 其中盈利 "+wins+" 笔、亏损 "+(rows.length-wins)+" 笔。收益横条以全期最佳单笔 +43.88% 为满格基准，0% 为中轴。";
+}
+renderLedger("all");
+$$("[data-filter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    renderLedger(b.dataset.filter);
+  });
+});
+
+/* journal: per-trade cumulative curve (equal-weight compounding) */
+function renderJournal(){
+  var DC=dirColors();
+  var chron=trades.slice().reverse(),cum=1;
+  var points=[{d:"起点",tick:"",v:0}];
+  chron.forEach(function(t){
+    cum*=1+t.ret/100;
+    points.push({d:t.date.slice(5).replace("-","/"),tick:t.tick,ret:t.ret,v:(cum-1)*100});
+  });
+  var W=720,H=300,L=58,R=118,T=30,B=42,iw=W-L-R,ih=H-T-B;
+  var vals=points.map(function(p){return p.v});
+  var mn=Math.floor((Math.min.apply(null,vals)-4)/10)*10,mx=Math.ceil((Math.max.apply(null,vals)+4)/10)*10;
+  var X=function(i){return L+iw*i/(points.length-1)};
+  var Y=function(v){return T+(mx-v)/(mx-mn)*ih};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  for(var g=mn;g<=mx;g+=10){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="'+(g===0?"#B9BDB4":"#EFEEE9")+'" stroke-width="'+(g===0?1.6:1)+'"/>';
+    s+='<text x="'+(L-9)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="12" fill="#98A29A" font-family="IBM Plex Mono,monospace">'+(g>0?"+":"")+g+'%</text>';
+  }
+  var area="M"+X(0)+" "+Y(0);
+  points.forEach(function(p,i){area+=" L"+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)});
+  area+=" L"+X(points.length-1)+" "+Y(0)+" Z";
+  s+='<path d="'+area+'" fill="'+DC.upArea+'"/>';
+  s+='<polyline points="'+points.map(function(p,i){return X(i).toFixed(1)+","+Y(p.v).toFixed(1)}).join(" ")+'" fill="none" stroke="'+DC.up+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  points.forEach(function(p,i){
+    var isBest=p.tick==="AVGG",isWorst=p.tick==="DRAL";
+    s+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="'+(i===points.length-1?6:4.2)+'" fill="'+(p.ret<0?DC.down:DC.up)+'" stroke="#fff" stroke-width="1.8">'
+      +'<title>'+(p.tick?p.d+" "+p.tick+" "+(p.ret>=0?"+":"−")+Math.abs(p.ret).toFixed(2)+"% · 累计约 "+(p.v>=0?"+":"−")+Math.abs(p.v).toFixed(2)+"%":"起点 0%")+'</title></circle>';
+    if(isBest)s+='<text x="'+X(i)+'" y="'+(Y(p.v)-13)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+DC.up+'">AVGG +43.88%</text>';
+    if(isWorst)s+='<text x="'+(X(i)+6)+'" y="'+(Y(p.v)+20)+'" font-size="12" font-weight="700" fill="'+DC.down+'">DRAL −38.70%</text>';
+    if(i%3===0||i===points.length-1){
+      s+='<text x="'+X(i)+'" y="'+(H-16)+'" text-anchor="middle" font-size="11.5" fill="#68736C" font-family="IBM Plex Mono,monospace">'+p.d+'</text>';
+    }
+  });
+  var last=points[points.length-1];
+  s+='<text x="'+(X(points.length-1)+12)+'" y="'+(Y(last.v)+4)+'" font-size="13" font-weight="700" fill="'+(last.v>=0?DC.up:DC.down)+'">约 '+(last.v>=0?"+":"−")+Math.abs(last.v).toFixed(1)+'%</text>';
+  s+='</svg>';
+  $("#journalChart").innerHTML=s;
+  $("#journalNote").textContent="按平仓顺序逐笔等权复利（每笔同等权重，不按实际仓位加权），终点约 "+(last.v>=0?"+":"−")+Math.abs(last.v).toFixed(2)+"%，与组合累计约 +13.84% 口径不同、不可直接比较。SOXS 约 +23% 为约数，故终点为约数；同日多笔按流水逆序排列，缺日不补点，连线只连接已平仓笔次。";
+}
+renderJournal();
+
+/* radar */
+var radar=[
+ {tick:"CRCL",name:"年底税损盘",now:46.28,zone:[45,50],low:39.22,high:140.00},
+ {tick:"GOOG",name:"B 组中长线 · 2027E P/E 约 18×",now:285.76,zone:[265,278],low:255.83,high:404.47},
+ {tick:"VST",name:"A 组 · 站稳约 $128＋PUCT 无恶化",now:147.99,zone:[115,120],low:110.89,high:182.56},
+ {tick:"ANT",name:"做空标的 · 止损线 $175",now:154.16,zone:null,low:null,high:175,stop:175},
+ {tick:"TSM",name:"CoWoS 核心咽喉",now:348.03,zone:null,low:286.38,high:487.47},
+ {tick:"GLD",name:"分批窗口 12 月中下旬–1 月初",now:329.02,zone:null,low:313.96,high:509.70},
+ {tick:"IBIT",name:"分批窗口 12 月中下旬–1 月初",now:27.52,zone:null,low:24.02,high:55.60},
+ {tick:"MSTR",name:"mNAV 曾低至 0.88 倍 · 不接飞刀",now:63.60,zone:null,low:51.65,high:197.00}
+];
+(function(){
+  $("#radarBody").innerHTML=radar.map(function(r){
+    var lo,hi;
+    if(r.zone){lo=Math.min(r.low,r.zone[0])*0.97;hi=Math.max(r.now,r.zone[1])*1.04;}
+    else if(r.stop){lo=r.now*0.82;hi=r.stop*1.03;}
+    else{lo=r.low*0.97;hi=r.high*1.02;}
+    var P=function(v){return ((v-lo)/(hi-lo)*100).toFixed(2)};
+    var inZone=r.zone&&r.now>=r.zone[0]&&r.now<=r.zone[1];
+    var distHtml,zoneHtml="",labHtml="";
+    if(r.zone){
+      zoneHtml='<span class="radar-zone" style="left:'+P(r.zone[0])+'%;width:'+(P(r.zone[1])-P(r.zone[0]))+'%"></span>';
+      if(+P(r.zone[0])<24){
+        labHtml='<span class="radar-lab edge-l" style="left:0%">狙击区 $'+r.zone[0]+'–'+r.zone[1]+' · 52周低 $'+r.low.toFixed(2)+'</span>';
+      }else{
+        labHtml='<span class="radar-lab edge-l" style="left:0%">52周低 $'+r.low.toFixed(2)+'</span>'
+        +'<span class="radar-lab" style="left:'+P((r.zone[0]+r.zone[1])/2)+'%">狙击区 $'+r.zone[0]+'–'+r.zone[1]+'</span>';
+      }
+      if(inZone)distHtml='<span class="inrange">进入射程</span><small style="display:block;margin-top:3px">相对下沿 ↑'+((r.now/r.zone[0]-1)*100).toFixed(1)+'%</small>';
+      else distHtml='<span class="rd-v mut">+'+((r.now/r.zone[1]-1)*100).toFixed(1)+'%</span><small>高于狙击区上沿</small>';
+    }else if(r.stop){
+      zoneHtml='<span class="radar-range52" style="left:'+P(r.now)+'%;width:'+(P(r.stop)-P(r.now))+'%"></span>';
+      labHtml='<span class="radar-lab" style="left:'+P(r.now)+'%">现价 $'+r.now.toFixed(2)+'</span>'
+        +'<span class="radar-lab edge-r" style="left:100%">止损 $175</span>';
+      distHtml='<span class="rd-v" style="color:var(--red)">+13.5%</span><small>距止损线</small>';
+    }else{
+      zoneHtml='<span class="radar-range52" style="left:'+P(r.low)+'%;width:'+(P(r.high)-P(r.low))+'%"></span>';
+      labHtml='<span class="radar-lab edge-l" style="left:0%">52周低 $'+r.low.toFixed(2)+'</span>'
+        +'<span class="radar-lab edge-r" style="left:100%">52周高 $'+r.high.toFixed(2)+'</span>';
+      distHtml='<span class="rd-v mut">−'+((1-r.now/r.high)*100).toFixed(1)+'%</span><small>距 52 周高</small>';
+    }
+    var falsify=r.zone?'<span class="radar-falsify" style="left:'+P(r.low)+'%"></span>':(r.stop?'<span class="radar-falsify" style="left:'+P(r.stop)+'%"></span>':"");
+    /* anchor sparkline: 52w low -> now -> 52w high (not a time series);
+       ANT has only now -> stop, drawn dashed */
+    var spark;
+    if(r.stop){
+      spark='<svg width="132" height="42" viewBox="0 0 132 42" role="img" aria-label="'+r.tick+'锚点线：现价'+r.now.toFixed(2)+'美元，止损175美元，两点虚线连接，非逐日走势">'
+        +'<line x1="16" y1="24" x2="116" y2="8" stroke="#C43B3B" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>'
+        +'<circle cx="16" cy="24" r="4" fill="#2F4858" stroke="#fff" stroke-width="1.6"/>'
+        +'<circle cx="116" cy="8" r="4" fill="#C43B3B" stroke="#fff" stroke-width="1.6"/>'
+        +'<text x="16" y="40" text-anchor="middle" font-size="9.5" fill="#68736C">现价</text>'
+        +'<text x="116" y="40" text-anchor="middle" font-size="9.5" fill="#C43B3B">止损</text></svg>';
+    }else{
+      var sy=function(v){return (30-(v-r.low)/(r.high-r.low)*22).toFixed(1)};
+      spark='<svg width="132" height="42" viewBox="0 0 132 42" role="img" aria-label="'+r.tick+'锚点线：52周低'+r.low.toFixed(2)+'美元，现价'+r.now.toFixed(2)+'美元，52周高'+r.high.toFixed(2)+'美元，横轴为锚点顺序，非逐日走势">'
+        +'<polyline points="16,'+sy(r.low)+' 66,'+sy(r.now)+' 116,'+sy(r.high)+'" fill="none" stroke="#2F4858" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        +'<circle cx="16" cy="'+sy(r.low)+'" r="3.6" fill="#C43B3B" stroke="#fff" stroke-width="1.5"/>'
+        +'<circle cx="66" cy="'+sy(r.now)+'" r="4.2" fill="#157A54" stroke="#fff" stroke-width="1.6"/>'
+        +'<circle cx="116" cy="'+sy(r.high)+'" r="3.6" fill="#98A29A" stroke="#fff" stroke-width="1.5"/>'
+        +'<text x="16" y="41" text-anchor="middle" font-size="9.5" fill="#68736C">52周低</text>'
+        +'<text x="66" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#157A54">现价</text>'
+        +'<text x="116" y="41" text-anchor="middle" font-size="9.5" fill="#68736C">52周高</text></svg>';
+    }
+    return '<div class="radar-row">'
+      +'<div class="radar-id"><span class="rt">'+r.tick+'</span> <span class="mono" style="font-weight:600">$'+r.now.toFixed(2)+'</span><small>'+r.name+'</small><span class="spark">'+spark+'</span></div>'
+      +'<div class="radar-track-wrap"><span class="radar-track"></span>'+zoneHtml+falsify
+      +'<span class="radar-dot'+(inZone?" in":"")+'" style="left:'+P(r.now)+'%"></span>'+labHtml+'</div>'
+      +'<div class="radar-dist">'+distHtml+'</div></div>';
+  }).join("");
+})();
+
+/* triggers */
+var triggers=[
+ {st:"done",stTxt:"已触发",cond:"CRCL 跌入 $45–50 区间",now:"12/28 收 $46.28，在区间内（相对下沿 ↑2.8%）",after:"年底税损抛售区间，再考虑。"},
+ {st:"near",stTxt:"接近",cond:"10 年期美债收益率升破 5.05–5.10% 且 PPI 确认偏热",now:"约 5.03%，距 5.05% 约 0.02 个百分点；11 月 PPI 已于 12/15 公布",after:"小仓战术考虑 TMV，止损设于 4.95% 下方（条件未满足，现时不做）。"},
+ {st:"wait",stTxt:"未触发",cond:"标普 500 跌破 7,070",now:"7,418.97（12/28 收市），高于 7,070 约 4.94%，仍站上约 7,385–7,388 的 200 日线",after:"若再跌破 7,070，CTA 系统性沽售压力重启。"},
+ {st:"wait",stTxt:"未触发",cond:"10 年期美债收益率跌破 4.80%",now:"约 5.03%，高于 4.80%",after:"利率主题下限触发，长债论点进一步确认。"},
+ {st:"done",stTxt:"已触发",cond:"VIX 回落至 22 以下",now:"15.43，已低于 22",after:"右侧进场信号出现，优先分批布局无杠杆现货。"},
+ {st:"wait",stTxt:"未触发",cond:"英伟达升近 $200 且情绪转乐观（Burry 观察位）",now:"收 $141.85，距 $200 仍需约 +41.0%",after:"情绪过热，不追高。"},
+ {st:"wait",stTxt:"未触发",cond:"10 月 PCE（核心环比预期 +0.3%）",now:"已公布：核心环比 +0.3%、同比 +3.3%，整体同比 +3.8%，符合预期",after:"12 月加息 25bp 定价约 95%–96%，持仓不变。"},
+ {st:"done",stTxt:"已触发",cond:"黄仁勋国会听证（12/03 参议院公开、12/10 众议院情报委员会闭门）",now:"12/10 闭门听证已举行；12/14 新加坡收入回复期限已过，公开回复未见公布",after:"出口管制与芯片流向中国的说法，决定 NVDA 治理折价会否收窄。"},
+ {st:"done",stTxt:"已触发",cond:"12 月 9 日 FOMC 与 AVGO 财报",now:"FOMC 已加息 25bp 至 4.00%–4.25%；AVGO 财报节点已过",after:"加息幅度已定案为 25bp；AVGO 澄清 TPU 订单传闻。"},
+ {st:"near",stTxt:"接近",cond:"GLD／IBIT 分批买入窗口",now:"12 月中下旬至 2027 年 1 月初；12/28 GLD $329.02、IBIT $27.52",after:"押注 2027 年 2 月 TGA 流动性释放与实际利率回落。"},
+ {st:"wait",stTxt:"未触发",cond:"ANT 逼空至 175（ANTD 止损）",now:"ANT 收 $154.16，距止损线 175 约 +13.5%；ANTD 占约 10.7%，不再加仓，交易窗 12/28–1/04",after:"<b>ANTD 止损离场。</b>"}
+];
+$("#triggerBody").innerHTML=triggers.map(function(t){
+  return '<div class="trig"><div class="trig-st"><span class="st '+t.st+'">'+t.stTxt+'</span></div>'
+    +'<div class="trig-cond">'+t.cond+'</div><div class="trig-now">'+t.now+'</div><div class="trig-after">'+t.after+'</div></div>';
+}).join("");
+
+/* research */
+var slotSvg='<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="6" y="6" width="108" height="98" rx="6" fill="none" stroke="#D8D5CC"/><line x1="6" y1="78" x2="114" y2="78" stroke="#E6E4DF"/><line x1="6" y1="52" x2="114" y2="52" stroke="#E6E4DF"/><line x1="6" y1="26" x2="114" y2="26" stroke="#E6E4DF"/><polyline points="14,86 38,70 58,76 80,44 104,30" fill="none" stroke="#157A54" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="30" r="4.5" fill="#157A54"/><rect x="14" y="88" width="12" height="10" fill="#2F4858" opacity=".55"/><rect x="32" y="82" width="12" height="16" fill="#2F4858" opacity=".55"/><rect x="50" y="74" width="12" height="24" fill="#C43B3B" opacity=".5"/></svg>';
+var research=[
+ {title:"HBM 与存储超级周期",tag:"主题一",
+  facts:"SK 海力士计划 2027 年按季以现金向外部 AI 及半导体基金大额出资（金额与时间可调整），属对外投资而非直接扩充 HBM 产能；SNDK 跟踪 2027 年 NAND 报价分歧；TSM 为 CoWoS 核心咽喉，交期约 52–78 周。",
+  logic:"HBM 景气现金流外溢至更广 AI 产业链，但供给端扩产节奏未见同步加速，瓶颈定价权仍在封装与存储龙头一方。",
+  risk:"对外基金出资不能推断 HBM 供给更快放松；若 NAND 报价分歧向下收敛，存储链估值先受压。",
+  kill:"CoWoS 交期明显缩短，或超大厂资本开支指引下修、出现大客户砍单——瓶颈论点即证伪。"},
+ {title:"AI 资本开支与算力基建瓶颈",tag:"主题二",
+  facts:"芯片出口管制立法包两院通过（众议院 331–0），总统表明将签署、不会否决；纽约州数据中心法例：36MW 以上项目暂缓延长至 2027 年底并须投入社区基金；超大厂资本开支指引与 CoWoS 交期未变。",
+  logic:"政策层由市级附例升级为州级成文法，电力与社区成本直接加到超大规模数据中心；关税休战延长至 2027 年 7 月 10 日，但不涵盖出口管制，两条线分开推进。",
+  risk:"若最终条款门槛上调、项目迁往外州，增量约束有限；签署亦可能只是把既有管制成文化。",
+  kill:"超大厂下修资本开支指引，或数据中心暂缓条款大幅软化——瓶颈收紧论点即证伪。"},
+ {title:"联储利率路径与流动性",tag:"主题三",
+  facts:"US10Y 约 5.03%，连续多日高于 5%；VIX 15.43；SPX 7,418.97 仍站上约 7,385–7,388 的 200 日线；11 月核心 PCE 按年升至 3.4%；12/09 FOMC 加息 25bp 至 4.00%–4.25%。",
+  logic:"风险偏好回升但长端利率未同步放松，普涨更像薄市仓位与情绪修复；高估值成长股仍受长端利率约束，现金底仓保留选择权。",
+  risk:"标普跌破 7,070 将重启 CTA 系统性沽售；10 年期升破 5.05–5.10% 且 PPI 偏热，金融条件再收紧。",
+  kill:"10 年期跌破 4.80%（长债论点确认）或升破 5.10%（防御再升级）——任一方向突破即按触发清单执行。"},
+ {title:"ANT 做空专题（ANTD −2×）",tag:"专题",
+  facts:"ANT 两日累升约 +15.57% 撞期权墙，市销率约 60.16 倍（远超中位 46.4 倍），TTM EPS 为负，Q3 算力成本占营收约 58%，近三月内部人净减持；1/05 解禁令流通盘扩大约 +21.2%，其后 1/19、2/02 再有解禁，且本轮无投行首评与指数被动买盘承接。",
+  logic:"四组历史回测同指 12/28–1/04 窗口承压：鹰派高息年底大赢家回吐（17/17，中位 −6.94%）、圣诞薄市急升反转（12/12，中位 −11.23%）、解禁前抢跑（20/22，中位 −7.76%）、股债汇背离（80%）。仓位封顶约 10%、不再加仓。",
+  risk:"四组回测样本小、因子重叠，非四个独立证据；若发新模型、评级上调并突破期权墙，空头单日波幅可达双位数，逼空为主要尾部风险。",
+  kill:"ANT 逼空至 175 或 ANTD 跌穿 $3.03–3.10 硬止损区即离场；下行看 Zero-Gamma $139.51，浮盈 +45% 至 +50%（$4.88–5.05）评估减半。"},
+ {title:"QQQ + SPY 双指数死叉 76 年三道闸门回测（1950–2026）",tag:"归档卡 1",verify:true,
+  facts:"素材回测称：1999 年以来共 6 次双指数死叉，T+20 下跌率仅 33.3%；其中 200 日线斜率仍为正的 4 次，20 日内 0/4 下跌，60 日内最大反抽夹高中位达 +9.66%，连 2022 年真熊也先夹 +10.8%。素材同时指 QQQ 已于 12/15 死叉、SPY 双死叉临近触发，而 200 日线斜率仍向上。",
+  logic:"死叉不等于必崩盘。200 日线斜率仍为正时，格局更像震荡分化而非趋势反转，首要风险是短期暴力夹空；但 2026 年底处联储加息周期，素材三道闸门中的第 ② 道已亮红灯——防夹空与严控杠杆多头要同时成立，严禁杠杆抄底。",
+  risk:"双死叉样本仅 6 次、斜率转正子样本仅 4 次，小样本结论对单次事件的指示性有限；加息周期与历史多数样本的环境不同，回测的反抽规律未必重演。",
+  kill:"若 200 日线斜率转负且双指数持续运行于其下，「震荡分化、夹空优先」的判断即证伪，转为趋势防御。"},
+ {title:"太空赛道双强拆解：RKLB（全链条运力咽喉）vs PL（地球 10 年档案库）",tag:"归档卡 2",verify:true,
+  facts:"素材称 PL 已去泡沫 −75.7%：40x 估值泡沫、三重稀释、$1.38B 剩余 ATM 与 FCF 转负是主因，但仍握 $1.2B+ 订单，并有 Google 太空 TPU 测试。RKLB 则完成 $8B Iridium 收购、发射纪录 26/26 满分，合并后约 17.7x 2027E P/S，对比 PL 约 9.9x EV/Sales；Blue Origin 未上市（素材估值 $140B），且 AMZN 不持其股权。",
+  logic:"PL 业务加速却大跌，拆解下来是估值与稀释的重定价，而非订单消失；RKLB 的溢价来自全链条运力咽喉与发射可靠性。两家一个是「低倍数 + 稀释压力」，一个是「高倍数 + 执行纪录」，不能只比倍数高低。",
+  risk:"17.7x 为 P/S、9.9x 为 EV/Sales，口径不同不可直接横比；PL 的 ATM 剩余额度与 FCF 转负意味着稀释与融资压力未完，低倍数可能继续被稀释摊薄。",
+  kill:"若 PL 订单迟迟无法转化为收入且 ATM 继续大额稀释，低估值修复论点证伪；若 RKLB 发射纪录中断或 Iridium 整合不及预期，其咽喉溢价须重估。"},
+ {title:"跨年递延交税 + ANT 招股书解禁核数：真正考验在 12/30 → 1/05",tag:"归档卡 3",verify:true,
+  facts:"素材收录 33 年低量突破防过拟合回测，并按 SEC 424(b)(4) 招股书核数：纠正市场流传的 9.8 亿总股本说法，实际总股本 133.7–136.8 亿股；1/05 与 1/19 两批解禁合计 6.56 亿股、按素材计价逾 $1,000 亿，其中 1/05 一批 3.03 亿股，且失去 12/15 纳指 100 被动买盘保护。",
+  logic:"跨年递延交税令获利盘倾向押后至新一年才兑现，12/28–12/31 更易震荡而非单边出货；真正的供给考验偏向 1/04–1/05——递延获利盘解锁与首批解禁扩大流通盘在同一窗口叠加。",
+  risk:"解禁不等于必然卖出，实际抛压取决于持有人成本与意愿；总股本与解禁金额为素材核数，未逐项核实至招股书原文前，只作量级参考。",
+  kill:"若 1/04–1/05 放量而价格承接强劲、不跌反稳，抛压后移的假设即证伪；若抛压提前在跨年前放量释放，时间窗判断同样作废。"},
+ {title:"AI 资本开支分歧拆解 + 网安板块低位雷达",tag:"归档卡 4",verify:true,
+  facts:"素材称 56% 基金经理预期超大厂下调资本开支，但超大规模云厂 2027 年资本开支却扩至 $1.2T–$1.4T，预期与指引方向相反。网安板块普遍创历史新高之下，素材列出少数仍具安全边际的后量子／收购受益股：GOOG 收购 Wiz，以及 AKAM、CHKP、ESTC。",
+  logic:"预期与指引的分歧本身就是仓位信号：若指引维持扩张，市场此前计入的下调预期需要回补。网安则是在高位板块中找相对低位——收购受益与后量子主题提供催化，但须逐只看估值而非追板块热度。",
+  risk:"56% 的下调预期可能先于指引反映真实需求转弱，$1.2T–$1.4T 指引亦可再修；收购受益不等于估值便宜，名单本身不带价格锚，不能当作买入清单。",
+  kill:"若云厂正式下修 2027 年资本开支指引至区间下沿以下，分歧回补论点证伪；网安名单股若业绩或指引转弱，低位雷达即剔除重估。"}
+];
+$("#researchGrid").innerHTML=research.map(function(r){
+  return '<article class="res-card">'
+    +(r.verify?'<div class="res-verify">素材回测 · 未逐项核实<span>以下数字来自素材回测，未逐项核实至 SEC 原文与原始数据</span></div>':'')
+    +'<div class="res-head"><h3>'+r.title+'</h3><span class="pill slate">'+r.tag+'</span></div>'
+    +'<div class="res-body"><div>'
+    +'<div class="res-sec"><h4>硬事实座标</h4><p>'+r.facts+'</p></div>'
+    +'<div class="res-sec"><h4>核心逻辑链</h4><p>'+r.logic+'</p></div>'
+    +'<div class="res-sec risk"><h4>反面风险</h4><p>'+r.risk+'</p></div>'
+    +'<div class="res-sec kill"><h4>客观证伪线</h4><p>'+r.kill+'</p></div>'
+    +'</div><div class="info-slot">'+slotSvg+'<span>资讯图 · 4:5</span></div></div></article>';
+}).join("");
+})();
+</script>
+</body>
+</html>

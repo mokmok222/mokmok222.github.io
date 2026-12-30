@@ -541,6 +541,23 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 @keyframes cardPulse{0%{box-shadow:0 0 0 0 rgba(21,122,84,.45)}70%{box-shadow:0 0 0 10px rgba(21,122,84,0)}100%{box-shadow:var(--shadow)}}
 .card-pulse{animation:cardPulse 1.1s ease-out}
 /* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO START */
+.res-tbl td.wrap{white-space:normal;min-width:165px;line-height:1.55}
+.trio-rank{display:inline-flex;align-items:center;gap:5px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);border:1px solid #B7DAC7}
+.trio-rank.amber{background:#FAF3E0;color:#8E6110;border-color:#E5CE94}
+.trio-rank.red{background:#FCECEC;color:#A62D2D;border-color:#EBC3C3}
+.trio-scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 6px}
+@media(max-width:900px){.trio-scen-grid{grid-template-columns:1fr}}
+.trio-scen{border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:10px;padding:13px 14px;background:#FCFBF8;display:flex;flex-direction:column;gap:7px}
+.trio-scen.base{border-top-color:var(--green)}
+.trio-scen.bull{border-top-color:#2D6A9F}
+.trio-scen.bear{border-top-color:#C43B3B}
+.trio-scen h5{margin:0;font-size:13.8px;font-weight:700;color:var(--ink);line-height:1.4}
+.trio-scen p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.68}
+.trio-scen p b{color:var(--ink)}
+.trio-scen.is-hidden{display:none}
+.trio-scen-grid.single{grid-template-columns:1fr}
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
 </style>
 </head>
 <body>
@@ -866,7 +883,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           <thead><tr><th>组别</th><th>标的</th><th>观察重点</th></tr></thead>
           <tbody>
             <tr><td>A 组</td><td class="mono"><b>ANT</b></td><td>现价 $150.34；前置预警放量站稳 $160–161.87，硬止损 $175 <button type="button" class="jump-link" data-jump-research="card-5">归档卡 5</button></td></tr>
-            <tr><td>A 组</td><td class="mono"><b>CRCL</b></td><td><b>改归短线事件博弈</b>：现价 $45.03 落入 $45–50 区间，博 1 月税损出清＋GENIUS Act 生效＋高息对冲；核心息受 Coinbase 分成与 OUSD 压制，不作中长线底仓，破 52 周低 $39.22 证伪</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>CRCL</b></td><td><b>改归短线事件博弈</b> <button type="button" class="jump-link" data-jump-research="card-6">归档卡 6</button>：现价 $45.03 落入 $45–50 区间，博 1 月税损出清＋GENIUS Act 生效＋高息对冲；核心息受 Coinbase 分成与 OUSD 压制，不作中长线底仓，破 52 周低 $39.22 证伪</td></tr>
             <tr><td>A 组</td><td class="mono"><b>RKLB</b></td><td>太空运力咽喉 <button type="button" class="jump-link" data-jump-research="card-2">归档卡 2</button>；现价 $53.67（52 周高 $151 回调 −64.5%），落入 $50–56 狙击区</td></tr>
             <tr><td>A 组</td><td class="mono"><b>PL</b></td><td>太空数据标的 <button type="button" class="jump-link" data-jump-research="card-2">归档卡 2</button>；现价 $11.90（距高 −77.0%）落入 $11–12.80 狙击区，但含 $1.38B ATM 稀释与 FCF 转负风险，优先级次于 RKLB</td></tr>
             <tr><td>A 组</td><td class="mono"><b>TSM</b></td><td>CoWoS 核心咽喉；现价 $342.59（52 周低 $299.45）</td></tr>
@@ -912,7 +929,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
   <!-- ============ RESEARCH ============ -->
   <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
     <div class="res-cat-bar" id="researchCatBar" role="group" aria-label="研究主题筛选">
-      <span class="rc-label">研究目录快筛（共 9 篇）</span>
+      <span class="rc-label">研究目录快筛（共 10 篇）</span>
       <div class="filters">
         <button type="button" class="fbtn" data-rcat="all" aria-pressed="true">全部研究</button>
         <button type="button" class="fbtn" data-rcat="quant" aria-pressed="false">量化实证</button>
@@ -923,6 +940,9 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST START -->
     <article class="res-card res-full" id="researchLockupStudy" data-rcard="card-5" data-cat="quant" aria-label="14 只明星科技股解禁量价 Python 实证回测"></article>
     <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST END -->
+    <!-- RESEARCH STUDY: CRYPTO FINTECH TRIO START -->
+    <article class="res-card res-full" id="researchFintechTrio" data-rcard="card-6" data-cat="stock" aria-label="美国金融上链三强深拆：HOOD vs COIN vs CRCL"></article>
+    <!-- RESEARCH STUDY: CRYPTO FINTECH TRIO END -->
     <div class="research-grid" id="researchGrid"></div>
   </section>
 
@@ -2150,6 +2170,114 @@ document.addEventListener("click",function(e){
   });
 })();
 /* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
+
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO START */
+(function(){
+  var host=$("#researchFintechTrio");
+  if(!host)return;
+
+  var compRows=[
+    {k:"12/29 收盘（距 52 周高）",hood:"<b>$72.07</b>（−43.1%）",coin:"<b>$96.40</b>（−63.4%）",crcl:"<b>$45.03</b>（−67.8%）",note:"三者均历熊市深调，COIN 与 CRCL 回撤逾六成"},
+    {k:"市值 / 企业价值（EV）",hood:"<b>$64.90B</b> / $62.62B",coin:"$25.52B / $23.59B",crcl:"$11.55B / $9.87B",note:"HOOD 市值约为 COIN 的 2.54 倍、CRCL 的 5.62 倍"},
+    {k:"核心生态定位",hood:"C 端散户超级金融入口",coin:"机构托管金库＋链上执行层",crcl:"中立合规美元稳定币发行商",note:"商业本质完全不同，定价权由渠道与入口主导"},
+    {k:"Q3 2026 总营收（同比）",hood:"<b>$14.24 亿</b>（+12% / 扣加密 +30%）",coin:"$12.16 亿（−35%）",crcl:"$8.65 亿（含一次性 ARC 预售）",note:"HOOD 在加密收入跌 55% 下仍创历史营收新高"},
+    {k:"剥离杂项后真实经营利润",hood:"<b>TTM $23.2 亿（45.7%）</b>",coin:"Q3 $6,170 万（5.1%）",crcl:"Q3 约 $2,650 万（扣 $1.818 亿 ARC）",note:"COIN 账面 $7.19 亿净利含 $7.15 亿持币公允值重估"},
+    {k:"自由现金流（TTM）与利润率",hood:"<b>$30.1 亿（59.3%）</b>",coin:"$14.1 亿（OCF，Q3 SBC 占 57.5%）",crcl:"$7.41 亿（24.4%）",note:"HOOD 仅 2,900 名员工，人均创利 $68.4 万"},
+    {k:"资产负债表与稀释隐患",hood:"净现金 $2.28B；新发 $22 亿可转债",coin:"现金 $8.82B vs 债 $6.89B；回购 $12 亿",crcl:"自有现金 $1.70B、近零债；并购稀释",note:"CRCL 零债最干净；COIN 回购基本仅抵消高 SBC"},
+    {k:"FY27E P/E / EV÷27E 营收",hood:"<b>22.8×</b> / 9.20×（EPS +32.8%）",coin:"43.2× / 3.76×（EPS $2.23）",crcl:"36.6× / <b>2.73×</b>（EPS −9.4%）",note:"HOOD 远期 P/E 最低但 EV/S 与 P/B 最贵"},
+    {k:"P/B（市净率）与安全垫",hood:"6.44×（每股净资产 $11.10）",coin:"<b>1.83×</b>（每股净资产 $52.65）",crcl:"2.99×（每股净资产 $15.08）",note:"COIN 账面安全垫最厚，HOOD 估值最怕增速失速"},
+    {k:"华尔街中位目标价 vs 52 周低",hood:"$110（+52.6%）/ $61.26（−15.0%）",coin:"$151（+56.6%）/ $84.70（−12.1%）",crcl:"$68（+51.0%）/ $39.22（−12.9%）",note:"赔率（中位上行÷52W低）：COIN 4.67× > CRCL 3.95× > HOOD 3.51×"},
+    {k:"历史波动与 5 年 Beta",hood:"Beta 2.57；大盘回撤放大 2.2–3.7×",coin:"Beta 3.41；强绑定币市与高息",crcl:"250 日对 IBIT Beta 1.29×",note:"三者均属高波幅标的，不具备大盘熊市避风港属性"}
+  ];
+
+  var rowsHtml=compRows.map(function(r,idx){
+    var cls=(idx===4||idx===7||idx===9)?"hl-row":"";
+    return '<tr class="'+cls+'">'
+      +'<td class="wrap"><b>'+r.k+'</b></td>'
+      +'<td class="mono wrap">'+r.hood+'</td>'
+      +'<td class="mono wrap">'+r.coin+'</td>'
+      +'<td class="mono wrap">'+r.crcl+'</td>'
+      +'<td class="wrap mut" style="font-size:12px">'+r.note+'</td>'
+      +'</tr>';
+  }).join("");
+
+  var scenarios=[
+    {id:"base",cls:"base",tag:"情景 A · 2027 基准概率最高",rank:"胜率排序：HOOD > COIN > CRCL",rankCls:"",
+     title:"高息延续 ＋ 美股韧性震荡 ＋ 币市低位磨底",
+     body:"若 2027 年联储维持高息或小幅加息、美股未入深度熊市、比特币仍需时间消化泡沫：<b>HOOD 上涨概率居首</b>。其不依赖币市反转的内生盈利引擎（FY27E P/E 22.8×、EPS 预期 +32.8%、TTM 营业利润率 45.7%、12 个月净存款 $824 亿与 520 万 Gold 订户）在 14 条亿元级产线支撑下最具确定性；前提是 24 州诉讼未将体育预测合约一刀切封杀。"},
+    {id:"bull",cls:"bull",tag:"情景 B · 流动性反转与币市复苏",rank:"弹性排序：COIN > HOOD > CRCL",rankCls:"amber",
+     title:"2027 Q1 TGA 放水落地 ＋ BTC 重返 $65K+",
+     body:"若 2027 年初财政部 TGA 撞顶 $41.1 万亿债务上限被迫释水、叠加加密市场止跌反转：<b>COIN 赔率与弹性最大</b>。现价已自高点回撤 −63.4%、P/B 仅 1.83×、中位目标价对 52 周低点赔率达 <b>4.67×</b>（Beta 3.41），现货交易回暖＋Deribit 期权＋Base 代币化美股＋ETF 托管回流形成戴维斯双击；CRCL 虽会借 GENIUS Act（1/18 生效）与空头回补大弹，但 62.2% 分发抽成与 2027E EPS 下滑 −9.4% 限制中线高度。"},
+    {id:"bear",cls:"bear",tag:"情景 C · 宏观转熊或监管黑天鹅",rank:"风险警告：三者均无避险属性",rankCls:"red",
+     title:"美债破 5.10%+ 引爆美股熊市，或 24 州胜诉封杀事件合约",
+     body:"若触发「24 州封杀预测合约＋散户去杠杆」：<b>HOOD 面临估值与业绩双杀</b>（P/B 6.44×、EV/27E 营收 9.20×，11 月融资余额已现环比 −15% 降温信号，历史大盘回撤放大 2.2–3.7×）；若触发「币市二次探底」：<b>COIN</b> 面临 5.1% 薄利与圣诞 $8,600 万失窃后的信任考验，<b>CRCL</b> 则虽有高息对冲，但 USDC 流通量若续缩破 $65B 仍难独善其身。"}
+  ];
+
+  var scenHtml=scenarios.map(function(s){
+    return '<div class="trio-scen '+s.cls+'" data-trio-scen="'+s.id+'">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+        +'<span class="rd-tag" style="margin:0">'+s.tag+'</span>'
+        +'<span class="trio-rank '+s.rankCls+'">'+s.rank+'</span>'
+      +'</div>'
+      +'<h5>'+s.title+'</h5>'
+      +'<p>'+s.body+'</p>'
+      +'</div>';
+  }).join("");
+
+  host.innerHTML=''
+    +'<div class="res-verify verified">SEC 10-Q 取证审计 · 财报与市场数据复核<span>数据源：HOOD / COIN / CRCL Q3 2026 10-Q、HOOD 11 月营运数据、S&amp;P Global 共识 · 截至 2026-12-29 收盘</span></div>'
+    +'<div class="res-head"><h3>美国金融上链三强深拆：HOOD vs COIN vs CRCL（商业护城河、10-Q 取证与 2027 胜率情景矩阵）</h3><span class="pill green">归档卡 6 · 个股与赛道拆解</span></div>'
+    +'<p class="res-lead"><b>核心结论前置：</b>三间公司虽常被归为「加密金融概念」，实则分属完全不同的生态位——<b>HOOD</b> 是盈利杠杆极致的 <b>C 端散户超级入口</b>，<b>COIN</b> 是掌握渠道议价权与托管金库的 <b>B2B 机构底座</b>，<b>CRCL</b> 则是 <b>中立合规美元稳定币发行商</b>。按 2027 年维度拆解：<b>不赌币市反转、拼全年上涨概率，HOOD 排第一</b>；<b>若赌 2027 Q1 流动性释水与币市共振反转、拼回撤赔率与弹性，COIN 排第一</b>；<b>CRCL 渠道抽成锁死至 2029 年，定性为短线事件博弈筹码</b>。</p>'
+
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">HOOD · 散户超级入口</span><h4>跨资产现金牛，但压着 24 州诉讼</h4><p>Q3 加密营收暴跌 −55% 下总营收仍创新高 <b>$14.24 亿</b>（扣加密 +30%），TTM 营业利润率 <b>45.7%</b>、FCF <b>$30.1 亿</b>、FY27E P/E 仅 <b>22.8×</b>。核心死穴：跨党派 24–25 州起诉 CFTC 围剿体育预测合约（占 Q3 营收 12.2%），叠加 11 月融资余额环比跌 −15%。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">COIN · 华尔街链上底座</span><h4>USDC＋OUSD 两头下注，手握机构金库</h4><p>握有 OCC 联邦托管银行牌照、<b>81%</b> 美国加密 ETF 托管、Base 链代币化美股（已成交逾 $110 亿并新增 11 只贝莱德 iShares ETF）、Deribit 期权与银行 CaaS。核心死穴：Q3 真营业利润率仅 <b>5.1%</b>、高 SBC（占 OCF 57.5%）、及 12/25 圣诞 <b>$8,600 万</b> 库存储值失窃。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">CRCL · 合规稳定币发行商</span><h4>零债干净＋高息敏感，但渠道卡死利差</h4><p>USDC 结算约 <b>79%</b> 链上稳定币转账量，CPN 年化 TPV 达 $413 亿、率先获 OCC 信托牌照且资产负债表近零负债。核心死穴：<b>62.2%</b> 储备息付予渠道（单给 Coinbase 占 50.4% 且续约至 2029 年），扣一次性 ARC 预售后核心基建收入仅 <b>$2,550 万（3.73%）</b>。</p></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>一、三强核心财务、估值与赔率硬核对照（截至 2026-12-29 收盘）</h4><span>全部比率经 Python 复核 · 区分 GAAP 账面杂项与真实主业经营利润</span></div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl"><thead><tr>'
+      +'<th>对比维度</th><th>HOOD（Robinhood）</th><th>COIN（Coinbase）</th><th>CRCL（Circle）</th><th>取证与估值要点</th>'
+      +'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+
+    +'<div class="res-subhead"><h4>二、深度拆解：商业议价权、美国金融系统转型角色与 10-Q 暗雷</h4><span>穿透表面叙事，区分「底层最直接」与「实际最赚钱」</span></div>'
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 1 · 稳定币议价权真相</span><h4>为何底层发币商反被分销商压着打</h4><p>稳定币本质是 $1 = $1 的高度同质化商品，2027/01/18《GENIUS Act》生效后受保银行亦可合规发币。当底货无差异，定价权流向流量入口：Coinbase 既按续约至 2029 年的协议拿走平台内 <b>100%</b>＋平台外剩余 <b>50%</b> USDC 息差（Q3 实收 $3.313 亿），同时又是竞品 <b>Open USD（OUSD）</b> 五大创始方之一（联同 Visa、Mastercard、Stripe、Shopify，原生部署在 Base 链），形成双边对冲；而 USDC 链上调整后转账量 <b>69%</b> 亦跑在 Base 上。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 2 · COIN 五大金融转轨节点</span><h4>不止散户炒币，卡位美国链上清算</h4><p>① <b>联邦托管金库</b>：11/06 获 OCC 国家信托银行终批，托管美国现货加密 ETF 约 81% 资产（平台总资产 $3,766 亿，占全球市值 12.5%）；② <b>美股/ETF 上链</b>：Base 链已上线逾 200 只美股及 11 只 BlackRock iShares ETF 代币，收排序器费；③ <b>银行外包后端</b>：为 PNC、Citi、Moov 社区银行提供 Crypto-as-a-Service；④ <b>全资产衍生品</b>：$29 亿收购 Deribit＋预测市场年化破 $2 亿＋标普 500 席位；⑤ <b>AI 支付标准</b>：x402 协议累计逾 2.12 亿笔（45% 落于 Base）。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 3 · HOOD 增长飞轮 vs 口径审视</span><h4>高盈利杠杆下的两处隐形约束</h4><p>HOOD 拥有 2,880 万有资金账户、520 万 Gold 订户（+34%）、130 万 Gold Card、近 $50 亿银行存款及 RVI 私募基金，证明极强 C 端变现力。但取证须扣水分：① 净存款统计口径今年三度扩容（并入 TradePMR、WonderFi 及 Trump Accounts，10 月 $130 亿中含 Dell 家族一次性捐赠 <b>$60 亿</b>）；② 6 月新发 <b>$22 亿</b> 零息可转债带来潜在稀释；③ 交易（59.9%，期权占 43.2%）与利息（31.0%）绑定同一批活跃散户，美股转熊时易触发双杀。</p></div>'
+    +'</div>'
+
+    +'<div class="res-filter-bar">'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>三、2027 年上涨概率与赔率情景矩阵（条件化排序）</h4><span>不赌单边剧本，按宏观利率、币市周期与监管判决切换最优标的</span></div>'
+      +'<div class="filters" id="trioScenarioFilters">'
+        +'<button type="button" class="fbtn" data-ts="all" aria-pressed="true">全部情景（3 组）</button>'
+        +'<button type="button" class="fbtn" data-ts="base" aria-pressed="false">基准情景（HOOD 胜率高）</button>'
+        +'<button type="button" class="fbtn" data-ts="bull" aria-pressed="false">币市反转（COIN 弹性大）</button>'
+        +'<button type="button" class="fbtn" data-ts="bear" aria-pressed="false">转熊与监管冲击</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="trio-scen-grid" id="trioScenGrid">'+scenHtml+'</div>'
+
+    +'<div class="res-4grid">'
+      +'<div class="res-sec"><h4>2027 综合排序与配置定位</h4><p><b>上涨概率第一（稳健盈利增长）：HOOD</b>，前提是 24 州诉讼不封杀核心事件合约且美股无深熊；<b>赔率弹性第一（反转爆发力）：COIN</b>，前提是 2027 Q1 流动性释水带动 BTC 企稳回升；<b>事件筹码第三：CRCL</b>，在 CPN/Arc 非利息收入爆发前，不宜当作中长线底仓，只适合围着 1 月税损回补与 GENIUS Act 生效做波段。</p></div>'
+      +'<div class="res-sec"><h4>HOOD 验证与证伪座标</h4><p><b>验证：</b>2027/02 Q4 财报后融资余额止跌回稳、剔除一次性捐赠后月均净存款企稳 $60–80 亿、联邦法院守住事件合约管辖权、期权单张变现稳守 44 美分以上。<br><b>证伪红线：</b>法院颁布多州体育事件合约禁令；交易营收同比转负；技术面有效跌穿 52 周低位 <b>$61.26</b>。</p></div>'
+      +'<div class="res-sec risk"><h4>COIN 验证与证伪座标</h4><p><b>验证：</b>订阅与服务收入稳定占净营收 <b>≥50%</b>、Base 代币化美股与 Deribit 拉动 GAAP 营业利润率重上 <b>&gt;15%</b>、12/25 圣诞失窃后不再发生二次机构级安全事故、国会重启市场结构立法。<br><b>证伪红线：</b>再次爆发热钱包或托管安全事故；技术面有效跌穿 52 周低位 <b>$84.70</b>。</p></div>'
+      +'<div class="res-sec kill"><h4>CRCL 验证与证伪座标</h4><p><b>验证：</b>CPN 与 Arc 等非利息基建收入由 Q3 的 $2,550 万放量至单季破亿；USDC 流通量由 $68.2B 止跌重越 <b>$75B–$80B</b>；12/31 离任 CFO 交接平稳且无新一轮大额股票增发稀释。<br><b>证伪红线：</b>USDC 跌破 $65B 或高息对冲失效；技术面有效跌穿 52 周低位 <b>$39.22</b>。</p></div>'
+    +'</div>';
+
+  $$("#trioScenarioFilters .fbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var val=btn.dataset.ts;
+      $$("#trioScenarioFilters .fbtn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var grid=$("#trioScenGrid");
+      if(grid)grid.classList.toggle("single",val!=="all");
+      $$("#trioScenGrid [data-trio-scen]").forEach(function(el){
+        el.classList.toggle("is-hidden",val!=="all"&&el.dataset.trioScen!==val);
+      });
+    });
+  });
+})();
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
 })();
 </script>
 </body>

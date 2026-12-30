@@ -475,6 +475,59 @@ html[data-hatch-size="medium"] .widget-big strong{font-size:28px}
 html[data-hatch-size="medium"] .widget-row{margin-top:8px;padding-top:8px;font-size:12px}
 html[data-hatch-size="medium"] .widget-sub{display:none}
 @media(max-width:640px){.tabs{overflow:visible}.tab{padding:11px 4px 9px;font-size:13.5px;flex:1 1 0;min-width:0}.tab .tab-en{display:none}.kpi-val{font-size:22px}}
+
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST START */
+.res-full{margin-bottom:16px}
+.res-verify.verified{background:var(--green-bg);border-color:#B7DAC7;color:var(--green)}
+.res-lead{font-size:13.8px;color:#39443D;line-height:1.75;margin:0 0 14px}
+.res-lead b{color:var(--ink)}
+.res-dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:860px){.res-dir-grid{grid-template-columns:1fr}}
+.res-dir-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#FCFBF8}
+.res-dir-box .rd-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;color:var(--slate);background:var(--slate-bg);border-radius:999px;padding:2px 9px;margin-bottom:6px;letter-spacing:.04em}
+.res-dir-box h4{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.res-dir-box p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.65}
+.res-dir-box p b{color:var(--ink)}
+.res-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px}
+@media(max-width:900px){.res-stat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.res-stat-grid{grid-template-columns:1fr}}
+.res-stat{border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:10px;padding:11px 13px;background:#FCFBF8}
+.res-stat.accent{border-top-color:var(--green)}
+.res-stat.warn{border-top-color:#D99A26}
+.res-stat .rs-k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.res-stat .rs-v{font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:600;color:var(--ink);line-height:1.3;margin:3px 0 2px;white-space:nowrap}
+.res-stat .rs-v small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:4px}
+.res-stat .rs-sub{font-size:11.8px;color:var(--muted);line-height:1.55}
+.res-subhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.res-subhead h4{margin:0;font-family:"Noto Serif SC",serif;font-size:15.5px;font-weight:700;color:var(--ink)}
+.res-subhead span{font-size:12px;color:var(--muted)}
+.vol-chart-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;background:#FCFBF8;margin-bottom:12px}
+.vol-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:end;height:178px;padding:18px 4px 6px;border-bottom:1px solid var(--line);position:relative}
+@media(max-width:640px){.vol-bars{gap:5px;height:152px}}
+.vol-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vol-val{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;white-space:nowrap}
+@media(max-width:640px){.vol-val{font-size:10.5px}}
+.vol-bar{width:100%;max-width:52px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#A6B7C0,#7992A0);transition:height .35s ease}
+.vol-bar.mid{background:linear-gradient(180deg,#E5B55B,#C88A1E)}
+.vol-bar.peak{background:linear-gradient(180deg,#D25454,#A82E2E);box-shadow:0 4px 12px rgba(196,59,59,.22)}
+.vol-bar.post{background:linear-gradient(180deg,#3C9E78,#157A54)}
+.vol-labels{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:7px 4px 0;text-align:center}
+@media(max-width:640px){.vol-labels{gap:5px}}
+.vol-lab{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.vol-lab small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)}
+.res-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+.res-tbl{width:100%;border-collapse:collapse;font-size:12.8px;min-width:740px}
+.res-tbl th{background:#F7F6F3;padding:8px 9px;font-size:11px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.res-tbl td{padding:8px 9px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle}
+.res-tbl tr:last-child td{border-bottom:none}
+.res-tbl tr.hl-row{background:#FAF6ED}
+.res-tbl tr.hl-peak{background:#FBF3F3}
+.res-tbl-compact{min-width:540px}
+.res-4grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+@media(max-width:860px){.res-4grid{grid-template-columns:1fr}}
+.res-4grid .res-sec{margin-bottom:0;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:#FCFBF8}
+.res-filter-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
 </style>
 </head>
 <body>
@@ -835,6 +888,9 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 
   <!-- ============ RESEARCH ============ -->
   <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
+    <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST START -->
+    <article class="res-card res-full" id="researchLockupStudy" aria-label="14 只明星科技股解禁量价 Python 实证回测"></article>
+    <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST END -->
     <div class="research-grid" id="researchGrid"></div>
   </section>
 
@@ -1886,6 +1942,142 @@ $("#researchGrid").innerHTML=research.map(function(r){
     +'<div class="res-sec kill"><h4>客观证伪线</h4><p>'+r.kill+'</p></div>'
     +'</div></article>';
 }).join("");
+
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST START */
+(function(){
+  var host=$("#researchLockupStudy");
+  if(!host)return;
+
+  var volProfile=[
+    {day:"T-5",sub:"前期观望",med:0.90,mean:0.88,quiet:"10/14 (71.4%)",surge:"0/14 (0.0%)",cls:""},
+    {day:"T-4",sub:"缩量阴跌",med:0.86,mean:1.01,quiet:"9/14 (64.3%)",surge:"2/14 (14.3%)",cls:""},
+    {day:"T-3",sub:"当前窗口",med:1.02,mean:1.20,quiet:"7/14 (50.0%)",surge:"4/14 (28.6%)",cls:"",hl:true},
+    {day:"T-2",sub:"开始放量",med:1.52,mean:1.76,quiet:"2/14 (14.3%)",surge:"7/14 (50.0%)",cls:"mid"},
+    {day:"T-1",sub:"抢跑尾声",med:1.44,mean:2.24,quiet:"2/14 (14.3%)",surge:"6/14 (42.9%)",cls:"mid"},
+    {day:"T=0",sub:"解禁当日",med:4.47,mean:5.72,quiet:"2/14 (14.3%)",surge:"11/14 (78.6%)",cls:"peak",peak:true},
+    {day:"T+1",sub:"余波换手",med:2.19,mean:3.05,quiet:"2/14 (14.3%)",surge:"10/14 (71.4%)",cls:"post"},
+    {day:"T+2",sub:"消化期",med:2.10,mean:2.24,quiet:"2/14 (14.3%)",surge:"11/14 (78.6%)",cls:"post"}
+  ];
+
+  var samples=[
+    {sym:"META",dt:"2012-11-14",grp:"up",m5m3:-6.16,m3m1:3.38,t0:12.59,m5m1:-2.98,m50:9.23,m5p3:11.97,mae:9.92,v3:"0.82×",v0:"4.43×",note:"前期破发腰斩，利空出尽反抽"},
+    {sym:"BABA",dt:"2015-03-18",grp:"up",m5m3:-0.16,m3m1:3.23,t0:0.11,m5m1:3.06,m50:3.17,m5p3:2.76,mae:4.83,v3:"0.86×",v0:"2.41×",note:"解禁当日平盘换手"},
+    {sym:"SNAP",dt:"2017-07-31",grp:"down",m5m3:-4.83,m3m1:3.06,t0:-1.01,m5m1:-1.92,m50:-2.91,m5p3:-8.17,mae:0.21,v3:"1.71×",v0:"3.86×",note:"放量后 3 日延续阴跌"},
+    {sym:"BYND",dt:"2019-10-29",grp:"down",m5m3:-4.42,m3m1:3.65,t0:-22.22,m5m1:-0.93,m50:-22.94,m5p3:-22.93,mae:1.66,v3:"1.99×",v0:"13.89×",note:"13.9 倍巨量砸盘，单日暴跌"},
+    {sym:"UBER",dt:"2019-11-06",grp:"down",m5m3:-7.05,m3m1:-10.68,t0:-3.85,m5m1:-16.98,m50:-20.18,m5p3:-19.59,mae:0.00,v3:"1.21×",v0:"15.13×",note:"抢跑加巨量释放，全程无反抽"},
+    {sym:"PLTR",dt:"2021-02-18",grp:"down",m5m3:-10.62,m3m1:-15.14,t0:-7.05,m5m1:-24.15,m50:-29.50,m5p3:-25.07,mae:0.78,v3:"0.88×",v0:"4.50×",note:"T-3 仍缩量，随后连跌近三成"},
+    {sym:"SNOW",dt:"2021-03-05",grp:"down",m5m3:4.26,m3m1:-7.98,t0:-3.72,m5m1:-4.06,m50:-7.63,m5p3:-12.50,mae:7.92,v3:"0.98×",v0:"6.98×",note:"先反抽再破位，T=0 放量近 7 倍"},
+    {sym:"RIVN",dt:"2022-05-09",grp:"down",m5m3:6.87,m3m1:-15.12,t0:-20.88,m5m1:-9.29,m50:-28.23,m5p3:-23.44,mae:7.99,v3:"1.06×",v0:"5.59×",note:"大股东解禁兑现，单日重挫"},
+    {sym:"CAVA",dt:"2023-12-12",grp:"up",m5m3:-7.54,m3m1:-2.55,t0:19.64,m5m1:-9.90,m50:7.79,m5p3:11.04,mae:8.15,v3:"1.11×",v0:"10.90×",note:"典型反例：抢跑跌近 10% 后当日逼空"},
+    {sym:"ARM",dt:"2024-03-12",grp:"up",m5m3:5.06,m3m1:-10.02,t0:2.18,m5m1:-5.47,m50:-3.41,m5p3:-5.30,mae:9.30,v3:"0.44×",v0:"0.56×",note:"软银惜售全程缩量，抢跑窗仍跌 10%"},
+    {sym:"RDDT",dt:"2024-08-09",grp:"down",m5m3:-5.59,m3m1:1.07,t0:-3.69,m5m1:-4.58,m50:-8.11,m5p3:-4.57,mae:2.69,v3:"2.47×",v0:"5.52×",note:"T=0 放量 5.5 倍回吐"},
+    {sym:"CRWV",dt:"2025-08-14",grp:"down",m5m3:15.44,m3m1:-15.75,t0:-15.50,m5m1:-2.74,m50:-17.82,m5p3:-23.28,mae:22.89,v3:"1.62×",v0:"4.26×",note:"先暴力夹空再连续两日重挫"},
+    {sym:"CRCL",dt:"2025-12-02",grp:"up",m5m3:-0.14,m3m1:4.54,t0:1.98,m5m1:4.40,m50:6.46,m5p3:17.71,mae:12.02,v3:"0.92×",v0:"0.96×",note:"缩量无抛压，解禁后走强"},
+    {sym:"SPCX",dt:"2026-12-09",grp:"up",m5m3:-5.62,m3m1:2.36,t0:2.11,m5m1:-3.39,m50:-1.35,m5p3:5.06,mae:0.64,v3:"0.69×",v0:"1.15×",note:"提前跌 5.6%，当日低量反弹"}
+  ];
+
+  function fmtPct(v,bold){
+    var cls=v<0?"neg":(v>0?"pos":"mut");
+    var txt=(v>0?"+":"")+(v<0?"−":"")+Math.abs(v).toFixed(2)+"%";
+    return '<span class="mono '+cls+'"'+(bold?' style="font-weight:700"':'')+'>'+txt+'</span>';
+  }
+
+  var maxV=4.6;
+  var barsHtml=volProfile.map(function(d){
+    var h=Math.max(12,Math.round(d.med/maxV*126));
+    return '<div class="vol-col"><span class="vol-val">'+d.med.toFixed(2)+'×</span><div class="vol-bar '+d.cls+'" style="height:'+h+'px" title="'+d.day+' 中位量能 '+d.med.toFixed(2)+'×（均值 '+d.mean.toFixed(2)+'×）"></div></div>';
+  }).join("");
+  var labsHtml=volProfile.map(function(d){
+    return '<div class="vol-lab">'+d.day+'<small>'+d.sub+'</small></div>';
+  }).join("");
+
+  var volRowsHtml=volProfile.map(function(d){
+    var rCls=d.peak?"hl-peak":(d.hl?"hl-row":"");
+    return '<tr class="'+rCls+'">'
+      +'<td class="mono"><b>'+d.day+'</b> <span class="mut" style="font-size:11.5px;font-weight:400">'+d.sub+'</span></td>'
+      +'<td class="r mono"><b>'+d.med.toFixed(2)+'×</b></td>'
+      +'<td class="r mono">'+d.mean.toFixed(2)+'×</td>'
+      +'<td class="r mono">'+d.quiet+'</td>'
+      +'<td class="r mono"><b>'+d.surge+'</b></td>'
+      +'</tr>';
+  }).join("");
+
+  host.innerHTML=''
+    +'<div class="res-verify verified">Python 实证回测 · 原始日线复核<span>数据源：Yahoo Finance 真实日线 OHLCV · 完整样本 N=14 · 有效独立年份 N_eff=10（2012–2026）· 更新于 2026-12-30</span></div>'
+    +'<div class="res-head"><h3>解禁前 3 日为何仍未放量抛售？14 只明星科技股 10 年解禁量价回测与 ANT 1/05 研究</h3><span class="pill green">归档卡 5 · 量化实证</span></div>'
+    +'<p class="res-lead"><b>研究核心问题：</b>ANT 在 12/29 盘中触碰 <b>$160 Call Wall</b>（高见 $159.54）后高位回吐 <b>−5.77%</b> 收 $150.34，但成交量仅 <b>1.12 亿股</b>（20 日均量 1.75 亿股的 <b>0.64 倍</b>），距离 1/05 盘前 3.03 亿股解禁仅剩 3 个完整交易日，表面却未见放量砸盘。本次研究从期权微观结构、美股跨年税务日历、10 年明星科技股真实日线回测与最新华尔街量化资金流四个维度做双向验证。</p>'
+
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">方向一 · 期权墙机制</span><h4>为何撞 $160 Call Wall 全面回落</h4><p>12/24（$161.87）与 12/29（$159.54）两度遇阻。做市商在 $160 附近承接机构 Covered Call 形成正 Gamma 钉仓压制；末日周权冲关失败后，短线买盘止盈叠加 <b>Negative Call Vanna / Charm</b> 迫使做市商机械减仓对冲正股，在 0.64× 缩量薄市中放大回撤。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">方向二 · 3 日倒计时与税锁</span><h4>为何只剩 3 个交易日与两道时间闸</h4><p><b>12/30（T-3）</b>联储纪要 → <b>12/31（T-2）</b>2026 税务年终与周权到期 → 1/01 元旦休市（芯片管制法生效）→ <b>1/04（T-1）</b>2027 跨年递延交税获利盘解锁 → <b>1/05 6:00 AM ET（T=0）</b>正式解禁 3.03 亿股（名义市值约 $455.5 亿）。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">方向三 · 华尔街量化分歧</span><h4>机器被迫回补 vs 聪明钱防守做空</h4><p>高盛 Prime（12/28）显示对冲基金趁反弹净沽指数、净杠杆跌至一年第 6 百分位，高盛养老金买盘预测由 $630 亿腰斩至 $320 亿，摩通与瑞银将 2027 标普目标砍至 7,700；但高盛 CTA（7,349）与美银正 Gamma（7,320–7,625）在年底最后两日仍提供短期托底。</p></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>一、防过拟合统计校准（Rule 8 核心指标 · 样本 N=14 · 独立年份 N_eff=10）</h4><span>95% Clopper-Pearson 精确置信区间 · 贝叶斯 Beta(2,2) 校准 · 基准均量取 T-25 至 T-6</span></div>'
+    +'<div class="res-stat-grid">'
+      +'<div class="res-stat accent"><div class="rs-k">T-5 → T-1 解禁前抢跑窗</div><div class="rs-v">85.7% <small>12/14 下跌</small></div><div class="rs-sub">95% CP 区间 [57.2%, 98.2%] · 贝叶斯校准 <b>77.8%</b> · 中位收益 <b>−3.72%</b>（均值 −5.64%）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">T-5 → T=0 持有至解禁日收市</div><div class="rs-v">71.4% <small>10/14 下跌</small></div><div class="rs-sub">95% CP 区间 [41.9%, 91.6%] · 贝叶斯 <b>66.7%</b> · 独立年份聚簇 <b>7/10（70.0%）</b> · 中位 −5.52%</div></div>'
+      +'<div class="res-stat warn"><div class="rs-k">T-1 → T=0 仅解禁当日单日</div><div class="rs-v">57.1% <small>8/14 下跌</small></div><div class="rs-sub">95% CP 区间 [28.9%, 82.3%] · 贝叶斯 <b>55.6%</b> · 警惕超卖后当日空头回补反抽（如 CAVA +19.6%）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">空头途中最大不利夹高（MAE）</div><div class="rs-v">+6.38% <small>P75 +9.01%</small></div><div class="rs-sub">T-5 起极值 +22.89%（CRWV）；由 T-3 起中位 <b>+5.39%</b> / P75 <b>+6.43%</b>，折算 −2× 杠杆波幅可达 −10% 至 −13%</div></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>二、解禁前后成交量节奏实证（为何 T-3 普遍风平浪静）</h4><span>峰值成交量 12/14（85.7%）集中在 [T-1, T=0, T+1]，0/14 在 T-5 至 T-3 见顶</span></div>'
+    +'<div class="vol-chart-box">'
+      +'<div class="vol-bars" role="img" aria-label="14 只明星科技股解禁前后中位成交量倍数柱状图：T-5 为 0.90 倍，T-4 为 0.86 倍，T-3 为 1.02 倍，T-2 为 1.52 倍，T-1 为 1.44 倍，T=0 暴增至 4.47 倍，T+1 为 2.19 倍，T+2 为 2.10 倍">'+barsHtml+'</div>'
+      +'<div class="vol-labels">'+labsHtml+'</div>'
+      +'<p class="footnote">规律解读：T-5 至 T-3 内部人尚未合法解锁，真实卖盘无法落场，历史中位成交量仅 0.86×–1.02×，下跌多表现为「买盘观望下的缩量阴跌」；真正巨量换手 85.7% 压至 T-1 至 T+1 集中引爆，T=0 当日中位量能跃升至 <b>4.47 倍</b>（均值 5.72 倍）。</p>'
+    +'</div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl res-tbl-compact"><thead><tr>'
+      +'<th>相对解禁日</th><th class="r">中位成交量倍数</th><th class="r">均值成交量倍数</th><th class="r">缩量日（&lt;1.0×）</th><th class="r">显著放量（≥1.5×）</th>'
+      +'</tr></thead><tbody>'+volRowsHtml+'</tbody></table></div>'
+
+    +'<div class="res-filter-bar">'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>三、14 只明星科技股主力解禁回测完整样本（2012–2026）</h4><span>每只仅取 1 次主力解禁，覆盖 10 个独立年份</span></div>'
+      +'<div class="filters" id="lockupFilters">'
+        +'<button type="button" class="fbtn" data-lf="all" aria-pressed="true">全部 14 只</button>'
+        +'<button type="button" class="fbtn" data-lf="down" aria-pressed="false">解禁日下跌（8 只）</button>'
+        +'<button type="button" class="fbtn" data-lf="up" aria-pressed="false">解禁日反抽或惜售（6 只）</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl"><thead><tr>'
+      +'<th>标的</th><th>T=0 解禁日</th><th class="r">T-5→T-3</th><th class="r">T-3→T-1</th><th class="r">T=0 当日</th><th class="r">T-5→T-1</th><th class="r">T-5→T=0</th><th class="r">T-5→T+3</th><th class="r">空头 MAE</th><th class="r">量能 T-3→T=0</th><th>路径特征</th>'
+      +'</tr></thead><tbody id="lockupTblBody"></tbody></table></div>'
+    +'<p class="footnote">补充对照（早期分批解禁，不计入主样本免重复计数）：META 2012-08-16（90 日首波）T=0 跌 −6.27%、量 4.46×；SPCX 2026-08-06（首波）T-3→T-1 跌 −5.47% 但 T=0 弹 +6.14%；ANT 2026-12-15（首波）因叠加摩通估算 $187 亿纳指 100 被动买盘托底，T=0 反升 +4.88%、量仅 0.61×。本轮 1/05、1/19（3.53 亿股）、2/02（3.53 亿股）合计约 10 亿股已无指数被动买盘承接。</p>'
+
+    +'<div class="res-4grid">'
+      +'<div class="res-sec"><h4>硬事实座标（含 12 月底大行与空仓核数）</h4><p>ANT 12/29 收 $150.34，47 位华尔街分析师平均 12 个月目标价仅 $149.08（中位 $150），市销率约 61 倍（TTM 营收 $352.8 亿）；空仓 12/15 增至 1.96 亿股（占流通盘 14.09%），但 Days to Cover 仅 0.85 日，尚未构成极低流动性逼空结构。宏观面：高盛经济部改口预期 1 月加息，10 年美债企稳 5.06%，大资金 12/23 单日买入 6.41 万张 1 月 VIX 19/22 Call Spread 对冲尾险。</p></div>'
+      +'<div class="res-sec"><h4>核心研究方向与时间窗推演</h4><p>12/30–12/31 仍处于 2026 税务年度且叠加年底 CTA 回补与约 $320 亿剩余养老金再平衡，ANT 维持缩量拉锯属历史正常轨迹；真正的双闸门叠加点在 <b>1/04（跨年延税获利盘解冻）→ 1/05（3.03 亿股无护盘解禁）</b>。此外，统计显示 T-5→T-1 抢跑胜率（85.7%，贝叶斯 77.8%）高于死守至 T=0 收市（71.4%，贝叶斯 66.7%），节律把控重于押注单日暴跌。</p></div>'
+      +'<div class="res-sec risk"><h4>反面风险（50/50 双向对照）</h4><p>样本中仍有 6/14 标的在 T=0 当日收涨：一是提前超卖后触发「买事实」空头回补（CAVA T-5→T-1 跌 −9.90% 后 T=0 单日暴涨 +19.64%）；二是大股东高度惜售、量能无法放大（ARM T=0 量仅 0.56×、CRCL 0.96×、SPCX 1.15×）。大盘端若 12/30 联储纪要偏鸽推动标普突破高盛中期 CTA 触发线 7,466，系统性买盘可能带来短线夹空。</p></div>'
+      +'<div class="res-sec kill"><h4>客观证伪线（Kill Switch）</h4><p><b>解禁前（12/30–1/04）：</b>若 ANT 放量（≥1.8 亿股）有效收稳 $160–$161.87 上方，说明 Call Wall 被真资金打穿转支撑，抢跑逻辑证伪；<b>解禁日（1/05）：</b>若开盘头两小时推算全日量能低于 1.5 倍且站稳前日收盘，按 ARM/SPCX 惜售剧本处理。大盘量化红线盯住 <b>SPX 7,466</b>（CTA 加仓）与 <b>SPX 7,320</b>（美银正转负 Gamma 临界位）。</p></div>'
+    +'</div>';
+
+  function renderLockupTable(filter){
+    var rows=samples.filter(function(s){return filter==="all"||s.grp===filter;});
+    $("#lockupTblBody").innerHTML=rows.map(function(s){
+      return '<tr>'
+        +'<td class="mono"><b>'+s.sym+'</b></td>'
+        +'<td class="mono mut">'+s.dt+'</td>'
+        +'<td class="r">'+fmtPct(s.m5m3)+'</td>'
+        +'<td class="r">'+fmtPct(s.m3m1)+'</td>'
+        +'<td class="r">'+fmtPct(s.t0,true)+'</td>'
+        +'<td class="r">'+fmtPct(s.m5m1)+'</td>'
+        +'<td class="r">'+fmtPct(s.m50,true)+'</td>'
+        +'<td class="r">'+fmtPct(s.m5p3)+'</td>'
+        +'<td class="r mono mut">+'+s.mae.toFixed(2)+'%</td>'
+        +'<td class="r mono">'+s.v3+' → <b>'+s.v0+'</b></td>'
+        +'<td style="white-space:normal;min-width:190px;color:var(--muted);font-size:12px">'+s.note+'</td>'
+        +'</tr>';
+    }).join("");
+  }
+  renderLockupTable("all");
+  $$("#lockupFilters .fbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      $$("#lockupFilters .fbtn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      renderLockupTable(btn.dataset.lf);
+    });
+  });
+})();
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
 })();
 </script>
 </body>

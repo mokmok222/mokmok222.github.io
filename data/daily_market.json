@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-30",
-  "generated_at_utc": "2026-12-31T15:04:32Z",
+  "generated_at_utc": "2026-12-31T15:10:26Z",
   "source": "github-actions-yahoo-v8",
   "portfolio": {
     "window_start": "2026-10-30",
@@ -133,8 +133,8 @@
     },
     "usdjpy": {
       "symbol": "JPY=X",
-      "close": 162.77,
-      "chg_pct": 0.02,
+      "close": 162.76,
+      "chg_pct": 0.01,
       "date": "2026-12-30"
     },
     "brent": {

@@ -234,7 +234,7 @@ button{font:inherit;cursor:pointer}
 .riskbar-track{height:10px;border-radius:999px;background:var(--slate-bg);overflow:hidden}
 .riskbar-fill{height:100%;background:linear-gradient(90deg,#D99A26,var(--red));border-radius:999px}
 .ledger{border-top:2px solid var(--ink)}
-.led-head,.led-row{display:grid;grid-template-columns:212px 1.15fr 154px 118px 98px 92px 22px;gap:12px;align-items:center}
+.led-head,.led-row{display:grid;grid-template-columns:202px 1.15fr 152px 136px 88px 92px 22px;gap:12px;align-items:center}
 .led-plan,.led-dev{font-size:12.5px;line-height:1.5}
 .led-plan small,.led-dev small{display:none}
 .led-head{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding:9px 4px;border-bottom:1px solid var(--line)}
@@ -1965,7 +1965,7 @@ function renderTradePnlChart(rowsInput){
   if(sub){
     sub.innerHTML='显示 <b>'+n+'</b> 笔（胜 <b>'+wins+'</b> / 负 <b>'+losses+'</b>）· 等权均值 <b class="'+(avg>=0?"pos":"neg")+'">'+avgTxt+'</b> · 点击任一柱体定位并展开下方复盘';
   }
-  var W=960,H=356,L=56,R=26,T=32,B=58,iw=W-L-R,ih=H-T-B;
+  var W=960,H=356,L=54,R=118,T=32,B=58,iw=W-L-R,ih=H-T-B;
   var maxVal=Math.max(12,Math.max.apply(null,items.map(function(t){return t.ret}))+8);
   var minVal=Math.min(-14,Math.min.apply(null,items.map(function(t){return t.ret}))-8);
   var mx=Math.ceil(maxVal/10)*10;
@@ -1995,17 +1995,22 @@ function renderTradePnlChart(rowsInput){
     s+='<text x="'+(L-8)+'" y="'+(yg+4).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="'+(g===0?"#1C2420":"#8A948D")+'" font-weight="'+(g===0?700:500)+'" font-family="IBM Plex Mono,monospace">'+(g>0?"+":(g<0?"−":""))+Math.abs(g)+'%</text>';
   }
 
-  /* -10% leverage tail-stop discipline line */
-  if(mn<=-10){
-    var y10=Y(-10);
-    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y10.toFixed(1)+'" y2="'+y10.toFixed(1)+'" stroke="#C43B3B" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity=".65"/>';
-    s+='<text x="'+(W-R-2)+'" y="'+(y10-4).toFixed(1)+'" text-anchor="end" font-size="10" font-weight="700" fill="#A62D2D">−10% 杠杆尾损纪律线</text>';
-  }
-
-  /* equal-weight average dashed line */
+  /* reference lines + right-gutter labels (zero overlap with bars in any sort order) */
   var yAvg=Y(avg);
+  var hasStopLine=mn<=-10;
+  var y10=hasStopLine?Y(-10):null;
+  var yAvgLab=yAvg+3.5;
+  var y10Lab=hasStopLine?(y10+3.5):null;
+  if(hasStopLine&&Math.abs(yAvgLab-y10Lab)<16){
+    if(yAvg<=y10){yAvgLab=yAvg-5;y10Lab=y10+11;}
+    else{y10Lab=y10-5;yAvgLab=yAvg+11;}
+  }
+  if(hasStopLine){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y10.toFixed(1)+'" y2="'+y10.toFixed(1)+'" stroke="#C43B3B" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity=".65"/>';
+    s+='<text x="'+(W-R+8)+'" y="'+y10Lab.toFixed(1)+'" text-anchor="start" font-size="10.2" font-weight="700" fill="#A62D2D">−10% 尾损纪律</text>';
+  }
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yAvg.toFixed(1)+'" y2="'+yAvg.toFixed(1)+'" stroke="#2F4858" stroke-width="1.3" stroke-dasharray="5 4" stroke-opacity=".75"/>';
-  s+='<text x="'+(W-R-2)+'" y="'+(yAvg-4).toFixed(1)+'" text-anchor="end" font-size="10" font-weight="700" fill="#2F4858" font-family="IBM Plex Mono,monospace">等权均值 '+avgTxt+'</text>';
+  s+='<text x="'+(W-R+8)+'" y="'+yAvgLab.toFixed(1)+'" text-anchor="start" font-size="10.2" font-weight="700" fill="#2F4858" font-family="IBM Plex Mono,monospace">均值 '+avgTxt+'</text>';
 
   /* vertical bars */
   items.forEach(function(t,i){
@@ -2025,7 +2030,7 @@ function renderTradePnlChart(rowsInput){
     s+='<g class="tpnl-bar-hit" data-tpnl-idx="'+tid+'" tabindex="0" role="button" aria-label="'+t.tick+' '+shortRet+'，点击展开复盘">'
       +'<rect class="tpnl-bg" x="'+(L+slot*i+1).toFixed(1)+'" y="'+T+'" width="'+(slot-2).toFixed(1)+'" height="'+ih+'" fill="#1C2420" opacity="0" rx="4"/>'
       +'<rect class="tpnl-rect" x="'+bx.toFixed(1)+'" y="'+barY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+barH.toFixed(1)+'" rx="4" fill="'+fill+'"/>'
-      +'<text x="'+cx.toFixed(1)+'" y="'+valY.toFixed(1)+'" text-anchor="middle" font-size="10.2" font-weight="700" fill="'+txtFill+'" font-family="IBM Plex Mono,monospace">'+shortRet+'</text>'
+      +'<text x="'+cx.toFixed(1)+'" y="'+valY.toFixed(1)+'" text-anchor="middle" font-size="10.2" font-weight="700" fill="'+txtFill+'" stroke="#FCFBF8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" font-family="IBM Plex Mono,monospace">'+shortRet+'</text>'
       +'<text x="'+cx.toFixed(1)+'" y="'+(H-28)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C2420">'+tickLbl+'</text>'
       +'<text x="'+cx.toFixed(1)+'" y="'+(H-13)+'" text-anchor="middle" font-size="9.5" fill="#7D8780" font-family="IBM Plex Mono,monospace">'+dateLbl+'</text>'
       +'</g>';
@@ -3037,6 +3042,18 @@ document.addEventListener("click",function(e){
           cell.innerHTML=html.replace(/（现价 \$[0-9,.]+ \/ \$[0-9,.]+）/,"（现价 $"+rIdx.GLD.now.toFixed(2)+" / $"+rIdx.IBIT.now.toFixed(2)+"）");
         }
       });
+      /* Keep journal footnote and DXY trigger row aligned with live close */
+      var jNote=$("#journalNote"),eNote=$("#equityPerTradeNote");
+      if(jNote)jNote.textContent=jNote.textContent.replace(/组合累计约 [+\u2212-]?[0-9.]+%/,"组合累计约 "+fmtSign(cumRet,2,"%"));
+      if(eNote)eNote.textContent=eNote.textContent.replace(/组合累计约 [+\u2212-]?[0-9.]+%/,"组合累计约 "+fmtSign(cumRet,2,"%"));
+      if(M.dxy&&M.usdjpy){
+        $$("#triggerBody .trig").forEach(function(row){
+          var cond=row.querySelector(".trig-cond"),nowEl=row.querySelector(".trig-now");
+          if(cond&&nowEl&&cond.textContent.indexOf("DXY")>=0){
+            nowEl.textContent="DXY "+fmtNum(M.dxy.close,2)+"（"+shortSlash+" 收市，"+fmtSign(M.dxy.chg_pct,2,"%")+"）、USD/JPY "+fmtNum(M.usdjpy.close,2)+"（"+shortSlash+" 自动同步）";
+          }
+        });
+      }
     }catch(e){}
   }
 

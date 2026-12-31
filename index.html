@@ -362,6 +362,15 @@ body.color-dir-nondefault .colordir-pill{display:inline-flex}
 @media(max-width:560px){.fact-strip{grid-template-columns:1fr 1fr}.fact{padding:11px 13px 9px}.fact-val{font-size:16px}.fact:nth-child(3){border-left:none;border-top:1px solid var(--line2)}.fact:nth-child(4){border-left:1px solid var(--line2)}.fact:nth-child(5){border-left:none;grid-column:span 2}}
 /* plan vs actual summary */
 .plan-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+/* round24: equity per-trade axis + post-loss-streak behaviour bar */
+.eq-axis-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 10px}
+.eq-axis-note{font-size:12px;color:var(--muted);line-height:1.55}
+.behavior-wrap{margin:14px 0 4px}
+.behavior-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.behavior-head h3{font-size:14.5px;font-weight:700;margin:0}
+.behavior-head span{font-size:12px;color:var(--muted)}
+.sample-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--amber,#8A5A00);background:var(--amber-bg,#FBF3DF);border:1px solid #E3D2A4;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+
 @media(max-width:640px){.plan-summary{grid-template-columns:1fr}}
 .plan-cell{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#FCFBF8}
 .plan-cell .pc-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
@@ -584,12 +593,13 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     </div>
 
     <div class="card">
-      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">组合实线 · 标普主基准粗虚线 · 纳指／恒生／上证次基准可开关 · 横轴交易日压缩</span></div>
+      <div class="card-head"><h2><span class="sec">01</span>累计净值对比</h2><span class="card-hint">组合实线 · 标普主基准粗虚线 · 纳指／恒生／上证次基准可开关 · 横轴交易日压缩 · 可切逐笔轴</span></div>
+      <div class="eq-axis-bar"><span class="toggle" role="group" aria-label="净值图横轴检视"><button type="button" data-equity-axis="date" aria-pressed="true">日期轴</button><button type="button" data-equity-axis="trade" aria-pressed="false">逐笔轴</button></span><span class="eq-axis-note">日期轴为默认（截图口径）· 逐笔轴抽走空仓日子</span></div>
       <div class="chart-wrap" id="equityWrap">
         <div id="equityChart" role="img" aria-label="累计净值对比图：组合10月30日0%，12月17日加12.40%，18日加13.16%，21日加15.65%，22日约加12.78%，23日约加12.74%，24日约加13.37%，28日约加13.84%，29日约加14.41%，30日约加13.87%，点与点连线，10月30日至12月17日为虚线段，该段无逐日记录、直线连接非逐日走势；四条基准虚线均由10月30日0%直连至12月30日终点、无中间逐日点：标普500减3.28%，纳指减2.78%（25437至24729.82），恒生减2.45%（23294.42至22723.81），上证减0.43%（3599.02至3583.57）"></div>
         <div class="tooltip mono" id="equityTip"></div>
       </div>
-      <div class="legend">
+      <div class="legend" id="equityLegend">
         <span><i class="key" style="background:var(--up)"></i>组合累计（实线）约 +13.87%</span>
         <span><i class="key-dash-up"></i>组合 10-30 → 12-17（虚线段）</span>
         <span style="color:#2F4858;font-weight:700"><i class="key-dash" style="border-top-width:4px"></i>主基准 标普 500 −3.28%</span>
@@ -597,7 +607,8 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
         <button type="button" class="bench-chip" data-bench-toggle="hsi" aria-pressed="true" style="color:#B07D2B"><i class="key-dash"></i><span class="bench-name">恒生 −2.45%（23,294.42 → 22,723.81）</span></button>
         <button type="button" class="bench-chip" data-bench-toggle="sse" aria-pressed="true" style="color:#2E86AB"><i class="key-dash"></i><span class="bench-name">上证 −0.43%（3,599.02 → 3,583.57）</span></button>
       </div>
-      <p class="footnote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。标普 500 为主基准（粗虚线、线尾标名与 −3.28%），超额只对标普计；纳指 −2.78%、恒生 −2.45%、上证 −0.43% 为次基准（幼浅虚线），点图例 chip 可开关。四条基准均按同一窗口起讫直连对比：10-30 归一化 0% → 12-30 终点，无中间逐日点、直段连接不平滑，只作起讫对比。横轴按交易日压缩：剔除周末与休市日，10-30 → 12-17 无逐日记录段再压缩显示（轴上以 // 标示），12-17 起逐个交易日展开。归因桥 12/29 → 12/30：ANTD 当日约 −4.22%，组合当日约 −0.47%，累计约 +13.87%（约数口径）；ANTD 累计浮盈贡献约 +0.86pp。已记录高位 12/21 约 +15.65%，现距高位 −1.78pp。</p>
+      <p class="footnote" id="equityPerTradeNote" hidden>逐笔轴：横轴为第几笔（按平仓顺序，第 1–17 笔每笔等宽），阶梯线为逐笔等权复利累计（每笔同等权重、不按实际仓位加权），非组合逐日净值，与日期轴组合累计约 +13.87% 口径不同、不可直接比较。基准无逐笔口径，逐笔轴下已隐藏四条基准线。阶梯不平滑：横段为上一笔累计、竖段为该笔带来的累计变化；最大一跳与最大一跌已标在图上，点按任一步可看该笔代号、单笔收益率与累计。SOXS 约 +23% 为约数，故终点约 +15.76% 为约数；同日多笔按流水逆序排列。</p>
+      <p class="footnote" id="equityDateNote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。标普 500 为主基准（粗虚线、线尾标名与 −3.28%），超额只对标普计；纳指 −2.78%、恒生 −2.45%、上证 −0.43% 为次基准（幼浅虚线），点图例 chip 可开关。四条基准均按同一窗口起讫直连对比：10-30 归一化 0% → 12-30 终点，无中间逐日点、直段连接不平滑，只作起讫对比。横轴按交易日压缩：剔除周末与休市日，10-30 → 12-17 无逐日记录段再压缩显示（轴上以 // 标示），12-17 起逐个交易日展开。归因桥 12/29 → 12/30：ANTD 当日约 −4.22%，组合当日约 −0.47%，累计约 +13.87%（约数口径）；ANTD 累计浮盈贡献约 +0.86pp。已记录高位 12/21 约 +15.65%，现距高位 −1.78pp。</p>
     </div>
 
     <div class="stack">
@@ -752,6 +763,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
       <p class="footnote" style="margin:0 0 12px">17 笔已平仓买卖日期齐全，持有日数按自然日计（卖出日减买入日）。</p>
       <div class="plan-summary" id="planSummary" aria-label="计划与实际偏离汇总"></div>
       <p class="footnote" id="planSummaryNote" style="margin:0 0 4px"></p>
+      <div class="behavior-wrap" id="behaviorWrap" hidden><div class="behavior-head"><h3>连亏之后行为</h3><span>连亏 ≥2 后下一笔 · 等权平均</span></div><div class="plan-summary" id="behaviorSummary" aria-label="连亏之后行为"></div><p class="footnote" id="behaviorNote" style="margin:0 0 4px"></p></div>
       <div class="current-plan"><span class="pill slate">现仓计划 · 未平仓</span><b>ANTD −2×</b> 买入 <b class="mono">2026-12-24</b> → 卖出 <b>持有中</b> · 止盈：浮盈 <b class="mono">+45% 至 +50%</b>（<b class="mono">$4.88–5.05</b>）评估减半 · 止损：ANT <b class="mono">175</b> 与 ANTD <b class="mono">$3.03–3.10</b> 两口径未定，照总览持仓区间尺显示 · 仓位约 10.7% 封顶、不再加仓（开仓约 10%，现因浮盈升至约 10.7%）。现仓未平仓，不入上方已平仓汇总。</div>
       <div class="riskbar">
         <div class="riskbar-top"><span>风控 · <b>杠杆工具笔数占比</b></span><span class="mono"><b>15 / 17 笔 · 约 88.2%</b>（无杠杆／备兑 2 笔）</span></div>
@@ -930,7 +942,99 @@ var tradeIdx=function(d){
   }
   return n;
 };
+
+/* round24 (1): equity chart per-trade axis view. X = trade number,
+   every closed trade one equal-width step, step line never smoothed.
+   Benchmarks have no per-trade basis, so they are hidden in this view;
+   the curve is per-trade equal-weight compounding, NOT the portfolio
+   daily net value. Date view stays the default / screenshot basis. */
+var equityAxisMode="date";
+var equityAriaDate=null;
+var perTradeTicks=["DRAL","SKHX","TQQQ","FBL 第一波","AVGG 批量","BAC","NVDX 第一波","SOXS","SOXL","NVDX 第二波","FBL 第二波","FBL 尾仓","SOXL","XVGL","ANTD","AVGG","GOOX"];
+var perTradeRets=[-38.7,2.06,4.53,6.68,21.47,1.68,-3.4,23,-13.93,-4.2,-4.89,-0.06,-5.91,-0.25,0.18,43.88,6.64];
+function fmtSigned(v,dec){return (v>=0?"+":"\u2212")+Math.abs(v).toFixed(dec===undefined?2:dec)+"%";}
+function renderEquityPerTrade(){
+  var DC=dirColors();
+  var W=1040,H=388,L=58,R=150,T=34,B=52,iw=W-L-R,ih=H-T-B;
+  var cum=1,points=[{n:0,tick:"",ret:null,v:0}];
+  perTradeRets.forEach(function(r,i){cum*=1+r/100;points.push({n:i+1,tick:perTradeTicks[i],ret:r,v:(cum-1)*100});});
+  var mn=-45,mx=20;
+  var X=function(n){return L+iw*n/(points.length-1);};
+  var Y=function(v){return T+(mx-v)/(mx-mn)*ih;};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  [-40,-30,-20,-10,0,10,20].forEach(function(g){
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="'+(g===0?"#B9BDB4":"#E9E7E0")+'" stroke-width="'+(g===0?1.6:1)+'"/>';
+    s+='<text x="'+(L-10)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#68736C" font-family="IBM Plex Mono,monospace">'+(g>0?"+":"")+g+'%</text>';
+  });
+  points.forEach(function(p){
+    var x=X(p.n);
+    s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#F1F0EA" stroke-width="1"/>';
+    s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(H-B)+'" y2="'+(H-B+6)+'" stroke="#B9BDB4" stroke-width="1.4"/>';
+    s+='<text x="'+x.toFixed(1)+'" y="'+(H-B+24)+'" text-anchor="middle" font-size="11.5" fill="#68736C" font-family="IBM Plex Mono,monospace">'+p.n+'</text>';
+  });
+  s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#C9CCC2" stroke-width="1.2"/>';
+  s+='<text x="'+(L+iw/2).toFixed(1)+'" y="'+(H-B+44)+'" text-anchor="middle" font-size="11.5" fill="#98A29A">第几笔（平仓顺序）· 每笔等宽 →</text>';
+  s+='<text x="'+(L+2)+'" y="'+(T-12)+'" font-size="12" fill="#68736C">逐笔等权累计（阶梯 · 不平滑）</text>';
+  /* step area + step line: horizontal tread at previous cumulative,
+     vertical riser at the trade; straight segments only */
+  var step="M"+X(0).toFixed(1)+" "+Y(0).toFixed(1);
+  for(var i=1;i<points.length;i++){
+    step+=" L"+X(i).toFixed(1)+" "+Y(points[i-1].v).toFixed(1)+" L"+X(i).toFixed(1)+" "+Y(points[i].v).toFixed(1);
+  }
+  s+='<path d="'+step+" L"+X(points.length-1).toFixed(1)+" "+Y(0).toFixed(1)+" L"+X(0).toFixed(1)+" "+Y(0).toFixed(1)+' Z" fill="rgba(47,72,88,.06)"/>';
+  s+='<path d="'+step+'" fill="none" stroke="#2F4858" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>';
+  var best=points[1],worst=points[1];
+  points.forEach(function(p){if(p.ret!==null){if(p.ret>best.ret)best=p;if(p.ret<worst.ret)worst=p;}});
+  points.forEach(function(p){
+    var fill=p.ret===null?"#2F4858":(p.ret>=0?DC.up:DC.down);
+    var lab=p.ret===null?"起点 0%":"第"+p.n+"笔 "+p.tick+" \u00b7 单笔 "+fmtSigned(p.ret)+" \u00b7 逐笔等权累计 约 "+fmtSigned(p.v);
+    s+='<circle class="eq-pt-trade" data-lab="'+lab+'" cx="'+X(p.n).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(p.n===points.length-1?6.5:4.6)+'" fill="'+fill+'" stroke="#fff" stroke-width="2" style="cursor:pointer"><title>'+lab+'</title></circle>';
+  });
+  /* largest jump / drop labelled on the chart itself */
+  s+='<text x="'+(X(best.n)-10).toFixed(1)+'" y="'+(Y(best.v)-16).toFixed(1)+'" text-anchor="end" font-size="13" font-weight="700" fill="'+DC.up+'">最大一跳 \u00b7 第'+best.n+'笔 '+best.tick+' '+fmtSigned(best.ret)+'</text>';
+  s+='<text x="'+(X(worst.n)+12).toFixed(1)+'" y="'+(Y(worst.v)+26).toFixed(1)+'" font-size="13" font-weight="700" fill="'+DC.down+'">最大一跌 \u00b7 第'+worst.n+'笔 '+worst.tick+' '+fmtSigned(worst.ret)+'</text>';
+  var last=points[points.length-1];
+  s+='<text x="'+(X(last.n)+12).toFixed(1)+'" y="'+(Y(last.v)+4).toFixed(1)+'" font-size="13" font-weight="700" fill="#2F4858">逐笔等权 约 '+fmtSigned(last.v,2)+'</text>';
+  s+='</svg>';
+  $("#equityChart").innerHTML=s;
+  var tip=$("#equityTip"),wrap=$("#equityWrap");
+  if(tip&&wrap)$$(".eq-pt-trade").forEach(function(c){
+    function show(){
+      var r=c.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+      tip.textContent=c.dataset.lab;
+      tip.style.left=(r.left-wr.left+r.width/2)+"px";
+      tip.style.top=(r.top-wr.top)+"px";
+      tip.classList.add("on");
+    }
+    c.addEventListener("mouseenter",show);c.addEventListener("click",show);
+    c.addEventListener("mouseleave",function(){tip.classList.remove("on");});
+  });
+}
+function setEquityAxis(mode){
+  equityAxisMode=mode;
+  $$("[data-equity-axis]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.equityAxis===mode?"true":"false");});
+  var chart=$("#equityChart"),legend=$("#equityLegend"),note=$("#equityPerTradeNote"),dateNote=$("#equityDateNote");
+  if(equityAriaDate===null&&chart)equityAriaDate=chart.getAttribute("aria-label")||"";
+  if(mode==="trade"){
+    if(legend)legend.style.display="none";
+    if(note)note.hidden=false;
+    if(dateNote)dateNote.style.display="none";
+    if(chart)chart.setAttribute("aria-label","累计净值逐笔轴检视：横轴第1至17笔、每笔等宽，阶梯线为逐笔等权复利累计，非组合逐日净值，基准已隐藏。起点0%，第1笔DRAL单笔减38.70%为最大一跌、累计减38.70%，第8笔SOXS后累计约加2.38%，第14笔XVGL后累计约减24.69%，第16笔AVGG单笔加43.88%为最大一跳、累计升至约加8.55%，第17笔GOOX后终点约加15.76%");
+    renderEquityPerTrade();
+  }else{
+    if(legend)legend.style.display="";
+    if(note)note.hidden=true;
+    if(dateNote)dateNote.style.display="";
+    if(chart)chart.setAttribute("aria-label",equityAriaDate);
+    renderEquity();
+  }
+}
+$$("[data-equity-axis]").forEach(function(btn){
+  btn.addEventListener("click",function(){setEquityAxis(btn.dataset.equityAxis);});
+});
 function renderEquity(){
+  if(equityAxisMode==="trade"){renderEquityPerTrade();return;}
   var DC=dirColors();
   var W=1040,H=388,L=58,R=124,T=30,B=46,iw=W-L-R,ih=H-T-B;
   var mn=-6,mx=18;
@@ -1596,6 +1700,40 @@ function renderPlanSummary(){
   $("#planSummaryNote").textContent="计划样本：已平仓 "+trades.length+" 笔中，有入场计划 "+planned.length+" 笔；无计划 "+(trades.length-planned.length)+" 笔不入分母、不事后补写。赢／输按已平仓收益率正负分开计，偏离以百分点（pp）计。";
 }
 renderPlanSummary();
+/* round24 (2): post-loss-streak behaviour bar. A trade counts when the
+   two trades immediately before it (close order) were both losses
+   (streak >= 2); each qualifying trade inside one long streak counts
+   once. n<5 carries a small-sample tag; n=0 hides the whole bar.
+   Percentages and counts only; no verdict sentence. */
+function renderBehavior(){
+  var chron=trades.slice().reverse(),streak=0,picked=[];
+  chron.forEach(function(tr,i){
+    if(streak>=2)picked.push({n:i+1,tick:tr.tick,ret:tr.ret});
+    streak=tr.ret<0?streak+1:0;
+  });
+  var wrap=$("#behaviorWrap");
+  if(!wrap)return;
+  if(!picked.length){wrap.hidden=true;return;}
+  wrap.hidden=false;
+  var n=picked.length;
+  var avg=picked.reduce(function(a,p){return a+p.ret;},0)/n;
+  var allAvg=chron.reduce(function(a,tr){return a+tr.ret;},0)/chron.length;
+  var diff=avg-allAvg;
+  var tag=n<5?'<span class="sample-tag">样本少</span>':"";
+  function signed(v){return (v>=0?"+":"\u2212")+Math.abs(v).toFixed(2);}
+  function cell(label,val,sub){
+    return '<div class="plan-cell"><div class="pc-label">'+label+tag+'</div>'
+      +'<div class="pc-val">'+val+'</div><div class="pc-sub">'+sub+'</div></div>';
+  }
+  $("#behaviorSummary").innerHTML=
+    cell("连亏 ≥2 后下一笔",n+' <small>笔</small>',"占全部 "+chron.length+" 笔")
+    +cell("该批平均",'<span class="'+(avg>=0?"pos":"neg")+'">'+signed(avg)+'<small>%</small></span>',"连亏 ≥2 后下一笔 · 等权平均")
+    +cell("与全部平均差",'<span class="'+(diff>=0?"pos":"neg")+'">'+signed(diff)+'<small>pp</small></span>',"全部 "+chron.length+" 笔平均 "+signed(allAvg)+"%");
+  var list=picked.map(function(p){return p.tick+" "+signed(p.ret)+"%";}).join(" \u00b7 ");
+  $("#behaviorNote").textContent="口径：按平仓顺序，前两笔均亏损（连亏 ≥2）时紧接的下一笔计入；同一段连亏中每笔符合条件者各计一次。本期计入第 "+picked[0].n+"\u2013"+picked[n-1].n+" 笔（"+list+"），均出自第 9–14 笔六连亏一段。等权平均、非组合累计；n＜5 时标「样本少」，n＝0 时整条隐藏。";
+}
+renderBehavior();
+
 function tradeTimeline(t){
   if(!t.buyDate)return '卖出 <b>'+t.date+'</b>';
   var days=Math.round((new Date(t.date+"T00:00:00")-new Date(t.buyDate+"T00:00:00"))/86400000);

@@ -484,6 +484,100 @@ html[data-hatch-size="medium"] .widget-big strong{font-size:28px}
 html[data-hatch-size="medium"] .widget-row{margin-top:8px;padding-top:8px;font-size:12px}
 html[data-hatch-size="medium"] .widget-sub{display:none}
 @media(max-width:640px){.tabs{overflow:visible}.tab{padding:11px 4px 9px;font-size:13.5px;flex:1 1 0;min-width:0}.tab .tab-en{display:none}.kpi-val{font-size:22px}}
+
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST START */
+.res-full{margin-bottom:16px}
+.res-verify.verified{background:var(--green-bg);border-color:#B7DAC7;color:var(--green)}
+.res-lead{font-size:13.8px;color:#39443D;line-height:1.75;margin:0 0 14px}
+.res-lead b{color:var(--ink)}
+.res-dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:860px){.res-dir-grid{grid-template-columns:1fr}}
+.res-dir-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#FCFBF8}
+.res-dir-box .rd-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;color:var(--slate);background:var(--slate-bg);border-radius:999px;padding:2px 9px;margin-bottom:6px;letter-spacing:.04em}
+.res-dir-box h4{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.res-dir-box p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.65}
+.res-dir-box p b{color:var(--ink)}
+.res-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px}
+@media(max-width:900px){.res-stat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.res-stat-grid{grid-template-columns:1fr}}
+.res-stat{border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:10px;padding:11px 13px;background:#FCFBF8}
+.res-stat.accent{border-top-color:var(--green)}
+.res-stat.warn{border-top-color:#D99A26}
+.res-stat .rs-k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.res-stat .rs-v{font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:600;color:var(--ink);line-height:1.3;margin:3px 0 2px;white-space:nowrap}
+.res-stat .rs-v small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:4px}
+.res-stat .rs-sub{font-size:11.8px;color:var(--muted);line-height:1.55}
+.res-subhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.res-subhead h4{margin:0;font-family:"Noto Serif SC",serif;font-size:15.5px;font-weight:700;color:var(--ink)}
+.res-subhead span{font-size:12px;color:var(--muted)}
+.vol-chart-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;background:#FCFBF8;margin-bottom:12px}
+.vol-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:end;height:178px;padding:18px 4px 6px;border-bottom:1px solid var(--line);position:relative}
+@media(max-width:640px){.vol-bars{gap:5px;height:152px}}
+.vol-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vol-val{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;white-space:nowrap}
+@media(max-width:640px){.vol-val{font-size:10.5px}}
+.vol-bar{width:100%;max-width:52px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#A6B7C0,#7992A0);transition:height .35s ease}
+.vol-bar.mid{background:linear-gradient(180deg,#E5B55B,#C88A1E)}
+.vol-bar.peak{background:linear-gradient(180deg,#D25454,#A82E2E);box-shadow:0 4px 12px rgba(196,59,59,.22)}
+.vol-bar.post{background:linear-gradient(180deg,#3C9E78,#157A54)}
+.vol-labels{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:7px 4px 0;text-align:center}
+@media(max-width:640px){.vol-labels{gap:5px}}
+.vol-lab{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.vol-lab small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)}
+.res-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+.res-tbl{width:100%;border-collapse:collapse;font-size:12.8px;min-width:740px}
+.res-tbl th{background:#F7F6F3;padding:8px 9px;font-size:11px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.res-tbl td{padding:8px 9px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle}
+.res-tbl tr:last-child td{border-bottom:none}
+.res-tbl tr.hl-row{background:#FAF6ED}
+.res-tbl tr.hl-peak{background:#FBF3F3}
+.res-tbl-compact{min-width:540px}
+.res-4grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+@media(max-width:860px){.res-4grid{grid-template-columns:1fr}}
+.res-4grid .res-sec{margin-bottom:0;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:#FCFBF8}
+.res-filter-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.note-fold{margin-top:10px;border:1px dashed var(--line);border-radius:10px;background:#FCFBF8;padding:8px 13px}
+.note-fold summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--slate);list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
+.note-fold summary::-webkit-details-marker{display:none}
+.note-fold summary::before{content:"▸";display:inline-block;transition:transform .18s ease;color:var(--green)}
+.note-fold[open] summary::before{transform:rotate(90deg)}
+.note-fold .fold-body{margin-top:8px;padding-top:8px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted);line-height:1.7}
+.jump-link{appearance:none;border:1px solid rgba(21,122,84,.28);background:var(--green-bg);color:var(--green);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;line-height:1.5;vertical-align:baseline;margin:0 2px;transition:background .15s,color .15s}
+.jump-link:hover{background:var(--green);color:#fff}
+.res-cat-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:11px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.res-cat-bar .rc-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.res-card.is-hidden,.res-full.is-hidden{display:none}
+@keyframes cardPulse{0%{box-shadow:0 0 0 0 rgba(21,122,84,.45)}70%{box-shadow:0 0 0 10px rgba(21,122,84,0)}100%{box-shadow:var(--shadow)}}
+.card-pulse{animation:cardPulse 1.1s ease-out}
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO START */
+.res-tbl td.wrap{white-space:normal;min-width:165px;line-height:1.55}
+.trio-rank{display:inline-flex;align-items:center;gap:5px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);border:1px solid #B7DAC7}
+.trio-rank.amber{background:#FAF3E0;color:#8E6110;border-color:#E5CE94}
+.trio-rank.red{background:#FCECEC;color:#A62D2D;border-color:#EBC3C3}
+.trio-scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 6px}
+@media(max-width:900px){.trio-scen-grid{grid-template-columns:1fr}}
+.trio-scen{border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:10px;padding:13px 14px;background:#FCFBF8;display:flex;flex-direction:column;gap:7px}
+.trio-scen.base{border-top-color:var(--green)}
+.trio-scen.bull{border-top-color:#2D6A9F}
+.trio-scen.bear{border-top-color:#C43B3B}
+.trio-scen h5{margin:0;font-size:13.8px;font-weight:700;color:var(--ink);line-height:1.4}
+.trio-scen p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.68}
+.trio-scen p b{color:var(--ink)}
+.trio-scen.is-hidden{display:none}
+.trio-scen-grid.single{grid-template-columns:1fr}
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
+/* merged Germaine research tables: reflow instead of sideways scroll on phones */
+@media(max-width:680px){
+  .res-tbl-wrap{overflow:visible}
+  .res-tbl,.res-tbl-compact{min-width:0;font-size:11.5px}
+  .res-tbl th,.res-tbl td{white-space:normal;padding:6px 5px;word-break:break-word}
+  .res-tbl td.wrap{min-width:0}
+  .res-card{padding:16px 14px}
+  .vol-val{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.card-pulse{animation:none}.vol-bar{transition:none}}
+
 </style>
 </head>
 <body>
@@ -569,6 +663,8 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     <div class="ribbon" aria-label="宏观状态条">
       <span class="cap"><span class="sdot r"></span><span class="k">SPX</span><b class="mono">7,331.44</b><span class="mono neg">▽ −0.84%</span></span>
       <span class="cap"><span class="sdot r"></span><span class="k">US10Y</span><b class="mono">约 5.06%</b></span>
+      <span class="cap"><span class="sdot r"></span><span class="k">DXY</span><b class="mono">106.89</b><span class="mono mut">12/29</span></span>
+      <span class="cap"><span class="sdot r"></span><span class="k">USD/JPY</span><b class="mono">162.58</b><span class="mono mut">12/29</span></span>
       <span class="cap"><span class="sdot g"></span><span class="k">VIX</span><b class="mono">16.82</b></span>
       <span class="cap"><span class="sdot r"></span><span class="k">纳指</span><b class="mono">24,729.82</b><span class="mono neg">▽ −0.83%</span></span>
       <span class="cap"><span class="sdot r"></span><span class="k">道指</span><b class="mono">49,962.51</b><span class="mono neg">▽ −0.98%</span></span>
@@ -608,7 +704,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
         <button type="button" class="bench-chip" data-bench-toggle="sse" aria-pressed="true" style="color:#2E86AB"><i class="key-dash"></i><span class="bench-name">上证 −0.43%（3,599.02 → 3,583.57）</span></button>
       </div>
       <p class="footnote" id="equityPerTradeNote" hidden>逐笔轴：横轴为第几笔（按平仓顺序，第 1–17 笔每笔等宽），阶梯线为逐笔等权复利累计（每笔同等权重、不按实际仓位加权），非组合逐日净值，与日期轴组合累计约 +13.87% 口径不同、不可直接比较。基准无逐笔口径，逐笔轴下已隐藏四条基准线。阶梯不平滑：横段为上一笔累计、竖段为该笔带来的累计变化；最大一跳与最大一跌已标在图上，点按任一步可看该笔代号、单笔收益率与累计。SOXS 约 +23% 为约数，故终点约 +15.76% 为约数；同日多笔按流水逆序排列。</p>
-      <p class="footnote" id="equityDateNote">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。标普 500 为主基准（粗虚线、线尾标名与 −3.28%），超额只对标普计；纳指 −2.78%、恒生 −2.45%、上证 −0.43% 为次基准（幼浅虚线），点图例 chip 可开关。四条基准均按同一窗口起讫直连对比：10-30 归一化 0% → 12-30 终点，无中间逐日点、直段连接不平滑，只作起讫对比。横轴按交易日压缩：剔除周末与休市日，10-30 → 12-17 无逐日记录段再压缩显示（轴上以 // 标示），12-17 起逐个交易日展开。归因桥 12/29 → 12/30：ANTD 当日约 −4.22%，组合当日约 −0.47%，累计约 +13.87%（约数口径）；ANTD 累计浮盈贡献约 +0.86pp。已记录高位 12/21 约 +15.65%，现距高位 −1.78pp。</p>
+      <div id="equityDateNote"><p class="footnote">12/30 单日归因：ANTD 当日约 <b>−4.22%</b>，组合当日约 <b>−0.47%</b>、累计约 <b>+13.87%</b>（ANTD 累计浮盈贡献约 +0.86pp；距 12/21 高位 +15.65% 约 −1.78pp）。</p><details class="note-fold"><summary>查看统计口径与横轴压缩说明</summary><div class="fold-body">10-30 → 12-17 段无逐日记录，图中以虚线直线连接两端已知点，非逐日走势；12-17 起为已记录收市点逐点实线连接。标普 500 为主基准（粗虚线、线尾标名与 −3.28%），超额只对标普计；纳指 −2.78%、恒生 −2.45%、上证 −0.43% 为次基准（幼浅虚线），点图例 chip 可开关。四条基准均按同一窗口起讫直连对比：10-30 归一化 0% → 12-30 终点，无中间逐日点、直段连接不平滑，只作起讫对比。横轴按交易日压缩：剔除周末与休市日，10-30 → 12-17 无逐日记录段再压缩显示（轴上以 // 标示），12-17 起逐个交易日展开。归因桥 12/29 → 12/30：ANTD 当日约 −4.22%，组合当日约 −0.47%，累计约 +13.87%（约数口径）；ANTD 累计浮盈贡献约 +0.86pp。已记录高位 12/21 约 +15.65%，现距高位 −1.78pp。</div></details></div>
     </div>
 
     <div class="stack">
@@ -686,13 +782,13 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
             <span class="bullet-lab edge-r" data-bullet-lab="4.88"><span class="bl-k" style="color:var(--up)">目标减半区</span><span class="bl-v">$4.88–5.05</span></span>
           </div>
           <div class="kill-lines">
-            <p><span class="kk">事件／催化窗口</span>交易窗 12/28–1/04，抢跑 1/05 股份解禁（流通盘扩大约 +21.2%）；其后 1/19、2/02 再有解禁。</p>
-            <p><span class="kk">事前证伪线</span>止损双口径并列保留、尚未选定：ANT 逼空至 <b class="mono">175</b>（距现价约 +14.1%）；ANTD 硬止损 <b class="mono">$3.03–3.10</b>（相对入场约 −8% 至 −10%）。用户尚未选定采用哪一条。不再加仓。</p>
+            <p><span class="kk">事件／催化窗口</span>交易窗 12/28–1/04，抢跑 1/05 股份解禁（3.03 亿股，流通盘扩大约 +21.2%）；其后 1/19、2/02 再有解禁 <button type="button" class="jump-link" data-jump-research="card-5">见研究归档卡 5</button>。</p>
+            <p><span class="kk">事前证伪线</span>前置预警：ANT 放量（≥1.8 亿股）有效收稳 <b class="mono">$160–$161.87</b> 上方；止损双口径并列保留、尚未选定：ANT 逼空至 <b class="mono">175</b>（距现价约 +14.1%）；ANTD 硬止损 <b class="mono">$3.03–3.10</b>（相对入场约 −8% 至 −10%）。不再加仓。</p>
           </div>
         </div>
         <div class="holding">
           <div class="hold-head">
-            <span class="hold-ticker" style="font-family:'Noto Sans TC',sans-serif">现金</span>
+            <span class="hold-ticker" style="font-family:'Noto Sans SC',sans-serif">现金</span>
             <span class="pill slate">防御底仓层</span>
             <span class="hold-ret" style="color:var(--slate)">约 89.3%</span>
           </div>
@@ -795,59 +891,80 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
           <button type="button" data-mode-btn="radar" data-mode="3d" aria-pressed="false">3D</button>
         </span>
       </div>
-      <p class="footnote" style="margin:0 0 6px">红线＝52 周低（证伪参考）· 浅绿带＝目标狙击区 · 圆点＝12/30 最新收市 · 无狙击区者显示 52 周区间与距高幅度。每行细线为「52 周低 → 现价 → 52 周高」三锚点线，横轴是锚点顺序、不是时间轴，不代表逐日走势；ANT 只有现价与止损 $175 两锚点，以虚线连接。RKLB／PL 无 52 周锚点，只显示狙击区与现价。</p>
+      <p class="footnote" style="margin:0 0 6px">红线＝52 周低（证伪参考）· 浅绿带＝目标狙击区 · 圆点＝12/30 最新收市 · RKLB（$42.12–151.00）与 PL（$9.71–51.76）已补齐 52 周区间锚点。每行细线为「52 周低 → 现价 → 52 周高」三锚点线，横轴是锚点顺序、非逐日走势；ANT 只有现价与止损 $175 两锚点，以虚线连接。</p>
       <div id="radarViz"><div id="radarBody"></div></div>
     </div>
 
     <div class="grid2" style="margin-bottom:16px">
       <div class="card">
-        <div class="card-head"><h2>猎物池观察名单</h2><span class="card-hint">A 组短线 · B 组中长线</span></div>
+        <div class="card-head"><h2>猎物池观察名单</h2><span class="card-hint">A 组短线／事件 · B 组中长线</span></div>
         <div class="tbl-scroll"><table>
           <thead><tr><th>组别</th><th>标的</th><th>观察重点</th></tr></thead>
           <tbody>
-            <tr><td>A 组</td><td class="mono"><b>TSM</b></td><td>CoWoS 核心咽喉</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>ANT</b></td><td>现价 $153.37（12/30）；前置预警放量站稳 $160–161.87，硬止损 $175 <button type="button" class="jump-link" data-jump-research="card-5">归档卡 5</button></td></tr>
+            <tr><td>A 组</td><td class="mono"><b>CRCL</b></td><td><b>改归短线事件博弈</b> <button type="button" class="jump-link" data-jump-research="card-6">归档卡 6</button>：现价 $43.38（12/30）已跌穿 $45–50 区间下沿，博 1 月税损出清＋GENIUS Act 生效＋高息对冲；核心息受 Coinbase 分成与 OUSD 压制，不作中长线底仓，破 52 周低 $39.22 证伪</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>RKLB</b></td><td>太空运力咽喉 <button type="button" class="jump-link" data-jump-research="card-2">归档卡 2</button>；现价 $53.46（52 周高 $151 回调 −64.6%），落入 $50–56 狙击区</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>PL</b></td><td>太空数据标的 <button type="button" class="jump-link" data-jump-research="card-2">归档卡 2</button>；现价 $11.64（距高 −77.5%）落入 $11–12.80 狙击区，但含 $1.38B ATM 稀释与 FCF 转负风险，优先级次于 RKLB</td></tr>
+            <tr><td>A 组</td><td class="mono"><b>TSM</b></td><td>CoWoS 核心咽喉；现价 $341.38（52 周低 $286.38）</td></tr>
             <tr><td>A 组</td><td class="mono"><b>SNDK</b></td><td>跟踪 2027 年 NAND 报价分歧</td></tr>
             <tr><td>A 组</td><td class="mono"><b>VST</b></td><td>现价 $142.48，远高于 $115–120 偏好区；站稳约 $128＋PUCT 无恶化</td></tr>
-            <tr><td>A 组</td><td class="mono"><b>ANT</b></td><td>现价 $153.37；ANTD 止损线 $175，距止损约 +14.1%</td></tr>
             <tr><td>A 组</td><td class="mono"><b>NVDA</b></td><td>现价 $136.67，距 $200 Burry 观察位约 +46.3%，不追高</td></tr>
             <tr><td>A 组</td><td class="mono"><b>CEG</b></td><td>已通电数据中心瓶颈</td></tr>
-            <tr><td>A 组</td><td class="mono"><b>RKLB</b></td><td>太空赛道（见研究归档卡 2）；现价 $53.46，落入 $50–56 狙击区</td></tr>
-            <tr><td>A 组</td><td class="mono"><b>PL</b></td><td>太空赛道（见研究归档卡 2）；现价 $11.64，落入 $11.00–12.80 狙击区</td></tr>
-            <tr><td>B 组</td><td class="mono"><b>GOOG</b></td><td>2027E P/E 约 18×；GOOX 已清仓，现价 $278.39 贴近 $265–278 狙击区上沿</td></tr>
-            <tr><td>B 组</td><td class="mono"><b>AVGO</b></td><td>AVGG 已止盈清仓；出口管制法案后观察</td></tr>
-            <tr><td>B 组</td><td class="mono"><b>GLD + IBIT</b></td><td>12 月中下旬至 1 月初分批窗口</td></tr>
-            <tr><td>B 组</td><td class="mono"><b>MSTR</b></td><td>mNAV 曾低至 0.88 倍；不接飞刀，等 12 月中下旬窗口</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>GOOG</b></td><td>2027E P/E 约 18× · Wiz 网安收购＋Chrome PQC 催化 <button type="button" class="jump-link" data-jump-research="card-4">归档卡 4</button>；现价 $278.39 贴近 $265–278 狙击区上沿</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>AKAM / RBRK</b></td><td>网安后量子／微隔离低位备选（12/29 收 $122.00 / $149.42） <button type="button" class="jump-link" data-jump-research="card-4">归档卡 4</button></td></tr>
+            <tr><td>B 组</td><td class="mono"><b>AVGO</b></td><td>AVGG 已止盈清仓；出口管制法案生效后观察</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>GLD + IBIT</b></td><td>12 月中下旬至 1 月初分批窗口（现价 $322.23 / $27.30）</td></tr>
+            <tr><td>B 组</td><td class="mono"><b>MSTR</b></td><td>mNAV 曾低至 0.88 倍；不接飞刀，关注 BTC $48.9K 企稳（12/29 口径）</td></tr>
             <tr><td>B 组</td><td class="mono"><b>VCLT 等</b></td><td>投资级科技债观察池</td></tr>
-            <tr><td>B 组</td><td class="mono"><b>CRCL</b></td><td>年底税损盘，现价 $43.38 已跌穿 $45–50 区间下沿</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="card">
-        <div class="card-head"><h2>近期检验事件</h2><span class="card-hint">12/30 收市</span></div>
+        <div class="card-head"><h2>近期坐标与未来重磅日程</h2><span class="card-hint">滚动更新至 2027 年 1 月</span></div>
         <div class="tbl-scroll"><table>
-          <thead><tr><th>日期</th><th>事件</th></tr></thead>
+          <thead><tr><th>日期（美东）</th><th>事件与观察要点</th></tr></thead>
           <tbody>
             <tr><td class="mono">12/22</td><td>众议院 331–0 通过 AI 芯片出口管制法案；消费者信心 92.2（预期 101.9）</td></tr>
             <tr><td class="mono">12/23</td><td>GOOX 除息，官方派息 $1.6984／股，12/24 派付</td></tr>
             <tr><td class="mono">12/24</td><td>平安夜半日市：GOOX 以 $45.50 清仓；ANTD 以 $3.36 新开仓（开仓约 10%，现因浮盈升至约 10.7%，不再加仓），交易窗 12/28–1/04，止损 ANT 175</td></tr>
             <tr><td class="mono">12/28</td><td>收市：标普 7,418.97（−0.16%）、纳指 25,090.63（−0.38%）、道指 50,481.92（−0.11%）；ANTD 收 $3.61（当日约 +4.03%），现金约 89.3%</td></tr>
-            <tr><td class="mono">12/29</td><td>收市：标普 7,393.40（−0.34%）、纳指 24,936.33（−0.61%）、道指 50,455.94（−0.05%）、恒生 22,496.09（+0.50%）、上证 3,562.50（+0.25%）；50 日线下穿 200 日线（死叉），指数略低于 200 日线约 7,395；ANTD 收 $3.79（当日约 +4.99%），现金约 88.9%</td></tr>
-            <tr><td class="mono">12/30</td><td>收市：标普 7,331.44（−0.84%）、纳指 24,729.82（−0.83%）、道指 49,962.51（−0.98%）、恒生 22,723.81（+1.01%）、上证 3,583.57（+0.59%）；标普低于 200 日线约 7,395、高于 7,070 约 3.70%；ANTD 收 $3.63（当日约 −4.22%），现金约 89.3%</td></tr>
-            <tr><td>圣诞周</td><td>短交易周，流动性偏薄</td></tr>
+            <tr><td class="mono">12/29</td><td>标普收 7,393.40（−0.34%），50 日线下穿 200 日线死叉确认；ANT 撞 $160 Call Wall 回吐收 $150.34（量 0.64×）；ANTD 收 $3.79（+4.99%），现金约 88.9%</td></tr>
+            <tr><td class="mono">12/30</td><td>收市：标普 7,331.44（−0.84%）、纳指 24,729.82（−0.83%）、道指 49,962.51（−0.98%）、恒生 22,723.81（+1.01%）、上证 3,583.57（+0.59%）；标普低于 200 日线约 7,395、高于 7,070 约 3.70%；12 月 FOMC 纪要公布，多数官员仍预期 2027 年继续加息，US10Y 约 5.06%；ANT 收 $153.37，ANTD 收 $3.63（当日约 −4.22%），现金约 89.3%</td></tr>
+            <tr style="background:#FAF6ED"><td class="mono"><b>12/31</b></td><td><b>T-2：</b>2026 美国税务年度最后交易日（美股全日开市）＋周权集中结算；剩余养老金再平衡收官</td></tr>
+            <tr><td class="mono"><b>1/01</b></td><td>元旦美股休市；美国《2026 出口管制现代化法案》不经签署自动成法；《GENIUS Act》1 月生效</td></tr>
+            <tr style="background:#FBF3F3"><td class="mono"><b>1/04</b></td><td><b>T-1：</b>2027 税务年度首日，跨年递延交税获利盘闸门开启＋ANT 解禁前最后抢跑日</td></tr>
+            <tr style="background:#FBF3F3"><td class="mono"><b>1/05</b></td><td><b>T=0：</b>美东 6:00 AM 盘前 ANT 解禁最多 3.03 亿股（约 $464.7 亿，按 12/30 收市计，零指数买盘护盘）；其后 1/19、2/02 各再解禁 3.53 亿股</td></tr>
+            <tr><td class="mono"><b>1/26–27</b></td><td>2027 首次 FOMC 议息会议（高盛、瑞银均已改口预期再加息 25bp 至 4.25%–4.50%）</td></tr>
           </tbody>
         </table></div>
-        <p class="footnote">宏观座标：SPX 7,331.44（12/29 50 日线下穿 200 日线死叉，12/30 指数低于 200 日线约 7,395、高于 7,070 约 3.70%）· VIX 16.82 · US10Y 约 5.06%（仍在 5.05% 警戒位上方）· 布伦特（2月）$87.03 · WTI（2月）$76.36。</p>
+        <p class="footnote">宏观座标（12/30 收市）：SPX 7,331.44（12/29 双死叉确认，低于 200 日线约 7,395、高于 7,070 约 3.70%）· US10Y 约 5.06% · DXY 106.89（12/29，贴近 52 周高 106.93）· USD/JPY 162.58（12/29）· VIX 16.82 · 布伦特（2月）$87.03 · WTI（2月）$76.36。</p>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2><span class="sec">06</span>前瞻触发清单</h2><span class="card-hint">如果 — 就 · 状态截至 12/30 收市</span></div>
+      <div class="card-head"><h2><span class="sec">06</span>前瞻触发清单</h2><span class="card-hint">如果 — 就 · 对齐 12/30 收市与大行量化位 · 历史已完成项折叠归档</span></div>
       <div id="triggerBody"></div>
+      <div id="triggerArchive"></div>
     </div>
   </section>
 
   <!-- ============ RESEARCH ============ -->
   <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
+    <div class="res-cat-bar" id="researchCatBar" role="group" aria-label="研究主题筛选">
+      <span class="rc-label">研究目录快筛（共 10 篇）</span>
+      <div class="filters">
+        <button type="button" class="fbtn" data-rcat="all" aria-pressed="true">全部研究</button>
+        <button type="button" class="fbtn" data-rcat="quant" aria-pressed="false">量化实证</button>
+        <button type="button" class="fbtn" data-rcat="macro" aria-pressed="false">宏观与 AI 周期</button>
+        <button type="button" class="fbtn" data-rcat="stock" aria-pressed="false">个股与赛道拆解</button>
+      </div>
+    </div>
+    <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST START -->
+    <article class="res-card res-full" id="researchLockupStudy" data-rcard="card-5" data-cat="quant" aria-label="14 只明星科技股解禁量价 Python 实证回测"></article>
+    <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST END -->
+    <!-- RESEARCH STUDY: CRYPTO FINTECH TRIO START -->
+    <article class="res-card res-full" id="researchFintechTrio" data-rcard="card-6" data-cat="stock" aria-label="美国金融上链三强深拆：HOOD vs COIN vs CRCL"></article>
+    <!-- RESEARCH STUDY: CRYPTO FINTECH TRIO END -->
     <div class="research-grid" id="researchGrid"></div>
   </section>
 
@@ -1869,16 +1986,16 @@ renderJournal();
 
 /* radar */
 var radar=[
- {tick:"CRCL",name:"年底税损盘 · 已跌穿区间下沿",now:43.38,zone:[45,50],low:39.22,high:140.00},
- {tick:"GOOG",name:"B 组中长线 · 2027E P/E 约 18×",now:278.39,zone:[265,278],low:255.83,high:404.47},
+ {tick:"CRCL",name:"A 组短线事件博弈 · 1 月税损＋GENIUS Act · 破 $39.22 证伪",now:43.38,zone:[45,50],low:39.22,high:140.00},
+ {tick:"GOOG",name:"B 组中长线 · 2027E P/E 约 18× · Wiz 网安＋PQC 催化",now:278.39,zone:[265,278],low:255.83,high:404.47},
  {tick:"VST",name:"A 组 · 站稳约 $128＋PUCT 无恶化",now:142.48,zone:[115,120],low:110.89,high:182.56},
- {tick:"ANT",name:"做空标的 · 止损线 $175",now:153.37,zone:null,low:null,high:175,stop:175},
+ {tick:"ANT",name:"做空标的 · 前置预警 $160–161.87 · 硬止损 $175",now:153.37,zone:null,low:null,high:175,stop:175},
+ {tick:"RKLB",name:"太空运力咽喉 · 落入狙击区（距 52 周高 −64.6%）",now:53.46,zone:[50,56],low:42.12,high:151.00},
+ {tick:"PL",name:"太空赛道 · 落入狙击区（含 ATM 稀释，次于 RKLB）",now:11.64,zone:[11,12.8],low:9.71,high:51.76},
  {tick:"TSM",name:"CoWoS 核心咽喉",now:341.38,zone:null,low:286.38,high:487.47},
  {tick:"GLD",name:"分批窗口 12 月中下旬–1 月初",now:322.23,zone:null,low:313.96,high:509.70},
  {tick:"IBIT",name:"分批窗口 12 月中下旬–1 月初",now:27.30,zone:null,low:24.02,high:55.60},
- {tick:"MSTR",name:"mNAV 曾低至 0.88 倍 · 不接飞刀",now:62.42,zone:null,low:51.65,high:197.00},
- {tick:"RKLB",name:"太空赛道 · 落入狙击区",now:53.46,zone:[50,56],low:null,high:null},
- {tick:"PL",name:"太空赛道 · 落入狙击区",now:11.64,zone:[11,12.8],low:null,high:null}
+ {tick:"MSTR",name:"mNAV 曾低至 0.88 倍 · 不接飞刀",now:62.42,zone:null,low:51.65,high:197.00}
 ];
 (function(){
   $("#radarBody").innerHTML=radar.map(function(r){
@@ -1952,71 +2069,83 @@ var radar=[
 
 /* triggers */
 var triggers=[
- {st:"done",stTxt:"已触发",cond:"CRCL 跌入 $45–50 区间",now:"12/30 收 $43.38，已跌穿 $45–50 区间下沿（相对下沿 −3.6%）",after:"年底税损抛售区间，再考虑。"},
- {st:"near",stTxt:"接近",cond:"10 年期美债收益率升破 5.05–5.10% 且 PPI 确认偏热",now:"约 5.06%，已升穿 5.05% 警戒位、未及 5.10% 上沿；11 月 PPI 已于 12/15 公布",after:"小仓战术考虑 TMV，止损设于 4.95% 下方（条件未满足，现时不做）。"},
- {st:"wait",stTxt:"未触发",cond:"标普 500 跌破 7,070",now:"7,331.44（12/30 收市），高于 7,070 约 3.70%；12/29 50 日线下穿 200 日线（死叉），指数低于 200 日线约 7,395",after:"若再跌破 7,070，CTA 系统性沽售压力重启。"},
- {st:"wait",stTxt:"未触发",cond:"10 年期美债收益率跌破 4.80%",now:"约 5.06%，高于 4.80%",after:"利率主题下限触发，长债论点进一步确认。"},
- {st:"done",stTxt:"已触发",cond:"VIX 回落至 22 以下",now:"16.82，已低于 22",after:"右侧进场信号出现，优先分批布局无杠杆现货。"},
- {st:"wait",stTxt:"未触发",cond:"英伟达升近 $200 且情绪转乐观（Burry 观察位）",now:"收 $136.67，距 $200 仍需约 +46.3%",after:"情绪过热，不追高。"},
- {st:"done",stTxt:"已触发",cond:"黄仁勋国会听证（12/03 参议院公开、12/10 众议院情报委员会闭门）",now:"12/10 闭门听证已举行；12/14 新加坡收入回复期限已过，公开回复未见公布",after:"出口管制与芯片流向中国的说法，决定 NVDA 治理折价会否收窄。"},
- {st:"done",stTxt:"已触发",cond:"12 月 9 日 FOMC 与 AVGO 财报",now:"FOMC 已加息 25bp 至 4.00%–4.25%；AVGO 财报节点已过",after:"加息幅度已定案为 25bp；AVGO 澄清 TPU 订单传闻。"},
- {st:"near",stTxt:"接近",cond:"GLD／IBIT 分批买入窗口",now:"12 月中下旬至 2027 年 1 月初；12/30 GLD $322.23、IBIT $27.30",after:"押注 2027 年 2 月 TGA 流动性释放与实际利率回落。"},
- {st:"done",stTxt:"已触发",cond:"12/29 标普 50 日线下穿 200 日线（死叉确认）",now:"12/29 50 日线下穿 200 日线；12/30 标普收 7,331.44、低于 200 日线约 7,395（见研究归档卡 1）",after:"按回测先防夹空、严控杠杆多头，不杠杆抄底；斜率未转负前不按趋势反转处理。"},
- {st:"wait",stTxt:"未触发",cond:"12/30 Fed 会议纪要",now:"公布日为 12/30，鹰鸽措辞影响待看；US10Y 约 5.06%",after:"若纪要转鸽令 10 年期跌穿 4.95%，ANT 空头宏观逆转风险上升，复核 ANTD 仓位。"},
- {st:"near",stTxt:"接近",cond:"1/01 芯片出口管制立法包自动生效",now:"两院已通过（众议院 331–0）；总统表明不签署、容许 1/01 不经签署自动成法",after:"生效后观察中国反制与半导体链反应，现金底仓不追高。"},
- {st:"wait",stTxt:"未触发",cond:"1/05 ANT 约 3.03 亿股解禁",now:"流通盘扩大约 +21.2%；ANTD 交易窗 12/28–1/04，抢跑解禁；ANTD 浮盈约 +8.04%，距 +45% 至 +50% 评估减半线仍远",after:"解禁前按计划评估锁盈，不恋战至解禁日；浮盈 +45% 至 +50% 评估减半。"},
- {st:"wait",stTxt:"未触发",cond:"ANT 逼空至 175（ANTD 止损）",now:"ANT 收 $153.37，距止损线 175 约 +14.1%；ANTD 占约 10.7%，不再加仓，交易窗 12/28–1/04",after:"<b>ANTD 止损离场。</b>"}
+ {st:"done",stTxt:"已公布",cond:"12/30 Fed 12 月会议纪要",now:"纪要确认多数官员仍预期 2027 年继续加息；US10Y 约 5.06%，未跌穿 4.95% 宏观点",after:"纪要未转鸽，ANT 空头宏观顺风未逆转；若后续 10 年期跌穿 4.95%，即时复核 ANTD 仓位。"},
+ {st:"near",stTxt:"接近",cond:"1/01 芯片出口管制法案自动生效",now:"两院已通过（众议院 331–0）；总统不签署、容许 1/01 自动成法",after:"生效后观察中国反制与半导体链反应，不以杠杆工具追高。"},
+ {st:"near",stTxt:"接近",cond:"1/04 跨年递延交税获利盘解锁（T-1）",now:"2027 税务年度首日，叠加 ANT 1/05 解禁前最后抢跑日",after:"观察 ANT 是否率先放量（≥1.5×）跌穿 $145；若提前急挫须防次日解禁超卖反抽。"},
+ {st:"near",stTxt:"接近",cond:"1/05 ANT 约 3.03 亿股解禁（及 1/19、2/02 合计约 10 亿股）",now:"解禁前只剩 12/31、1/04 两个交易日，无指数被动买盘护盘；ANT 12/30 收 $153.37，ANTD 浮盈约 +8.04% <button type=\"button\" class=\"jump-link\" data-jump-research=\"card-5\">归档卡 5</button>",after:"<b>量能检验：</b>若 1/05 头两小时推算全日量能不足 1.5× 且企稳，按惜售剧本评估锁盈；浮盈达 +45% 至 +50%（$4.88–5.05）评估减半。"},
+ {st:"near",stTxt:"接近",cond:"强美元警戒：DXY 突破 107.0 / USD/JPY 逼近 163–165",now:"DXY 106.89（12/29，贴近 52 周高 106.93）、USD/JPY 162.58（12/29）；12/30 未更新",after:"强美元叠加美债破 5% 收紧金融条件；留意美日联合干预引发汇市剧震。"},
+ {st:"near",stTxt:"接近",cond:"10 年期美债收益率升破 5.05–5.10%",now:"12/30 约 5.06%，已穿 5.05% 警戒位、未破 5.10% 上沿",after:"若冲破 5.10%，高估值成长股折现再受压，防守底仓继续观望。"},
+ {st:"near",stTxt:"接近",cond:"GLD／IBIT 分批买入窗口（12 月中下旬–1 月初）",now:"12/30 GLD $322.23、IBIT $27.30；BTC 约 $48.9K（12/29 口径）",after:"押注 2027 年 2 月 TGA 流动性释放与实际利率见顶回落，仅用无杠杆现货分批。"},
+ {st:"done",stTxt:"已触发",cond:"12/29 标普 50 日线下穿 200 日线（双指数死叉确认）",now:"12/30 标普收 7,331.44，低于 200 日线约 7,395，但 200 日线斜率仍为正 <button type=\"button\" class=\"jump-link\" data-jump-research=\"card-1\">归档卡 1</button>",after:"按 76 年回测先防短期夹空、严禁杠杆抄底；斜率未转负前不按单边崩盘处理。"},
+ {st:"done",stTxt:"已触发",cond:"CRCL 跌入 $45–50 区间（改归 A 组短线事件博弈）",now:"12/30 收 $43.38，已跌穿区间下沿（相对下沿 −3.6%，距 52 周高约 −69.0%）；1 月税损出清＋GENIUS Act 生效＋高息对冲 <button type=\"button\" class=\"jump-link\" data-jump-research=\"card-6\">归档卡 6</button>",after:"仅作短线事件博弈，不作中长线底仓；若有效跌穿 <b>52 周低 $39.22</b> 立即证伪止损。"},
+ {st:"wait",stTxt:"未触发",cond:"标普向下跌穿 7,320（美银正转负 Gamma 悬崖）",now:"现 7,331.44（12/30），距 7,320 仅约 −0.16%；高盛长期 CTA 止损线在 7,159",after:"一旦跌穿 7,320 落入负 Gamma 区，系统性波动与抛压放大，空头顺风加速。"},
+ {st:"wait",stTxt:"未触发",cond:"标普 500 跌破 7,070（CTA 长线分水岭）",now:"7,331.44（12/30 收市），高于 7,070 约 3.70%",after:"若跌破 7,070，CTA 系统性沽售压力重启。"},
+ {st:"wait",stTxt:"未触发",cond:"标普向上突破 7,466（高盛中期 CTA 追买线）",now:"现 7,331.44，距 7,466 约 +1.8%（高盛短期线 7,349 现已失守）",after:"突破将触发 CTA 中期机械追买，短线提防夹空。"},
+ {st:"wait",stTxt:"未触发",cond:"ANT 前置证伪：放量（≥1.8 亿股）站稳 $160–$161.87 Call Wall 上方",now:"12/30 收 $153.37，距 $160 约 +4.3%；12/29 撞 $159.54 回落收 $150.34（量 1.12 亿股 / 0.64×）",after:"代表 Call Wall 被真资金打穿转支撑，解禁前抢跑空头逻辑率先证伪。"},
+ {st:"wait",stTxt:"未触发",cond:"ANT 逼空至 $175 或 ANTD 跌穿 $3.03–$3.10 硬止损区",now:"ANT 收 $153.37（距 $175 约 +14.1%）；ANTD 收 $3.63（成本 $3.36）；止损双口径尚未选定",after:"触发任一口径即止损离场，严守单笔杠杆尾损 −8% 至 −10% 硬封顶。"},
+ {st:"wait",stTxt:"未触发",cond:"1/26–27 FOMC 2027 首次议息会议",now:"联邦基金利率 4.00%–4.25%；高盛与瑞银均预期再加 25bp，债市已计价 22bp",after:"确认联储加息路径与 2027 流动性拐点。"},
+ {st:"wait",stTxt:"未触发",cond:"10 年期美债收益率跌破 4.80%",now:"现约 5.06%，高于 4.80%",after:"长债与防御资产下限触发，利率压力缓解。"},
+ {st:"wait",stTxt:"未触发",cond:"英伟达升近 $200（Burry 情绪观察位）",now:"收 $136.67，距 $200 仍需约 +46.3%",after:"情绪过热区间，不追高。"}
 ];
-$("#triggerBody").innerHTML=triggers.map(function(t){
+var archivedTriggers=[
+ {st:"done",stTxt:"已完结",cond:"12 月 9 日 FOMC 与 AVGO 财报",now:"FOMC 已加息 25bp 至 4.00%–4.25%；AVGO 财报节点已过",after:"加息幅度定案为 25bp；AVGO 澄清 TPU 订单传闻。"},
+ {st:"done",stTxt:"已完结",cond:"黄仁勋国会听证（12/03 参议院公开、12/10 众议院闭门）",now:"两场听证已举行；12/14 新加坡收入回复期限已过",after:"持续留意出口管制落地后对 NVDA 治理折价的影响。"},
+ {st:"done",stTxt:"已完结",cond:"VIX 回落至 22 以下",now:"现 16.82（12/30），已长期运行于 22 以下",after:"右侧信号已现，后续部署优先无杠杆现货。"}
+];
+function renderTrigRow(t){
   return '<div class="trig"><div class="trig-st"><span class="st '+t.st+'">'+t.stTxt+'</span></div>'
     +'<div class="trig-cond">'+t.cond+'</div><div class="trig-now">'+t.now+'</div><div class="trig-after">'+t.after+'</div></div>';
-}).join("");
+}
+$("#triggerBody").innerHTML=triggers.map(renderTrigRow).join("");
+if($("#triggerArchive")){
+  $("#triggerArchive").innerHTML='<details class="note-fold"><summary>已完结历史触发归档（'+archivedTriggers.length+' 条）</summary><div class="fold-body" style="padding-top:4px">'+archivedTriggers.map(renderTrigRow).join("")+'</div></details>';
+}
 
 /* research */
 var research=[
- {title:"HBM 与存储超级周期",tag:"主题一",
+ {id:"topic-1",cat:"macro",title:"HBM 与存储超级周期",tag:"主题一",
   facts:"SK 海力士计划 2027 年按季以现金向外部 AI 及半导体基金大额出资（金额与时间可调整），属对外投资而非直接扩充 HBM 产能；SNDK 跟踪 2027 年 NAND 报价分歧；TSM 为 CoWoS 核心咽喉，交期约 52–78 周。",
   logic:"HBM 景气现金流外溢至更广 AI 产业链，但供给端扩产节奏未见同步加速，瓶颈定价权仍在封装与存储龙头一方。",
   risk:"对外基金出资不能推断 HBM 供给更快放松；若 NAND 报价分歧向下收敛，存储链估值先受压。",
   kill:"CoWoS 交期明显缩短，或超大厂资本开支指引下修、出现大客户砍单——瓶颈论点即证伪。"},
- {title:"AI 资本开支与算力基建瓶颈",tag:"主题二",
+ {id:"topic-2",cat:"macro",title:"AI 资本开支与算力基建瓶颈",tag:"主题二",
   facts:"芯片出口管制立法包两院通过（众议院 331–0），总统表明不签署、容许 1/01 不经签署自动成法；纽约州数据中心法例：36MW 以上项目暂缓延长至 2027 年底并须投入社区基金；超大厂资本开支指引与 CoWoS 交期未变。",
   logic:"政策层由市级附例升级为州级成文法，电力与社区成本直接加到超大规模数据中心；关税休战延长至 2027 年 7 月 10 日，但不涵盖出口管制，两条线分开推进。",
   risk:"若最终条款门槛上调、项目迁往外州，增量约束有限；签署亦可能只是把既有管制成文化。",
   kill:"超大厂下修资本开支指引，或数据中心暂缓条款大幅软化——瓶颈收紧论点即证伪。"},
- {title:"联储利率路径与流动性",tag:"主题三",
-  facts:"US10Y 约 5.06%，仍在 5.05% 警戒位上方；VIX 16.82；SPX 7,331.44，12/29 50 日线下穿 200 日线死叉、12/30 指数低于 200 日线约 7,395、高于 7,070 约 3.70%；11 月核心 PCE 按年升至 3.4%；12/09 FOMC 加息 25bp 至 4.00%–4.25%。",
-  logic:"风险偏好回升但长端利率未同步放松，普涨更像薄市仓位与情绪修复；高估值成长股仍受长端利率约束，现金底仓保留选择权。",
-  risk:"标普跌破 7,070 将重启 CTA 系统性沽售；10 年期已升穿 5.05% 警戒位（约 5.06%），若再升破 5.10% 且 PPI 偏热，金融条件再收紧。",
-  kill:"10 年期跌破 4.80%（长债论点确认）或升破 5.10%（防御再升级）——任一方向突破即按触发清单执行。"},
- {title:"ANT 做空专题（ANTD −2×）",tag:"专题",
-  facts:"ANT 两日累升约 +15.57% 撞期权墙，市销率约 60.16 倍（远超中位 46.4 倍），TTM EPS 为负，Q3 算力成本占营收约 58%，近三月内部人净减持；1/05 解禁令流通盘扩大约 +21.2%，其后 1/19、2/02 再有解禁，且本轮无投行首评与指数被动买盘承接。12/30 ANT 收 $153.37，ANTD 浮盈约 +8.04%，距 +45% 至 +50% 评估减半线仍远。",
-  logic:"四组历史回测同指 12/28–1/04 窗口承压：鹰派高息年底大赢家回吐（17/17，中位 −6.94%）、圣诞薄市急升反转（12/12，中位 −11.23%）、解禁前抢跑（20/22，中位 −7.76%）、股债汇背离（80%）。仓位封顶约 10%、不再加仓。",
-  risk:"四组回测样本小、因子重叠，非四个独立证据；若发新模型、评级上调并突破期权墙，空头单日波幅可达双位数，逼空为主要尾部风险。",
-  kill:"ANT 逼空至 175 或 ANTD 跌穿 $3.03–3.10 硬止损区即离场；下行看 Zero-Gamma $139.51，浮盈 +45% 至 +50%（$4.88–5.05）评估减半。"},
- {title:"QQQ + SPY 双指数死叉 76 年三道闸门回测（1950–2026）",tag:"归档卡 1",verify:true,
+ {id:"topic-3",cat:"macro",title:"联储利率路径与流动性",tag:"主题三",
+  facts:"US10Y 约 5.06%，DXY 106.89（12/29），USD/JPY 162.58（12/29），VIX 16.82；SPX 7,331.44（12/29 50 日线下穿 200 日线死叉，12/30 低于 200 日线约 7,395、高于 7,070 约 3.70%）；11 月核心 PCE 按年升至 3.4%；12/09 FOMC 加息 25bp 至 4.00%–4.25%，12/30 纪要确认多数官员仍预期 2027 年继续加息，高盛与瑞银均已改口预期 1 月再加 25bp。",
+  logic:"长端利率与美元未放松，高估值成长股仍受高息约束；现金底仓保留选择权，薄市机械买盘只能修复、不能扭转利率定价。",
+  risk:"标普跌破 7,320 将落入负 Gamma 区间（下看高盛长期 CTA 线 7,159，7,070 为 CTA 长线分水岭）；若 10 年期冲破 5.10%，金融条件再收紧。",
+  kill:"10 年期跌破 4.80%（利率压力缓解）或升破 5.10%（防御升级）——任一方向突破即按触发清单执行。"},
+ {id:"topic-ant",cat:"stock",title:"ANT 做空专题（ANTD −2×）",tag:"专题",
+  facts:"ANT 12/29 撞 $160 Call Wall 回吐收 $150.34，12/30 收 $153.37；市销率约 60.16 倍（远超中位 46.4 倍），TTM EPS 为负，Q3 算力成本占营收约 58%，近三月内部人净减持，47 位分析师平均目标价仅 $149.08（12/29 口径）；1/05 解禁 3.03 亿股（流通盘扩大约 +21.2%），其后 1/19、2/02 各再解禁 3.53 亿股且无指数买盘护盘。12/30 ANTD 收 $3.63（成本 $3.36，浮盈约 +8.04%），距 +45% 至 +50% 评估减半线仍远。",
+  logic:"四组历史回测同指 12/28–1/04 窗口承压：鹰派高息年底大赢家回吐（17/17，中位 −6.94%）、圣诞薄市急升反转（12/12，中位 −11.23%）、解禁前抢跑（20/22，中位 −7.76%）、股债汇背离（80%）；归档卡 5 的 10 年 Python 实证亦显示 T-5→T-1 抢跑窗下跌率 85.7%（贝叶斯 77.8%）、峰值量能 85.7% 压至 T-1 至 T+1 爆发。仓位封顶约 10%、不再加仓。",
+  risk:"回测样本小、因子重叠，非独立证据；若发新模型、评级上调并放量突破 $160–161.87 期权墙，或 T=0 大股东惜售触发买事实逼空，单日波幅可达双位数，逼空为主要尾部风险。",
+  kill:"前置预警：放量（≥1.8 亿股）站稳 $160–161.87；止损双口径尚未选定：ANT 逼空至 $175 或 ANTD 跌穿 $3.03–3.10 硬止损区；下行看 Zero-Gamma $139.51，浮盈 +45% 至 +50%（$4.88–5.05）评估减半。"},
+ {id:"card-1",cat:"quant",title:"QQQ + SPY 双指数死叉 76 年三道闸门回测（1950–2026）",tag:"归档卡 1",verify:true,
   facts:"素材回测称：1999 年以来共 6 次双指数死叉，T+20 下跌率仅 33.3%；其中 200 日线斜率仍为正的 4 次，20 日内 0/4 下跌，60 日内最大反抽夹高中位达 +9.66%，连 2022 年真熊也先夹 +10.8%。素材同时指 QQQ 已于 12/15 死叉、200 日线斜率仍向上；标普 50 日线已于 12/29 下穿 200 日线。",
   logic:"死叉不等于必崩盘。200 日线斜率仍为正时，格局更像震荡分化而非趋势反转，首要风险是短期暴力夹空；但 2026 年底处联储加息周期，素材三道闸门中的第 ② 道已亮红灯——防夹空与严控杠杆多头要同时成立，严禁杠杆抄底。",
   risk:"双死叉样本仅 6 次、斜率转正子样本仅 4 次，小样本结论对单次事件的指示性有限；加息周期与历史多数样本的环境不同，回测的反抽规律未必重演。",
   kill:"若 200 日线斜率转负且双指数持续运行于其下，「震荡分化、夹空优先」的判断即证伪，转为趋势防御。"},
- {title:"太空赛道双强拆解：RKLB（全链条运力咽喉）vs PL（地球 10 年档案库）",tag:"归档卡 2",verify:true,
+ {id:"card-2",cat:"stock",title:"太空赛道双强拆解：RKLB（全链条运力咽喉）vs PL（地球 10 年档案库）",tag:"归档卡 2",verify:true,
   facts:"素材称 PL 已去泡沫 −75.7%：40x 估值泡沫、三重稀释、$1.38B 剩余 ATM 与 FCF 转负是主因，但仍握 $1.2B+ 订单，并有 Google 太空 TPU 测试。RKLB 则完成 $8B Iridium 收购、发射纪录 26/26 满分，合并后约 17.7x 2027E P/S，对比 PL 约 9.9x EV/Sales；Blue Origin 未上市（素材估值 $140B），且 AMZN 不持其股权。",
   logic:"PL 业务加速却大跌，拆解下来是估值与稀释的重定价，而非订单消失；RKLB 的溢价来自全链条运力咽喉与发射可靠性。两家一个是「低倍数 + 稀释压力」，一个是「高倍数 + 执行纪录」，不能只比倍数高低。",
   risk:"17.7x 为 P/S、9.9x 为 EV/Sales，口径不同不可直接横比；PL 的 ATM 剩余额度与 FCF 转负意味着稀释与融资压力未完，低倍数可能继续被稀释摊薄。",
   kill:"若 PL 订单迟迟无法转化为收入且 ATM 继续大额稀释，低估值修复论点证伪；若 RKLB 发射纪录中断或 Iridium 整合不及预期，其咽喉溢价须重估。"},
- {title:"跨年递延交税 + ANT 招股书解禁核数：真正考验在 12/30 → 1/05",tag:"归档卡 3",verify:true,
+ {id:"card-3",cat:"quant",title:"跨年递延交税 + ANT 招股书解禁核数：真正考验在 12/30 → 1/05",tag:"归档卡 3",verify:true,
   facts:"素材收录 33 年低量突破防过拟合回测，并按 SEC 424(b)(4) 招股书核数：纠正市场流传的 9.8 亿总股本说法，实际总股本 133.7–136.8 亿股；1/05 与 1/19 两批解禁合计 6.56 亿股、按素材计价逾 $1,000 亿，其中 1/05 一批 3.03 亿股，且失去 12/15 纳指 100 被动买盘保护。",
   logic:"跨年递延交税令获利盘倾向押后至新一年才兑现，12/28–12/31 更易震荡而非单边出货；真正的供给考验偏向 1/04–1/05——递延获利盘解锁与首批解禁扩大流通盘在同一窗口叠加。",
   risk:"解禁不等于必然卖出，实际抛压取决于持有人成本与意愿；总股本与解禁金额为素材核数，未逐项核实至招股书原文前，只作量级参考。",
   kill:"若 1/04–1/05 放量而价格承接强劲、不跌反稳，抛压后移的假设即证伪；若抛压提前在跨年前放量释放，时间窗判断同样作废。"},
- {title:"AI 资本开支分歧拆解 + 网安板块低位雷达",tag:"归档卡 4",verify:true,
-  facts:"素材称 56% 基金经理预期超大厂下调资本开支，但超大规模云厂 2027 年资本开支却扩至 $1.2T–$1.4T，预期与指引方向相反。网安板块普遍创历史新高之下，素材列出少数仍具安全边际的后量子／收购受益股：GOOG 收购 Wiz，以及 AKAM、CHKP、ESTC。",
+ {id:"card-4",cat:"stock",title:"AI 资本开支分歧拆解 + 网安板块低位雷达",tag:"归档卡 4",verify:true,
+  facts:"素材称 56% 基金经理预期超大厂下调资本开支，但超大规模云厂 2027 年资本开支却扩至 $1.2T–$1.4T，预期与指引方向相反。网安板块普遍创历史新高之下，素材列出少数仍具安全边际的后量子／收购受益股：GOOG 收购 Wiz，以及 AKAM、CHKP、ESTC、RBRK。",
   logic:"预期与指引的分歧本身就是仓位信号：若指引维持扩张，市场此前计入的下调预期需要回补。网安则是在高位板块中找相对低位——收购受益与后量子主题提供催化，但须逐只看估值而非追板块热度。",
   risk:"56% 的下调预期可能先于指引反映真实需求转弱，$1.2T–$1.4T 指引亦可再修；收购受益不等于估值便宜，名单本身不带价格锚，不能当作买入清单。",
   kill:"若云厂正式下修 2027 年资本开支指引至区间下沿以下，分歧回补论点证伪；网安名单股若业绩或指引转弱，低位雷达即剔除重估。"}
 ];
 $("#researchGrid").innerHTML=research.map(function(r){
-  return '<article class="res-card">'
+  return '<article class="res-card" data-rcard="'+r.id+'" data-cat="'+r.cat+'">'
     +(r.verify?'<div class="res-verify">素材回测 · 未逐项核实<span>以下数字来自素材回测，未逐项核实至 SEC 原文与原始数据</span></div>':'')
     +'<div class="res-head"><h3>'+r.title+'</h3><span class="pill slate">'+r.tag+'</span></div>'
     +'<div>'
@@ -2026,6 +2155,279 @@ $("#researchGrid").innerHTML=research.map(function(r){
     +'<div class="res-sec kill"><h4>客观证伪线</h4><p>'+r.kill+'</p></div>'
     +'</div></article>';
 }).join("");
+
+/* research category filter & cross-tab jump links */
+function setResearchCat(cat){
+  $$("#researchCatBar [data-rcat]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.rcat===cat?"true":"false");});
+  $$("#panel-research [data-cat]").forEach(function(el){
+    el.classList.toggle("is-hidden",cat!=="all"&&el.dataset.cat!==cat);
+  });
+}
+$$("#researchCatBar [data-rcat]").forEach(function(btn){
+  btn.addEventListener("click",function(){setResearchCat(btn.dataset.rcat);});
+});
+document.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-jump-research]");
+  if(!btn)return;
+  var targetId=btn.dataset.jumpResearch;
+  var tabBtn=$("#tab-research");
+  if(tabBtn){
+    $$("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b===tabBtn?"true":"false");});
+    $$(".panel").forEach(function(p){p.classList.toggle("active",p.id==="panel-research");});
+  }
+  setResearchCat("all");
+  var card=document.querySelector('#panel-research [data-rcard="'+targetId+'"]');
+  if(card){
+    card.scrollIntoView({behavior:"smooth",block:"start"});
+    card.classList.remove("card-pulse");
+    void card.offsetWidth;
+    card.classList.add("card-pulse");
+  }
+});
+
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST START */
+(function(){
+  var host=$("#researchLockupStudy");
+  if(!host)return;
+
+  var volProfile=[
+    {day:"T-5",sub:"前期观望",med:0.90,mean:0.88,quiet:"10/14 (71.4%)",surge:"0/14 (0.0%)",cls:""},
+    {day:"T-4",sub:"缩量阴跌",med:0.86,mean:1.01,quiet:"9/14 (64.3%)",surge:"2/14 (14.3%)",cls:""},
+    {day:"T-3",sub:"当前窗口",med:1.02,mean:1.20,quiet:"7/14 (50.0%)",surge:"4/14 (28.6%)",cls:"",hl:true},
+    {day:"T-2",sub:"开始放量",med:1.52,mean:1.76,quiet:"2/14 (14.3%)",surge:"7/14 (50.0%)",cls:"mid"},
+    {day:"T-1",sub:"抢跑尾声",med:1.44,mean:2.24,quiet:"2/14 (14.3%)",surge:"6/14 (42.9%)",cls:"mid"},
+    {day:"T=0",sub:"解禁当日",med:4.47,mean:5.72,quiet:"2/14 (14.3%)",surge:"11/14 (78.6%)",cls:"peak",peak:true},
+    {day:"T+1",sub:"余波换手",med:2.19,mean:3.05,quiet:"2/14 (14.3%)",surge:"10/14 (71.4%)",cls:"post"},
+    {day:"T+2",sub:"消化期",med:2.10,mean:2.24,quiet:"2/14 (14.3%)",surge:"11/14 (78.6%)",cls:"post"}
+  ];
+
+  var samples=[
+    {sym:"META",dt:"2012-11-14",grp:"up",m5m3:-6.16,m3m1:3.38,t0:12.59,m5m1:-2.98,m50:9.23,m5p3:11.97,mae:9.92,v3:"0.82×",v0:"4.43×",note:"前期破发腰斩，利空出尽反抽"},
+    {sym:"BABA",dt:"2015-03-18",grp:"up",m5m3:-0.16,m3m1:3.23,t0:0.11,m5m1:3.06,m50:3.17,m5p3:2.76,mae:4.83,v3:"0.86×",v0:"2.41×",note:"解禁当日平盘换手"},
+    {sym:"SNAP",dt:"2017-07-31",grp:"down",m5m3:-4.83,m3m1:3.06,t0:-1.01,m5m1:-1.92,m50:-2.91,m5p3:-8.17,mae:0.21,v3:"1.71×",v0:"3.86×",note:"放量后 3 日延续阴跌"},
+    {sym:"BYND",dt:"2019-10-29",grp:"down",m5m3:-4.42,m3m1:3.65,t0:-22.22,m5m1:-0.93,m50:-22.94,m5p3:-22.93,mae:1.66,v3:"1.99×",v0:"13.89×",note:"13.9 倍巨量砸盘，单日暴跌"},
+    {sym:"UBER",dt:"2019-11-06",grp:"down",m5m3:-7.05,m3m1:-10.68,t0:-3.85,m5m1:-16.98,m50:-20.18,m5p3:-19.59,mae:0.00,v3:"1.21×",v0:"15.13×",note:"抢跑加巨量释放，全程无反抽"},
+    {sym:"PLTR",dt:"2021-02-18",grp:"down",m5m3:-10.62,m3m1:-15.14,t0:-7.05,m5m1:-24.15,m50:-29.50,m5p3:-25.07,mae:0.78,v3:"0.88×",v0:"4.50×",note:"T-3 仍缩量，随后连跌近三成"},
+    {sym:"SNOW",dt:"2021-03-05",grp:"down",m5m3:4.26,m3m1:-7.98,t0:-3.72,m5m1:-4.06,m50:-7.63,m5p3:-12.50,mae:7.92,v3:"0.98×",v0:"6.98×",note:"先反抽再破位，T=0 放量近 7 倍"},
+    {sym:"RIVN",dt:"2022-05-09",grp:"down",m5m3:6.87,m3m1:-15.12,t0:-20.88,m5m1:-9.29,m50:-28.23,m5p3:-23.44,mae:7.99,v3:"1.06×",v0:"5.59×",note:"大股东解禁兑现，单日重挫"},
+    {sym:"CAVA",dt:"2023-12-12",grp:"up",m5m3:-7.54,m3m1:-2.55,t0:19.64,m5m1:-9.90,m50:7.79,m5p3:11.04,mae:8.15,v3:"1.11×",v0:"10.90×",note:"典型反例：抢跑跌近 10% 后当日逼空"},
+    {sym:"ARM",dt:"2024-03-12",grp:"up",m5m3:5.06,m3m1:-10.02,t0:2.18,m5m1:-5.47,m50:-3.41,m5p3:-5.30,mae:9.30,v3:"0.44×",v0:"0.56×",note:"软银惜售全程缩量，抢跑窗仍跌 10%"},
+    {sym:"RDDT",dt:"2024-08-09",grp:"down",m5m3:-5.59,m3m1:1.07,t0:-3.69,m5m1:-4.58,m50:-8.11,m5p3:-4.57,mae:2.69,v3:"2.47×",v0:"5.52×",note:"T=0 放量 5.5 倍回吐"},
+    {sym:"CRWV",dt:"2025-08-14",grp:"down",m5m3:15.44,m3m1:-15.75,t0:-15.50,m5m1:-2.74,m50:-17.82,m5p3:-23.28,mae:22.89,v3:"1.62×",v0:"4.26×",note:"先暴力夹空再连续两日重挫"},
+    {sym:"CRCL",dt:"2025-12-02",grp:"up",m5m3:-0.14,m3m1:4.54,t0:1.98,m5m1:4.40,m50:6.46,m5p3:17.71,mae:12.02,v3:"0.92×",v0:"0.96×",note:"缩量无抛压，解禁后走强"},
+    {sym:"SPCX",dt:"2026-12-09",grp:"up",m5m3:-5.62,m3m1:2.36,t0:2.11,m5m1:-3.39,m50:-1.35,m5p3:5.06,mae:0.64,v3:"0.69×",v0:"1.15×",note:"提前跌 5.6%，当日低量反弹"}
+  ];
+
+  function fmtPct(v,bold){
+    var cls=v<0?"neg":(v>0?"pos":"mut");
+    var txt=(v>0?"+":"")+(v<0?"−":"")+Math.abs(v).toFixed(2)+"%";
+    return '<span class="mono '+cls+'"'+(bold?' style="font-weight:700"':'')+'>'+txt+'</span>';
+  }
+
+  var maxV=4.6;
+  var barsHtml=volProfile.map(function(d){
+    var h=Math.max(12,Math.round(d.med/maxV*126));
+    return '<div class="vol-col"><span class="vol-val">'+d.med.toFixed(2)+'×</span><div class="vol-bar '+d.cls+'" style="height:'+h+'px" title="'+d.day+' 中位量能 '+d.med.toFixed(2)+'×（均值 '+d.mean.toFixed(2)+'×）"></div></div>';
+  }).join("");
+  var labsHtml=volProfile.map(function(d){
+    return '<div class="vol-lab">'+d.day+'<small>'+d.sub+'</small></div>';
+  }).join("");
+
+  var volRowsHtml=volProfile.map(function(d){
+    var rCls=d.peak?"hl-peak":(d.hl?"hl-row":"");
+    return '<tr class="'+rCls+'">'
+      +'<td class="mono"><b>'+d.day+'</b> <span class="mut" style="font-size:11.5px;font-weight:400">'+d.sub+'</span></td>'
+      +'<td class="r mono"><b>'+d.med.toFixed(2)+'×</b></td>'
+      +'<td class="r mono">'+d.mean.toFixed(2)+'×</td>'
+      +'<td class="r mono">'+d.quiet+'</td>'
+      +'<td class="r mono"><b>'+d.surge+'</b></td>'
+      +'</tr>';
+  }).join("");
+
+  host.innerHTML=''
+    +'<div class="res-verify verified">Python 实证回测 · 原始日线复核<span>数据源：Yahoo Finance 真实日线 OHLCV · 完整样本 N=14 · 有效独立年份 N_eff=10（2012–2026）· 研究口径截至 2026-12-29 收市 · 12/30 更新见首段</span></div>'
+    +'<div class="res-head"><h3>解禁前 3 日为何仍未放量抛售？14 只明星科技股 10 年解禁量价回测与 ANT 1/05 研究</h3><span class="pill green">归档卡 5 · 量化实证</span></div>'
+    +'<p class="res-lead"><b>研究核心问题：</b>ANT 在 12/29 盘中触碰 <b>$160 Call Wall</b>（高见 $159.54）后高位回吐 <b>−5.77%</b> 收 $150.34，但成交量仅 <b>1.12 亿股</b>（20 日均量 1.75 亿股的 <b>0.64 倍</b>），距离 1/05 盘前 3.03 亿股解禁仅剩 3 个完整交易日，表面却未见放量砸盘。本次研究从期权微观结构、美股跨年税务日历、10 年明星科技股真实日线回测与最新华尔街量化资金流四个维度做双向验证。<b>12/30 更新：</b>ANT 收 $153.37（+2.02%）、ANTD 收 $3.63（浮盈约 +8.04%），12 月 FOMC 纪要偏鹰、US10Y 约 5.06%；解禁前只剩 12/31、1/04 两个交易日。</p>'
+
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">方向一 · 期权墙机制</span><h4>为何撞 $160 Call Wall 全面回落</h4><p>12/24（$161.87）与 12/29（$159.54）两度遇阻。做市商在 $160 附近承接机构 Covered Call 形成正 Gamma 钉仓压制；末日周权冲关失败后，短线买盘止盈叠加 <b>Negative Call Vanna / Charm</b> 迫使做市商机械减仓对冲正股，在 0.64× 缩量薄市中放大回撤。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">方向二 · 3 日倒计时与税锁</span><h4>为何只剩 3 个交易日与两道时间闸</h4><p><b>12/30（T-3）</b>联储纪要已公布偏鹰 → <b>12/31（T-2）</b>2026 税务年终与周权到期 → 1/01 元旦休市（芯片管制法生效）→ <b>1/04（T-1）</b>2027 跨年递延交税获利盘解锁 → <b>1/05 6:00 AM ET（T=0）</b>正式解禁 3.03 亿股（名义市值约 $464.7 亿，按 12/30 收市计）。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">方向三 · 华尔街量化分歧</span><h4>机器被迫回补 vs 聪明钱防守做空</h4><p>高盛 Prime（12/28）显示对冲基金趁反弹净沽指数、净杠杆跌至一年第 6 百分位，高盛养老金买盘预测由 $630 亿腰斩至 $320 亿，摩通与瑞银将 2027 标普目标砍至 7,700；但高盛 CTA（7,349）与美银正 Gamma（7,320–7,625）在年底最后两日仍提供短期托底。</p></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>一、防过拟合统计校准（Rule 8 核心指标 · 样本 N=14 · 独立年份 N_eff=10）</h4><span>95% Clopper-Pearson 精确置信区间 · 贝叶斯 Beta(2,2) 校准 · 基准均量取 T-25 至 T-6</span></div>'
+    +'<div class="res-stat-grid">'
+      +'<div class="res-stat accent"><div class="rs-k">T-5 → T-1 解禁前抢跑窗</div><div class="rs-v">85.7% <small>12/14 下跌</small></div><div class="rs-sub">95% CP 区间 [57.2%, 98.2%] · 贝叶斯校准 <b>77.8%</b> · 中位收益 <b>−3.72%</b>（均值 −5.64%）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">T-5 → T=0 持有至解禁日收市</div><div class="rs-v">71.4% <small>10/14 下跌</small></div><div class="rs-sub">95% CP 区间 [41.9%, 91.6%] · 贝叶斯 <b>66.7%</b> · 独立年份聚簇 <b>7/10（70.0%）</b> · 中位 −5.52%</div></div>'
+      +'<div class="res-stat warn"><div class="rs-k">T-1 → T=0 仅解禁当日单日</div><div class="rs-v">57.1% <small>8/14 下跌</small></div><div class="rs-sub">95% CP 区间 [28.9%, 82.3%] · 贝叶斯 <b>55.6%</b> · 警惕超卖后当日空头回补反抽（如 CAVA +19.6%）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">空头途中最大不利夹高（MAE）</div><div class="rs-v">+6.38% <small>P75 +9.01%</small></div><div class="rs-sub">T-5 起极值 +22.89%（CRWV）；由 T-3 起中位 <b>+5.39%</b> / P75 <b>+6.43%</b>，折算 −2× 杠杆波幅可达 −10% 至 −13%</div></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>二、解禁前后成交量节奏实证（为何 T-3 普遍风平浪静）</h4><span>峰值成交量 12/14（85.7%）集中在 [T-1, T=0, T+1]，0/14 在 T-5 至 T-3 见顶</span></div>'
+    +'<div class="vol-chart-box">'
+      +'<div class="vol-bars" role="img" aria-label="14 只明星科技股解禁前后中位成交量倍数柱状图：T-5 为 0.90 倍，T-4 为 0.86 倍，T-3 为 1.02 倍，T-2 为 1.52 倍，T-1 为 1.44 倍，T=0 暴增至 4.47 倍，T+1 为 2.19 倍，T+2 为 2.10 倍">'+barsHtml+'</div>'
+      +'<div class="vol-labels">'+labsHtml+'</div>'
+      +'<p class="footnote">规律解读：T-5 至 T-3 内部人尚未合法解锁，真实卖盘无法落场，历史中位成交量仅 0.86×–1.02×，下跌多表现为「买盘观望下的缩量阴跌」；真正巨量换手 85.7% 压至 T-1 至 T+1 集中引爆，T=0 当日中位量能跃升至 <b>4.47 倍</b>（均值 5.72 倍）。</p>'
+    +'</div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl res-tbl-compact"><thead><tr>'
+      +'<th>相对解禁日</th><th class="r">中位成交量倍数</th><th class="r">均值成交量倍数</th><th class="r">缩量日（&lt;1.0×）</th><th class="r">显著放量（≥1.5×）</th>'
+      +'</tr></thead><tbody>'+volRowsHtml+'</tbody></table></div>'
+
+    +'<div class="res-filter-bar">'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>三、14 只明星科技股主力解禁回测完整样本（2012–2026）</h4><span>每只仅取 1 次主力解禁，覆盖 10 个独立年份</span></div>'
+      +'<div class="filters" id="lockupFilters">'
+        +'<button type="button" class="fbtn" data-lf="all" aria-pressed="true">全部 14 只</button>'
+        +'<button type="button" class="fbtn" data-lf="down" aria-pressed="false">解禁日下跌（8 只）</button>'
+        +'<button type="button" class="fbtn" data-lf="up" aria-pressed="false">解禁日反抽或惜售（6 只）</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl"><thead><tr>'
+      +'<th>标的</th><th>T=0 解禁日</th><th class="r">T-5→T-3</th><th class="r">T-3→T-1</th><th class="r">T=0 当日</th><th class="r">T-5→T-1</th><th class="r">T-5→T=0</th><th class="r">T-5→T+3</th><th class="r">空头 MAE</th><th class="r">量能 T-3→T=0</th><th>路径特征</th>'
+      +'</tr></thead><tbody id="lockupTblBody"></tbody></table></div>'
+    +'<p class="footnote">补充对照（早期分批解禁，不计入主样本免重复计数）：META 2012-08-16（90 日首波）T=0 跌 −6.27%、量 4.46×；SPCX 2026-08-06（首波）T-3→T-1 跌 −5.47% 但 T=0 弹 +6.14%；ANT 2026-12-15（首波）因叠加摩通估算 $187 亿纳指 100 被动买盘托底，T=0 反升 +4.88%、量仅 0.61×。本轮 1/05、1/19（3.53 亿股）、2/02（3.53 亿股）合计约 10 亿股已无指数被动买盘承接。</p>'
+
+    +'<div class="res-4grid">'
+      +'<div class="res-sec"><h4>硬事实座标（含 12 月底大行与空仓核数）</h4><p>ANT 12/29 收 $150.34、12/30 收 $153.37，47 位华尔街分析师平均 12 个月目标价仅 $149.08（中位 $150），市销率约 61 倍（TTM 营收 $352.8 亿）；空仓 12/15 增至 1.96 亿股（占流通盘 14.09%），但 Days to Cover 仅 0.85 日，尚未构成极低流动性逼空结构。宏观面：高盛经济部改口预期 1 月加息，10 年美债企稳 5.06%，大资金 12/23 单日买入 6.41 万张 1 月 VIX 19/22 Call Spread 对冲尾险。</p></div>'
+      +'<div class="res-sec"><h4>核心研究方向与时间窗推演</h4><p>12/31 仍处于 2026 税务年度且叠加年底 CTA 回补与约 $320 亿剩余养老金再平衡，ANT 维持缩量拉锯属历史正常轨迹；真正的双闸门叠加点在 <b>1/04（跨年延税获利盘解冻）→ 1/05（3.03 亿股无护盘解禁）</b>。此外，统计显示 T-5→T-1 抢跑胜率（85.7%，贝叶斯 77.8%）高于死守至 T=0 收市（71.4%，贝叶斯 66.7%），节律把控重于押注单日暴跌。</p></div>'
+      +'<div class="res-sec risk"><h4>反面风险（50/50 双向对照）</h4><p>样本中仍有 6/14 标的在 T=0 当日收涨：一是提前超卖后触发「买事实」空头回补（CAVA T-5→T-1 跌 −9.90% 后 T=0 单日暴涨 +19.64%）；二是大股东高度惜售、量能无法放大（ARM T=0 量仅 0.56×、CRCL 0.96×、SPCX 1.15×）。12/30 联储纪要偏鹰、标普收 7,331.44 未突破高盛中期 CTA 触发线 7,466；若后续突破，系统性买盘可能带来短线夹空。</p></div>'
+      +'<div class="res-sec kill"><h4>客观证伪线（Kill Switch）</h4><p><b>解禁前（12/31–1/04）：</b>若 ANT 放量（≥1.8 亿股）有效收稳 $160–$161.87 上方，说明 Call Wall 被真资金打穿转支撑，抢跑逻辑证伪；<b>解禁日（1/05）：</b>若开盘头两小时推算全日量能低于 1.5 倍且站稳前日收盘，按 ARM/SPCX 惜售剧本处理。大盘量化红线盯住 <b>SPX 7,466</b>（CTA 加仓）与 <b>SPX 7,320</b>（美银正转负 Gamma 临界位）。</p></div>'
+    +'</div>';
+
+  function renderLockupTable(filter){
+    var rows=samples.filter(function(s){return filter==="all"||s.grp===filter;});
+    $("#lockupTblBody").innerHTML=rows.map(function(s){
+      return '<tr>'
+        +'<td class="mono"><b>'+s.sym+'</b></td>'
+        +'<td class="mono mut">'+s.dt+'</td>'
+        +'<td class="r">'+fmtPct(s.m5m3)+'</td>'
+        +'<td class="r">'+fmtPct(s.m3m1)+'</td>'
+        +'<td class="r">'+fmtPct(s.t0,true)+'</td>'
+        +'<td class="r">'+fmtPct(s.m5m1)+'</td>'
+        +'<td class="r">'+fmtPct(s.m50,true)+'</td>'
+        +'<td class="r">'+fmtPct(s.m5p3)+'</td>'
+        +'<td class="r mono mut">+'+s.mae.toFixed(2)+'%</td>'
+        +'<td class="r mono">'+s.v3+' → <b>'+s.v0+'</b></td>'
+        +'<td style="white-space:normal;min-width:190px;color:var(--muted);font-size:12px">'+s.note+'</td>'
+        +'</tr>';
+    }).join("");
+  }
+  renderLockupTable("all");
+  $$("#lockupFilters .fbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      $$("#lockupFilters .fbtn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      renderLockupTable(btn.dataset.lf);
+    });
+  });
+})();
+/* RESEARCH STUDY: IPO LOCKUP BACKTEST END */
+
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO START */
+(function(){
+  var host=$("#researchFintechTrio");
+  if(!host)return;
+
+  var compRows=[
+    {k:"12/29 收盘（距 52 周高）",hood:"<b>$72.07</b>（−43.1%）",coin:"<b>$96.40</b>（−63.4%）",crcl:"<b>$45.03</b>（−67.8%）",note:"三者均历熊市深调，COIN 与 CRCL 回撤逾六成；CRCL 12/30 收 $43.38（距高约 −69.0%），HOOD／COIN 仍为 12/29 口径"},
+    {k:"市值 / 企业价值（EV）",hood:"<b>$64.90B</b> / $62.62B",coin:"$25.52B / $23.59B",crcl:"$11.55B / $9.87B",note:"HOOD 市值约为 COIN 的 2.54 倍、CRCL 的 5.62 倍"},
+    {k:"核心生态定位",hood:"C 端散户超级金融入口",coin:"机构托管金库＋链上执行层",crcl:"中立合规美元稳定币发行商",note:"商业本质完全不同，定价权由渠道与入口主导"},
+    {k:"Q3 2026 总营收（同比）",hood:"<b>$14.24 亿</b>（+12% / 扣加密 +30%）",coin:"$12.16 亿（−35%）",crcl:"$8.65 亿（含一次性 ARC 预售）",note:"HOOD 在加密收入跌 55% 下仍创历史营收新高"},
+    {k:"剥离杂项后真实经营利润",hood:"<b>TTM $23.2 亿（45.7%）</b>",coin:"Q3 $6,170 万（5.1%）",crcl:"Q3 约 $2,650 万（扣 $1.818 亿 ARC）",note:"COIN 账面 $7.19 亿净利含 $7.15 亿持币公允值重估"},
+    {k:"自由现金流（TTM）与利润率",hood:"<b>$30.1 亿（59.3%）</b>",coin:"$14.1 亿（OCF，Q3 SBC 占 57.5%）",crcl:"$7.41 亿（24.4%）",note:"HOOD 仅 2,900 名员工，人均创利 $68.4 万"},
+    {k:"资产负债表与稀释隐患",hood:"净现金 $2.28B；新发 $22 亿可转债",coin:"现金 $8.82B vs 债 $6.89B；回购 $12 亿",crcl:"自有现金 $1.70B、近零债；并购稀释",note:"CRCL 零债最干净；COIN 回购基本仅抵消高 SBC"},
+    {k:"FY27E P/E / EV÷27E 营收",hood:"<b>22.8×</b> / 9.20×（EPS +32.8%）",coin:"43.2× / 3.76×（EPS $2.23）",crcl:"36.6× / <b>2.73×</b>（EPS −9.4%）",note:"HOOD 远期 P/E 最低但 EV/S 与 P/B 最贵"},
+    {k:"P/B（市净率）与安全垫",hood:"6.44×（每股净资产 $11.10）",coin:"<b>1.83×</b>（每股净资产 $52.65）",crcl:"2.99×（每股净资产 $15.08）",note:"COIN 账面安全垫最厚，HOOD 估值最怕增速失速"},
+    {k:"华尔街中位目标价 vs 52 周低",hood:"$110（+52.6%）/ $61.26（−15.0%）",coin:"$151（+56.6%）/ $84.70（−12.1%）",crcl:"$68（+51.0%）/ $39.22（−12.9%）",note:"赔率（中位上行÷52W低）：COIN 4.67× > CRCL 3.95× > HOOD 3.51×"},
+    {k:"历史波动与 5 年 Beta",hood:"Beta 2.57；大盘回撤放大 2.2–3.7×",coin:"Beta 3.41；强绑定币市与高息",crcl:"250 日对 IBIT Beta 1.29×",note:"三者均属高波幅标的，不具备大盘熊市避风港属性"}
+  ];
+
+  var rowsHtml=compRows.map(function(r,idx){
+    var cls=(idx===4||idx===7||idx===9)?"hl-row":"";
+    return '<tr class="'+cls+'">'
+      +'<td class="wrap"><b>'+r.k+'</b></td>'
+      +'<td class="mono wrap">'+r.hood+'</td>'
+      +'<td class="mono wrap">'+r.coin+'</td>'
+      +'<td class="mono wrap">'+r.crcl+'</td>'
+      +'<td class="wrap mut" style="font-size:12px">'+r.note+'</td>'
+      +'</tr>';
+  }).join("");
+
+  var scenarios=[
+    {id:"base",cls:"base",tag:"情景 A · 2027 基准概率最高",rank:"胜率排序：HOOD > COIN > CRCL",rankCls:"",
+     title:"高息延续 ＋ 美股韧性震荡 ＋ 币市低位磨底",
+     body:"若 2027 年联储维持高息或小幅加息、美股未入深度熊市、比特币仍需时间消化泡沫：<b>HOOD 上涨概率居首</b>。其不依赖币市反转的内生盈利引擎（FY27E P/E 22.8×、EPS 预期 +32.8%、TTM 营业利润率 45.7%、12 个月净存款 $824 亿与 520 万 Gold 订户）在 14 条亿元级产线支撑下最具确定性；前提是 24 州诉讼未将体育预测合约一刀切封杀。"},
+    {id:"bull",cls:"bull",tag:"情景 B · 流动性反转与币市复苏",rank:"弹性排序：COIN > HOOD > CRCL",rankCls:"amber",
+     title:"2027 Q1 TGA 放水落地 ＋ BTC 重返 $65K+",
+     body:"若 2027 年初财政部 TGA 撞顶 $41.1 万亿债务上限被迫释水、叠加加密市场止跌反转：<b>COIN 赔率与弹性最大</b>。现价已自高点回撤 −63.4%、P/B 仅 1.83×、中位目标价对 52 周低点赔率达 <b>4.67×</b>（Beta 3.41），现货交易回暖＋Deribit 期权＋Base 代币化美股＋ETF 托管回流形成戴维斯双击；CRCL 虽会借 GENIUS Act（1/18 生效）与空头回补大弹，但 62.2% 分发抽成与 2027E EPS 下滑 −9.4% 限制中线高度。"},
+    {id:"bear",cls:"bear",tag:"情景 C · 宏观转熊或监管黑天鹅",rank:"风险警告：三者均无避险属性",rankCls:"red",
+     title:"美债破 5.10%+ 引爆美股熊市，或 24 州胜诉封杀事件合约",
+     body:"若触发「24 州封杀预测合约＋散户去杠杆」：<b>HOOD 面临估值与业绩双杀</b>（P/B 6.44×、EV/27E 营收 9.20×，11 月融资余额已现环比 −15% 降温信号，历史大盘回撤放大 2.2–3.7×）；若触发「币市二次探底」：<b>COIN</b> 面临 5.1% 薄利与圣诞 $8,600 万失窃后的信任考验，<b>CRCL</b> 则虽有高息对冲，但 USDC 流通量若续缩破 $65B 仍难独善其身。"}
+  ];
+
+  var scenHtml=scenarios.map(function(s){
+    return '<div class="trio-scen '+s.cls+'" data-trio-scen="'+s.id+'">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+        +'<span class="rd-tag" style="margin:0">'+s.tag+'</span>'
+        +'<span class="trio-rank '+s.rankCls+'">'+s.rank+'</span>'
+      +'</div>'
+      +'<h5>'+s.title+'</h5>'
+      +'<p>'+s.body+'</p>'
+      +'</div>';
+  }).join("");
+
+  host.innerHTML=''
+    +'<div class="res-verify verified">SEC 10-Q 取证审计 · 财报与市场数据复核<span>数据源：HOOD / COIN / CRCL Q3 2026 10-Q、HOOD 11 月营运数据、S&amp;P Global 共识 · 截至 2026-12-29 收盘</span></div>'
+    +'<div class="res-head"><h3>美国金融上链三强深拆：HOOD vs COIN vs CRCL（商业护城河、10-Q 取证与 2027 胜率情景矩阵）</h3><span class="pill green">归档卡 6 · 个股与赛道拆解</span></div>'
+    +'<p class="res-lead"><b>核心结论前置：</b>三间公司虽常被归为「加密金融概念」，实则分属完全不同的生态位——<b>HOOD</b> 是盈利杠杆极致的 <b>C 端散户超级入口</b>，<b>COIN</b> 是掌握渠道议价权与托管金库的 <b>B2B 机构底座</b>，<b>CRCL</b> 则是 <b>中立合规美元稳定币发行商</b>。按 2027 年维度拆解：<b>不赌币市反转、拼全年上涨概率，HOOD 排第一</b>；<b>若赌 2027 Q1 流动性释水与币市共振反转、拼回撤赔率与弹性，COIN 排第一</b>；<b>CRCL 渠道抽成锁死至 2029 年，定性为短线事件博弈筹码</b>。</p>'
+
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">HOOD · 散户超级入口</span><h4>跨资产现金牛，但压着 24 州诉讼</h4><p>Q3 加密营收暴跌 −55% 下总营收仍创新高 <b>$14.24 亿</b>（扣加密 +30%），TTM 营业利润率 <b>45.7%</b>、FCF <b>$30.1 亿</b>、FY27E P/E 仅 <b>22.8×</b>。核心死穴：跨党派 24–25 州起诉 CFTC 围剿体育预测合约（占 Q3 营收 12.2%），叠加 11 月融资余额环比跌 −15%。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">COIN · 华尔街链上底座</span><h4>USDC＋OUSD 两头下注，手握机构金库</h4><p>握有 OCC 联邦托管银行牌照、<b>81%</b> 美国加密 ETF 托管、Base 链代币化美股（已成交逾 $110 亿并新增 11 只贝莱德 iShares ETF）、Deribit 期权与银行 CaaS。核心死穴：Q3 真营业利润率仅 <b>5.1%</b>、高 SBC（占 OCF 57.5%）、及 12/25 圣诞 <b>$8,600 万</b> 库存储值失窃。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">CRCL · 合规稳定币发行商</span><h4>零债干净＋高息敏感，但渠道卡死利差</h4><p>USDC 结算约 <b>79%</b> 链上稳定币转账量，CPN 年化 TPV 达 $413 亿、率先获 OCC 信托牌照且资产负债表近零负债。核心死穴：<b>62.2%</b> 储备息付予渠道（单给 Coinbase 占 50.4% 且续约至 2029 年），扣一次性 ARC 预售后核心基建收入仅 <b>$2,550 万（3.73%）</b>。</p></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>一、三强核心财务、估值与赔率硬核对照（截至 2026-12-29 收盘）</h4><span>全部比率经 Python 复核 · 区分 GAAP 账面杂项与真实主业经营利润</span></div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl"><thead><tr>'
+      +'<th>对比维度</th><th>HOOD（Robinhood）</th><th>COIN（Coinbase）</th><th>CRCL（Circle）</th><th>取证与估值要点</th>'
+      +'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+
+    +'<div class="res-subhead"><h4>二、深度拆解：商业议价权、美国金融系统转型角色与 10-Q 暗雷</h4><span>穿透表面叙事，区分「底层最直接」与「实际最赚钱」</span></div>'
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 1 · 稳定币议价权真相</span><h4>为何底层发币商反被分销商压着打</h4><p>稳定币本质是 $1 = $1 的高度同质化商品，2027/01/18《GENIUS Act》生效后受保银行亦可合规发币。当底货无差异，定价权流向流量入口：Coinbase 既按续约至 2029 年的协议拿走平台内 <b>100%</b>＋平台外剩余 <b>50%</b> USDC 息差（Q3 实收 $3.313 亿），同时又是竞品 <b>Open USD（OUSD）</b> 五大创始方之一（联同 Visa、Mastercard、Stripe、Shopify，原生部署在 Base 链），形成双边对冲；而 USDC 链上调整后转账量 <b>69%</b> 亦跑在 Base 上。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 2 · COIN 五大金融转轨节点</span><h4>不止散户炒币，卡位美国链上清算</h4><p>① <b>联邦托管金库</b>：11/06 获 OCC 国家信托银行终批，托管美国现货加密 ETF 约 81% 资产（平台总资产 $3,766 亿，占全球市值 12.5%）；② <b>美股/ETF 上链</b>：Base 链已上线逾 200 只美股及 11 只 BlackRock iShares ETF 代币，收排序器费；③ <b>银行外包后端</b>：为 PNC、Citi、Moov 社区银行提供 Crypto-as-a-Service；④ <b>全资产衍生品</b>：$29 亿收购 Deribit＋预测市场年化破 $2 亿＋标普 500 席位；⑤ <b>AI 支付标准</b>：x402 协议累计逾 2.12 亿笔（45% 落于 Base）。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 3 · HOOD 增长飞轮 vs 口径审视</span><h4>高盈利杠杆下的两处隐形约束</h4><p>HOOD 拥有 2,880 万有资金账户、520 万 Gold 订户（+34%）、130 万 Gold Card、近 $50 亿银行存款及 RVI 私募基金，证明极强 C 端变现力。但取证须扣水分：① 净存款统计口径今年三度扩容（并入 TradePMR、WonderFi 及 Trump Accounts，10 月 $130 亿中含 Dell 家族一次性捐赠 <b>$60 亿</b>）；② 6 月新发 <b>$22 亿</b> 零息可转债带来潜在稀释；③ 交易（59.9%，期权占 43.2%）与利息（31.0%）绑定同一批活跃散户，美股转熊时易触发双杀。</p></div>'
+    +'</div>'
+
+    +'<div class="res-filter-bar">'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>三、2027 年上涨概率与赔率情景矩阵（条件化排序）</h4><span>不赌单边剧本，按宏观利率、币市周期与监管判决切换最优标的</span></div>'
+      +'<div class="filters" id="trioScenarioFilters">'
+        +'<button type="button" class="fbtn" data-ts="all" aria-pressed="true">全部情景（3 组）</button>'
+        +'<button type="button" class="fbtn" data-ts="base" aria-pressed="false">基准情景（HOOD 胜率高）</button>'
+        +'<button type="button" class="fbtn" data-ts="bull" aria-pressed="false">币市反转（COIN 弹性大）</button>'
+        +'<button type="button" class="fbtn" data-ts="bear" aria-pressed="false">转熊与监管冲击</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="trio-scen-grid" id="trioScenGrid">'+scenHtml+'</div>'
+
+    +'<div class="res-4grid">'
+      +'<div class="res-sec"><h4>2027 综合排序与配置定位</h4><p><b>上涨概率第一（稳健盈利增长）：HOOD</b>，前提是 24 州诉讼不封杀核心事件合约且美股无深熊；<b>赔率弹性第一（反转爆发力）：COIN</b>，前提是 2027 Q1 流动性释水带动 BTC 企稳回升；<b>事件筹码第三：CRCL</b>，在 CPN/Arc 非利息收入爆发前，不宜当作中长线底仓，只适合围着 1 月税损回补与 GENIUS Act 生效做波段。</p></div>'
+      +'<div class="res-sec"><h4>HOOD 验证与证伪座标</h4><p><b>验证：</b>2027/02 Q4 财报后融资余额止跌回稳、剔除一次性捐赠后月均净存款企稳 $60–80 亿、联邦法院守住事件合约管辖权、期权单张变现稳守 44 美分以上。<br><b>证伪红线：</b>法院颁布多州体育事件合约禁令；交易营收同比转负；技术面有效跌穿 52 周低位 <b>$61.26</b>。</p></div>'
+      +'<div class="res-sec risk"><h4>COIN 验证与证伪座标</h4><p><b>验证：</b>订阅与服务收入稳定占净营收 <b>≥50%</b>、Base 代币化美股与 Deribit 拉动 GAAP 营业利润率重上 <b>&gt;15%</b>、12/25 圣诞失窃后不再发生二次机构级安全事故、国会重启市场结构立法。<br><b>证伪红线：</b>再次爆发热钱包或托管安全事故；技术面有效跌穿 52 周低位 <b>$84.70</b>。</p></div>'
+      +'<div class="res-sec kill"><h4>CRCL 验证与证伪座标</h4><p><b>验证：</b>CPN 与 Arc 等非利息基建收入由 Q3 的 $2,550 万放量至单季破亿；USDC 流通量由 $68.2B 止跌重越 <b>$75B–$80B</b>；12/31 离任 CFO 交接平稳且无新一轮大额股票增发稀释。<br><b>证伪红线：</b>USDC 跌破 $65B 或高息对冲失效；技术面有效跌穿 52 周低位 <b>$39.22</b>。</p></div>'
+    +'</div>';
+
+  $$("#trioScenarioFilters .fbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var val=btn.dataset.ts;
+      $$("#trioScenarioFilters .fbtn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var grid=$("#trioScenGrid");
+      if(grid)grid.classList.toggle("single",val!=="all");
+      $$("#trioScenGrid [data-trio-scen]").forEach(function(el){
+        el.classList.toggle("is-hidden",val!=="all"&&el.dataset.trioScen!==val);
+      });
+    });
+  });
+})();
+/* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
 })();
 </script>
 </body>

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "owner": "mokmok222",
+  "window_start": "2026-10-30",
+  "benchmarks_start": {
+    "^GSPC": 7580.07,
+    "^IXIC": 25437.0,
+    "^HSI": 23294.42,
+    "000001.SS": 3599.02
+  },
+  "portfolio_model": {
+    "entry_date": "2026-12-24",
+    "base_nav_at_entry": 1.130173,
+    "cash_weight_at_entry": 0.90,
+    "recorded_peak_pct": 15.65,
+    "recorded_peak_date": "2026-12-21"
+  },
+  "active_positions": [
+    {
+      "ticker": "ANTD",
+      "name": "−2× 做空 Anthropic",
+      "buy_date": "2026-12-24",
+      "entry_price": 3.365,
+      "initial_weight": 0.10,
+      "leverage": -2,
+      "underlying": "ANT",
+      "stop_range": [3.03, 3.10],
+      "target_range": [4.88, 5.05],
+      "underlying_stop": 175.0,
+      "notes": "交易窗 12/28–1/04，抢跑 1/05 3.03 亿股解禁；仓位封顶、不再加仓"
+    }
+  ],
+  "radar_watchlist": [
+    {"tick": "CRCL", "name": "A 组短线事件博弈 · 1 月税损＋GENIUS Act · 破 $39.22 证伪", "zone": [45.0, 50.0], "low": 39.22, "high": 140.00, "stop": null},
+    {"tick": "GOOG", "name": "B 组中长线 · 2027E P/E 约 18× · Wiz 网安＋PQC 催化", "zone": [265.0, 278.0], "low": 255.83, "high": 404.47, "stop": null},
+    {"tick": "VST", "name": "A 组 · 站稳约 $128＋PUCT 无恶化", "zone": [115.0, 120.0], "low": 110.89, "high": 182.56, "stop": null},
+    {"tick": "ANT", "name": "做空标的 · 前置预警 $160–161.87 · 硬止损 $175", "zone": null, "low": null, "high": 175.0, "stop": 175.0},
+    {"tick": "RKLB", "name": "太空运力咽喉 · 52 周回撤超六成", "zone": [50.0, 56.0], "low": 42.12, "high": 151.00, "stop": null},
+    {"tick": "PL", "name": "太空赛道 · 含 ATM 稀释，次于 RKLB", "zone": [11.0, 12.8], "low": 9.71, "high": 51.76, "stop": null},
+    {"tick": "TSM", "name": "CoWoS 核心咽喉", "zone": null, "low": 286.38, "high": 487.47, "stop": null},
+    {"tick": "GLD", "name": "分批窗口 12 月中下旬–1 月初", "zone": null, "low": 313.96, "high": 509.70, "stop": null},
+    {"tick": "IBIT", "name": "分批窗口 12 月中下旬–1 月初", "zone": null, "low": 24.02, "high": 55.60, "stop": null},
+    {"tick": "MSTR", "name": "mNAV 曾低至 0.88 倍 · 不接飞刀", "zone": null, "low": 51.65, "high": 197.00, "stop": null}
+  ],
+  "extra_watchlist": ["NVDA", "AKAM", "RBRK", "COIN", "HOOD"],
+  "macro_tickers": {
+    "spx": "^GSPC",
+    "ixic": "^IXIC",
+    "dji": "^DJI",
+    "hsi": "^HSI",
+    "sse": "000001.SS",
+    "vix": "^VIX",
+    "us10y": "^TNX",
+    "dxy": "DX-Y.NYB",
+    "usdjpy": "JPY=X",
+    "brent": "BZ=F",
+    "wti": "CL=F"
+  }
+}

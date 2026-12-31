@@ -1,0 +1,377 @@
+{
+  "as_of_date": "2026-12-30",
+  "generated_at_utc": "2026-12-31T15:04:32Z",
+  "source": "github-actions-yahoo-v8",
+  "portfolio": {
+    "window_start": "2026-10-30",
+    "cum_return_pct": 13.91,
+    "daily_chg_pct": -0.47,
+    "excess_vs_spx_pp": 17.19,
+    "peak_return_pct": 15.65,
+    "peak_date": "2026-12-21",
+    "drawdown_from_peak_pp": -1.74,
+    "cash_weight_pct": 89.3,
+    "long_exposure_pct": 0.0,
+    "short_exposure_pct": -21.4,
+    "net_exposure_pct": -21.4,
+    "active_positions": [
+      {
+        "ticker": "ANTD",
+        "name": "−2× 做空 Anthropic",
+        "buy_date": "2026-12-24",
+        "entry_price": 3.365,
+        "close": 3.63,
+        "prev_close": 3.79,
+        "daily_chg_pct": -4.22,
+        "return_pct": 7.88,
+        "leverage": -2.0,
+        "initial_weight_pct": 10.0,
+        "underlying": "ANT",
+        "underlying_close": 153.37,
+        "underlying_chg_pct": 2.02,
+        "stop_range": [
+          3.03,
+          3.1
+        ],
+        "target_range": [
+          4.88,
+          5.05
+        ],
+        "underlying_stop": 175.0,
+        "notes": "交易窗 12/28–1/04，抢跑 1/05 3.03 亿股解禁；仓位封顶、不再加仓",
+        "weight_pct": 10.7,
+        "contribution_pp": 0.84
+      }
+    ]
+  },
+  "benchmarks": {
+    "spx": {
+      "symbol": "^GSPC",
+      "name": "标普 500",
+      "start": 7580.07,
+      "close": 7331.44,
+      "daily_chg_pct": -0.84,
+      "window_ret_pct": -3.28,
+      "date": "2026-12-30"
+    },
+    "nasdaq": {
+      "symbol": "^IXIC",
+      "name": "纳指",
+      "start": 25437.0,
+      "close": 24729.82,
+      "daily_chg_pct": -0.83,
+      "window_ret_pct": -2.78,
+      "date": "2026-12-30"
+    },
+    "hsi": {
+      "symbol": "^HSI",
+      "name": "恒生",
+      "start": 23294.42,
+      "close": 22773.48,
+      "daily_chg_pct": 0.22,
+      "window_ret_pct": -2.24,
+      "date": "2026-12-30"
+    },
+    "sse": {
+      "symbol": "000001.SS",
+      "name": "上证",
+      "start": 3599.02,
+      "close": 3610.97,
+      "daily_chg_pct": 0.76,
+      "window_ret_pct": 0.33,
+      "date": "2026-12-30"
+    }
+  },
+  "macro": {
+    "spx": {
+      "symbol": "^GSPC",
+      "close": 7331.44,
+      "chg_pct": -0.84,
+      "date": "2026-12-30"
+    },
+    "ixic": {
+      "symbol": "^IXIC",
+      "close": 24729.82,
+      "chg_pct": -0.83,
+      "date": "2026-12-30"
+    },
+    "dji": {
+      "symbol": "^DJI",
+      "close": 49962.51,
+      "chg_pct": -0.98,
+      "date": "2026-12-30"
+    },
+    "hsi": {
+      "symbol": "^HSI",
+      "close": 22773.48,
+      "chg_pct": 0.22,
+      "date": "2026-12-30"
+    },
+    "sse": {
+      "symbol": "000001.SS",
+      "close": 3610.97,
+      "chg_pct": 0.76,
+      "date": "2026-12-30"
+    },
+    "vix": {
+      "symbol": "^VIX",
+      "close": 16.82,
+      "chg_pct": 8.17,
+      "date": "2026-12-30"
+    },
+    "us10y": {
+      "symbol": "^TNX",
+      "close": 5.06,
+      "chg_pct": -0.16,
+      "date": "2026-12-30"
+    },
+    "dxy": {
+      "symbol": "DX-Y.NYB",
+      "close": 107.0,
+      "chg_pct": 0.18,
+      "date": "2026-12-30"
+    },
+    "usdjpy": {
+      "symbol": "JPY=X",
+      "close": 162.77,
+      "chg_pct": 0.02,
+      "date": "2026-12-30"
+    },
+    "brent": {
+      "symbol": "BZ=F",
+      "close": 88.99,
+      "chg_pct": 2.25,
+      "date": "2026-12-31"
+    },
+    "wti": {
+      "symbol": "CL=F",
+      "close": 80.39,
+      "chg_pct": 5.28,
+      "date": "2026-12-31"
+    }
+  },
+  "radar": [
+    {
+      "tick": "CRCL",
+      "name": "A 组短线事件博弈 · 1 月税损＋GENIUS Act · 破 $39.22 证伪",
+      "now": 43.38,
+      "chg_pct": -3.66,
+      "date": "2026-12-30",
+      "zone": [
+        45.0,
+        50.0
+      ],
+      "low": 39.22,
+      "high": 140.0,
+      "stop": null,
+      "dd_from_high_pct": -69.0
+    },
+    {
+      "tick": "GOOG",
+      "name": "B 组中长线 · 2027E P/E 约 18× · Wiz 网安＋PQC 催化",
+      "now": 278.39,
+      "chg_pct": -1.19,
+      "date": "2026-12-30",
+      "zone": [
+        265.0,
+        278.0
+      ],
+      "low": 255.82,
+      "high": 404.47,
+      "stop": null,
+      "dd_from_high_pct": -31.2
+    },
+    {
+      "tick": "VST",
+      "name": "A 组 · 站稳约 $128＋PUCT 无恶化",
+      "now": 142.48,
+      "chg_pct": -2.95,
+      "date": "2026-12-30",
+      "zone": [
+        115.0,
+        120.0
+      ],
+      "low": 110.89,
+      "high": 182.56,
+      "stop": null,
+      "dd_from_high_pct": -22.0
+    },
+    {
+      "tick": "ANT",
+      "name": "做空标的 · 前置预警 $160–161.87 · 硬止损 $175",
+      "now": 153.37,
+      "chg_pct": 2.02,
+      "date": "2026-12-30",
+      "zone": null,
+      "low": null,
+      "high": 175.0,
+      "stop": 175.0,
+      "dd_from_high_pct": -12.4
+    },
+    {
+      "tick": "RKLB",
+      "name": "太空运力咽喉 · 52 周回撤超六成",
+      "now": 53.46,
+      "chg_pct": -0.39,
+      "date": "2026-12-30",
+      "zone": [
+        50.0,
+        56.0
+      ],
+      "low": 42.12,
+      "high": 151.0,
+      "stop": null,
+      "dd_from_high_pct": -64.6
+    },
+    {
+      "tick": "PL",
+      "name": "太空赛道 · 含 ATM 稀释，次于 RKLB",
+      "now": 11.64,
+      "chg_pct": -2.18,
+      "date": "2026-12-30",
+      "zone": [
+        11.0,
+        12.8
+      ],
+      "low": 9.71,
+      "high": 51.76,
+      "stop": null,
+      "dd_from_high_pct": -77.5
+    },
+    {
+      "tick": "TSM",
+      "name": "CoWoS 核心咽喉",
+      "now": 341.38,
+      "chg_pct": -0.35,
+      "date": "2026-12-30",
+      "zone": null,
+      "low": 286.38,
+      "high": 487.47,
+      "stop": null,
+      "dd_from_high_pct": -30.0
+    },
+    {
+      "tick": "GLD",
+      "name": "分批窗口 12 月中下旬–1 月初",
+      "now": 322.23,
+      "chg_pct": -0.62,
+      "date": "2026-12-30",
+      "zone": null,
+      "low": 313.96,
+      "high": 509.7,
+      "stop": null,
+      "dd_from_high_pct": -36.8
+    },
+    {
+      "tick": "IBIT",
+      "name": "分批窗口 12 月中下旬–1 月初",
+      "now": 27.3,
+      "chg_pct": 0.7,
+      "date": "2026-12-30",
+      "zone": null,
+      "low": 24.02,
+      "high": 55.6,
+      "stop": null,
+      "dd_from_high_pct": -50.9
+    },
+    {
+      "tick": "MSTR",
+      "name": "mNAV 曾低至 0.88 倍 · 不接飞刀",
+      "now": 62.42,
+      "chg_pct": -0.3,
+      "date": "2026-12-30",
+      "zone": null,
+      "low": 51.65,
+      "high": 197.0,
+      "stop": null,
+      "dd_from_high_pct": -68.3
+    }
+  ],
+  "extra_watchlist": {
+    "NVDA": {
+      "close": 136.67,
+      "chg_pct": -2.46,
+      "date": "2026-12-30"
+    },
+    "AKAM": {
+      "close": 125.32,
+      "chg_pct": 2.72,
+      "date": "2026-12-30"
+    },
+    "RBRK": {
+      "close": 164.62,
+      "chg_pct": 10.17,
+      "date": "2026-12-30"
+    },
+    "COIN": {
+      "close": 93.3,
+      "chg_pct": -3.22,
+      "date": "2026-12-30"
+    },
+    "HOOD": {
+      "close": 70.28,
+      "chg_pct": -2.48,
+      "date": "2026-12-30"
+    }
+  },
+  "nav_history": [
+    {
+      "date": "2026-10-30",
+      "d": "10/30",
+      "v": 0.0,
+      "label": "窗口起点（归一化）"
+    },
+    {
+      "date": "2026-12-17",
+      "d": "12/17",
+      "v": 12.4
+    },
+    {
+      "date": "2026-12-18",
+      "d": "12/18",
+      "v": 13.16
+    },
+    {
+      "date": "2026-12-21",
+      "d": "12/21",
+      "v": 15.65
+    },
+    {
+      "date": "2026-12-22",
+      "d": "12/22",
+      "v": 12.78,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-23",
+      "d": "12/23",
+      "v": 12.74,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-24",
+      "d": "12/24",
+      "v": 13.37,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-28",
+      "d": "12/28",
+      "v": 13.84,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-29",
+      "d": "12/29",
+      "v": 14.41,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-30",
+      "d": "12/30",
+      "v": 13.91,
+      "approx": 1
+    }
+  ],
+  "fetch_errors": []
+}

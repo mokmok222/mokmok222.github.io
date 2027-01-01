@@ -1,12 +1,12 @@
 {
-  "as_of_date": "2026-12-30",
-  "generated_at_utc": "2026-12-31T15:10:26Z",
+  "as_of_date": "2026-12-31",
+  "generated_at_utc": "2027-01-01T01:41:16Z",
   "source": "github-actions-yahoo-v8",
   "portfolio": {
     "window_start": "2026-10-30",
     "cum_return_pct": 13.91,
     "daily_chg_pct": -0.47,
-    "excess_vs_spx_pp": 17.19,
+    "excess_vs_spx_pp": 18.06,
     "peak_return_pct": 15.65,
     "peak_date": "2026-12-21",
     "drawdown_from_peak_pp": -1.74,
@@ -49,104 +49,104 @@
       "symbol": "^GSPC",
       "name": "标普 500",
       "start": 7580.07,
-      "close": 7331.44,
-      "daily_chg_pct": -0.84,
-      "window_ret_pct": -3.28,
-      "date": "2026-12-30"
+      "close": 7265.61,
+      "daily_chg_pct": -0.9,
+      "window_ret_pct": -4.15,
+      "date": "2026-12-31"
     },
     "nasdaq": {
       "symbol": "^IXIC",
       "name": "纳指",
       "start": 25437.0,
-      "close": 24729.82,
-      "daily_chg_pct": -0.83,
-      "window_ret_pct": -2.78,
-      "date": "2026-12-30"
+      "close": 24493.17,
+      "daily_chg_pct": -0.96,
+      "window_ret_pct": -3.71,
+      "date": "2026-12-31"
     },
     "hsi": {
       "symbol": "^HSI",
       "name": "恒生",
       "start": 23294.42,
-      "close": 22773.48,
-      "daily_chg_pct": 0.22,
-      "window_ret_pct": -2.24,
-      "date": "2026-12-30"
+      "close": 22723.81,
+      "daily_chg_pct": 1.01,
+      "window_ret_pct": -2.45,
+      "date": "2026-12-29"
     },
     "sse": {
       "symbol": "000001.SS",
       "name": "上证",
       "start": 3599.02,
-      "close": 3610.97,
-      "daily_chg_pct": 0.76,
-      "window_ret_pct": 0.33,
-      "date": "2026-12-30"
+      "close": 3583.57,
+      "daily_chg_pct": 0.59,
+      "window_ret_pct": -0.43,
+      "date": "2026-12-29"
     }
   },
   "macro": {
     "spx": {
       "symbol": "^GSPC",
-      "close": 7331.44,
-      "chg_pct": -0.84,
-      "date": "2026-12-30"
+      "close": 7265.61,
+      "chg_pct": -0.9,
+      "date": "2026-12-31"
     },
     "ixic": {
       "symbol": "^IXIC",
-      "close": 24729.82,
-      "chg_pct": -0.83,
-      "date": "2026-12-30"
+      "close": 24493.17,
+      "chg_pct": -0.96,
+      "date": "2026-12-31"
     },
     "dji": {
       "symbol": "^DJI",
-      "close": 49962.51,
-      "chg_pct": -0.98,
-      "date": "2026-12-30"
+      "close": 49520.78,
+      "chg_pct": -0.88,
+      "date": "2026-12-31"
     },
     "hsi": {
       "symbol": "^HSI",
-      "close": 22773.48,
-      "chg_pct": 0.22,
-      "date": "2026-12-30"
+      "close": 22723.81,
+      "chg_pct": 1.01,
+      "date": "2026-12-29"
     },
     "sse": {
       "symbol": "000001.SS",
-      "close": 3610.97,
-      "chg_pct": 0.76,
-      "date": "2026-12-30"
+      "close": 3583.57,
+      "chg_pct": 0.59,
+      "date": "2026-12-29"
     },
     "vix": {
       "symbol": "^VIX",
-      "close": 16.82,
-      "chg_pct": 8.17,
-      "date": "2026-12-30"
+      "close": 17.69,
+      "chg_pct": 5.17,
+      "date": "2026-12-31"
     },
     "us10y": {
       "symbol": "^TNX",
-      "close": 5.06,
-      "chg_pct": -0.16,
-      "date": "2026-12-30"
+      "close": 5.2,
+      "chg_pct": 2.85,
+      "date": "2026-12-31"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
-      "close": 107.0,
-      "chg_pct": 0.18,
-      "date": "2026-12-30"
+      "close": 107.45,
+      "chg_pct": 0.42,
+      "date": "2026-12-31"
     },
     "usdjpy": {
       "symbol": "JPY=X",
-      "close": 162.76,
-      "chg_pct": 0.01,
+      "close": 162.43,
+      "chg_pct": -0.19,
       "date": "2026-12-30"
     },
     "brent": {
       "symbol": "BZ=F",
-      "close": 88.99,
-      "chg_pct": 2.25,
+      "close": 90.26,
+      "chg_pct": 3.71,
       "date": "2026-12-31"
     },
     "wti": {
       "symbol": "CL=F",
-      "close": 80.39,
-      "chg_pct": 5.28,
+      "close": 80.64,
+      "chg_pct": 5.61,
       "date": "2026-12-31"
     }
   },
@@ -369,6 +369,12 @@
     {
       "date": "2026-12-30",
       "d": "12/30",
+      "v": 13.91,
+      "approx": 1
+    },
+    {
+      "date": "2026-12-31",
+      "d": "12/31",
       "v": 13.91,
       "approx": 1
     }

@@ -3,6 +3,8 @@
 "use strict";
 
 var API_URL="https://api.hyperliquid.xyz/info";
+var SNAPSHOT_RAW_URL="https://raw.githubusercontent.com/mokmok222/mokmok222.github.io/data-live/offhours_live.json";
+var SNAPSHOT_API_URL="https://api.github.com/repos/mokmok222/mokmok222.github.io/contents/offhours_live.json?ref=data-live";
 var REFRESH_MS=30000;
 var THIN_VOL_USD=1000000;
 var WIDE_SPREAD_PCT=0.15;
@@ -68,8 +70,11 @@ var state={
   dailyMarket:null,
   markets:{xyz:{},core:{}},
   lastFetchAt:null,
+  snapshotAt:null,
+  sourceMode:"", /* direct | snapshot */
   status:"idle", /* idle | loading | ok | err */
   errorMsg:"",
+  directErr:"",
   autoRefresh:true,
   filterGroup:"all",
   sortBy:"default",
@@ -358,6 +363,54 @@ function getRadarItem(tick){
   return null;
 }
 
+function buildMarketEntry(rawName,maxLeverage,c){
+  var markPx=parseFloat(c.markPx);
+  var oraclePx=parseFloat(c.oraclePx);
+  var prevDayPx=parseFloat(c.prevDayPx);
+  var midPx=c.midPx!=null?parseFloat(c.midPx):NaN;
+  var dayNtlVlm=parseFloat(c.dayNtlVlm);
+  var oiBase=parseFloat(c.openInterest);
+  var oiUsd=(isFinite(oiBase)&&isFinite(markPx))?oiBase*markPx:NaN;
+  var fundingHr=parseFloat(c.funding);
+  var fundingApr=isFinite(fundingHr)?fundingHr*8760*100:NaN;
+  var spreadPct=NaN;
+  if(Array.isArray(c.impactPxs)&&c.impactPxs.length>=2&&isFinite(markPx)&&markPx>0){
+    var p0=parseFloat(c.impactPxs[0]);
+    var p1=parseFloat(c.impactPxs[1]);
+    if(isFinite(p0)&&isFinite(p1)){
+      spreadPct=(Math.abs(p1-p0)/markPx)*100;
+    }
+  }
+  var basisBps=(isFinite(markPx)&&isFinite(oraclePx)&&oraclePx>0)?((markPx-oraclePx)/oraclePx)*10000:NaN;
+  var chg24h=(isFinite(markPx)&&isFinite(prevDayPx)&&prevDayPx>0)?((markPx/prevDayPx)-1)*100:NaN;
+  var isThin=(!isFinite(dayNtlVlm)||dayNtlVlm<THIN_VOL_USD)||(isFinite(spreadPct)&&spreadPct>WIDE_SPREAD_PCT);
+  return {
+    name:rawName,
+    maxLeverage:maxLeverage,
+    markPx:markPx,
+    oraclePx:oraclePx,
+    midPx:midPx,
+    prevDayPx:prevDayPx,
+    dayNtlVlm:dayNtlVlm,
+    oiUsd:oiUsd,
+    fundingHr:fundingHr,
+    fundingApr:fundingApr,
+    spreadPct:spreadPct,
+    basisBps:basisBps,
+    chg24h:chg24h,
+    isThin:isThin
+  };
+}
+
+function indexMarketEntry(map,dexName,rawName,entry){
+  map[rawName]=entry;
+  if(dexName&&rawName.indexOf(dexName+":")===0){
+    map[rawName.slice(dexName.length+1)]=entry;
+  }else if(dexName){
+    map[dexName+":"+rawName]=entry;
+  }
+}
+
 /* Parse Hyperliquid metaAndAssetCtxs response into lookup map */
 function parseMetaCtxs(payload,dexName){
   var map={};
@@ -370,49 +423,25 @@ function parseMetaCtxs(payload,dexName){
     var c=ctxs[i];
     if(!u||!c||u.isDelisted)continue;
     var rawName=String(u.name||"");
-    var markPx=parseFloat(c.markPx);
-    var oraclePx=parseFloat(c.oraclePx);
-    var prevDayPx=parseFloat(c.prevDayPx);
-    var midPx=c.midPx!=null?parseFloat(c.midPx):NaN;
-    var dayNtlVlm=parseFloat(c.dayNtlVlm);
-    var oiBase=parseFloat(c.openInterest);
-    var oiUsd=(isFinite(oiBase)&&isFinite(markPx))?oiBase*markPx:NaN;
-    var fundingHr=parseFloat(c.funding);
-    var fundingApr=isFinite(fundingHr)?fundingHr*8760*100:NaN;
-    var spreadPct=NaN;
-    if(Array.isArray(c.impactPxs)&&c.impactPxs.length>=2&&isFinite(markPx)&&markPx>0){
-      var p0=parseFloat(c.impactPxs[0]);
-      var p1=parseFloat(c.impactPxs[1]);
-      if(isFinite(p0)&&isFinite(p1)){
-        spreadPct=(Math.abs(p1-p0)/markPx)*100;
-      }
-    }
-    var basisBps=(isFinite(markPx)&&isFinite(oraclePx)&&oraclePx>0)?((markPx-oraclePx)/oraclePx)*10000:NaN;
-    var chg24h=(isFinite(markPx)&&isFinite(prevDayPx)&&prevDayPx>0)?((markPx/prevDayPx)-1)*100:NaN;
-    var isThin=(!isFinite(dayNtlVlm)||dayNtlVlm<THIN_VOL_USD)||(isFinite(spreadPct)&&spreadPct>WIDE_SPREAD_PCT);
+    var entry=buildMarketEntry(rawName,u.maxLeverage,c);
+    indexMarketEntry(map,dexName,rawName,entry);
+  }
+  return map;
+}
 
-    var entry={
-      name:rawName,
-      maxLeverage:u.maxLeverage,
-      markPx:markPx,
-      oraclePx:oraclePx,
-      midPx:midPx,
-      prevDayPx:prevDayPx,
-      dayNtlVlm:dayNtlVlm,
-      oiUsd:oiUsd,
-      fundingHr:fundingHr,
-      fundingApr:fundingApr,
-      spreadPct:spreadPct,
-      basisBps:basisBps,
-      chg24h:chg24h,
-      isThin:isThin
-    };
-    map[rawName]=entry;
-    if(dexName&&rawName.indexOf(dexName+":")===0){
-      map[rawName.slice(dexName.length+1)]=entry;
-    }else if(dexName){
-      map[dexName+":"+rawName]=entry;
-    }
+/* Parse compact GitHub Actions snapshot dict into lookup map */
+function parseSnapshotDict(dictObj,dexName){
+  var map={};
+  if(!dictObj||typeof dictObj!=="object")return map;
+  var keys=Object.keys(dictObj);
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];
+    var c=dictObj[k];
+    if(!c||typeof c!=="object")continue;
+    var rawName=String(c.name||k);
+    var entry=buildMarketEntry(rawName,c.maxLeverage,c);
+    indexMarketEntry(map,dexName,rawName,entry);
+    if(k!==rawName)indexMarketEntry(map,dexName,k,entry);
   }
   return map;
 }
@@ -428,12 +457,12 @@ function getMarket(dex,coin){
 
 function postHyperliquid(bodyObj){
   var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-  var tid=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+  var tid=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  /* Avoid cache:no-store on cross-origin POST so Safari/WebKit will not inject disallowed preflight headers */
   return fetch(API_URL,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(bodyObj),
-    cache:"no-store",
     signal:ctrl?ctrl.signal:undefined
   }).then(function(res){
     if(tid)clearTimeout(tid);
@@ -445,6 +474,36 @@ function postHyperliquid(bodyObj){
   });
 }
 
+function fetchJsonGet(url,headersObj){
+  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  var tid=ctrl?setTimeout(function(){ctrl.abort();},9000):null;
+  var opts={method:"GET",signal:ctrl?ctrl.signal:undefined};
+  if(headersObj)opts.headers=headersObj;
+  return fetch(url,opts).then(function(res){
+    if(tid)clearTimeout(tid);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  },function(err){
+    if(tid)clearTimeout(tid);
+    throw err;
+  });
+}
+
+function fetchSnapshotFallback(){
+  var bust="?t="+Math.floor(Date.now()/60000);
+  return fetchJsonGet(SNAPSHOT_RAW_URL+bust)
+    .catch(function(){
+      return fetchJsonGet(SNAPSHOT_API_URL,{"Accept":"application/vnd.github.raw"});
+    });
+}
+
+function settle(promise){
+  return promise.then(
+    function(val){return {ok:true,val:val};},
+    function(err){return {ok:false,err:err};}
+  );
+}
+
 function fetchLiveQuotes(){
   if(state.inFlight)return;
   state.inFlight=true;
@@ -452,20 +511,53 @@ function fetchLiveQuotes(){
   state.errorMsg="";
   renderStatusHeader();
 
+  /* Omit dex field for main perp dex (empty string is rejected by some Hyperliquid endpoints) */
   Promise.all([
-    postHyperliquid({type:"metaAndAssetCtxs",dex:"xyz"}),
-    postHyperliquid({type:"metaAndAssetCtxs",dex:""})
-  ]).then(function(results){
-    state.markets.xyz=parseMetaCtxs(results[0],"xyz");
-    state.markets.core=parseMetaCtxs(results[1],"");
-    state.lastFetchAt=new Date();
-    state.status="ok";
-    state.errorMsg="";
-    state.inFlight=false;
-    renderAll();
+    settle(postHyperliquid({type:"metaAndAssetCtxs",dex:"xyz"})),
+    settle(postHyperliquid({type:"metaAndAssetCtxs"}))
+  ]).then(function(res){
+    var xyzRes=res[0],coreRes=res[1];
+    var xyzMap=xyzRes.ok?parseMetaCtxs(xyzRes.val,"xyz"):{};
+    var coreMap=coreRes.ok?parseMetaCtxs(coreRes.val,""):{};
+    var hasDirect=(Object.keys(xyzMap).length>0)||(Object.keys(coreMap).length>0);
+
+    if(hasDirect){
+      if(Object.keys(xyzMap).length>0)state.markets.xyz=xyzMap;
+      if(Object.keys(coreMap).length>0)state.markets.core=coreMap;
+      state.lastFetchAt=new Date();
+      state.sourceMode="direct";
+      state.status="ok";
+      state.directErr="";
+      state.errorMsg="";
+      state.inFlight=false;
+      renderAll();
+      return;
+    }
+
+    var dErr=(!xyzRes.ok&&xyzRes.err&&xyzRes.err.message)?xyzRes.err.message:((!coreRes.ok&&coreRes.err&&coreRes.err.message)?coreRes.err.message:"直连受限");
+    state.directErr=dErr;
+
+    return fetchSnapshotFallback().then(function(snap){
+      if(!snap||typeof snap!=="object")throw new Error("快照格式异常");
+      var sXyz=parseSnapshotDict(snap.xyz,"xyz");
+      var sCore=parseSnapshotDict(snap.core,"");
+      if(Object.keys(sXyz).length===0&&Object.keys(sCore).length===0){
+        throw new Error("快照无有效报价");
+      }
+      state.markets.xyz=sXyz;
+      state.markets.core=sCore;
+      state.lastFetchAt=new Date();
+      state.snapshotAt=snap.generated_at_utc?new Date(snap.generated_at_utc):new Date();
+      state.sourceMode="snapshot";
+      state.status="ok";
+      state.errorMsg="";
+      state.inFlight=false;
+      renderAll();
+    });
   }).catch(function(err){
     state.status="err";
-    state.errorMsg=(err&&err.message)?err.message:"网络连接受阻或被浏览器策略拦截";
+    var snapErr=(err&&err.message)?err.message:"云端快照暂不可用";
+    state.errorMsg="直连："+(state.directErr||"受阻")+" · 快照兜底："+snapErr;
     state.inFlight=false;
     renderAll();
   });
@@ -478,6 +570,7 @@ function ensureSkeleton(){
   panel.dataset.ohInit="1";
   panel.innerHTML=
     '<div class="oh-hero" id="ohHero"></div>'+
+    '<div class="oh-info" id="ohInfo" hidden></div>'+
     '<div class="oh-error" id="ohError" hidden></div>'+
     '<div class="card">'+
       '<div class="card-head">'+
@@ -688,8 +781,9 @@ function renderStatusHeader(){
   var connCls="oh-conn";
   var connText="等待连接";
   if(state.status==="loading"){connCls+=" loading";connText="正在拉取 Hyperliquid";}
-  else if(state.status==="ok"){connCls+=" ok";connText="直连正常 · "+formatHkTime(state.lastFetchAt);}
-  else if(state.status==="err"){connCls+=" err";connText="直连受阻";}
+  else if(state.status==="ok"&&state.sourceMode==="direct"){connCls+=" ok";connText="直连实时 · "+formatHkTime(state.lastFetchAt);}
+  else if(state.status==="ok"&&state.sourceMode==="snapshot"){connCls+=" snap";connText="云端快照 · "+formatHkTime(state.snapshotAt||state.lastFetchAt);}
+  else if(state.status==="err"){connCls+=" err";connText="连接受阻";}
 
   var eqCdText=sess.equityState==="regular"?"交易进行中":fmtCountdown(sess.nextEquityMs,nowMs);
   var eqSub=sess.equityState==="regular"?"美东 09:30–16:00":"下次开盘 "+sess.nextEquityLabel;
@@ -726,6 +820,16 @@ function renderStatusHeader(){
 
 function renderError(){
   var box=document.getElementById("ohError");
+  var info=document.getElementById("ohInfo");
+  if(info){
+    if(state.status==="ok"&&state.sourceMode==="snapshot"){
+      info.hidden=false;
+      info.innerHTML=
+        '<b>已自动切换至云端快照兜底（方案 B）：</b>当前浏览器直连 Hyperliquid 受限，页面已无缝读取 GitHub 云端最新快照（快照时间 <span class="mono">'+esc(formatHkTime(state.snapshotAt||state.lastFetchAt))+'</span>，休市期间每 15 分钟自动更新）。';
+    }else{
+      info.hidden=true;
+    }
+  }
   if(!box)return;
   if(state.status!=="err"){
     box.hidden=true;
@@ -733,8 +837,8 @@ function renderError(){
   }
   box.hidden=false;
   box.innerHTML=
-    '<b>浏览器直连 Hyperliquid 接口失败（'+esc(state.errorMsg)+'）</b><br>'+
-    '当前采用纯前端直连模式（方案 A），不虚构或缓存过期估价。常见原因为当前网络／公司防火墙限制、浏览器跨域策略变动或接口短暂限流，可点击右上角“立即刷新”重试；若多次失败可切换为带后端兜底的方案 B。';
+    '<b>无法获取 Hyperliquid 链上报价（'+esc(state.errorMsg)+'）</b><br>'+
+    '浏览器直连与云端快照兜底均未成功，页面不虚构任何估价。请稍后点击右上角“立即刷新”重试。';
 }
 
 function renderMacroGrid(){

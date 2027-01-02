@@ -41,6 +41,7 @@
 .oh-conn{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
 .oh-conn-dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .oh-conn.ok .oh-conn-dot{background:var(--green)}
+.oh-conn.snap .oh-conn-dot{background:#D99A26}
 .oh-conn.loading .oh-conn-dot{background:#D99A26}
 .oh-conn.err .oh-conn-dot{background:var(--red)}
 
@@ -53,10 +54,13 @@
 .oh-clock-v{font-family:"IBM Plex Mono",monospace;font-size:15.5px;font-weight:600;color:var(--ink);margin-top:2px;line-height:1.35}
 .oh-clock-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* error alert */
+/* error & fallback info alerts */
 .oh-error{background:var(--red-bg);border:1px solid #E5B8B8;border-radius:12px;padding:13px 16px;margin-bottom:16px;font-size:13px;color:#7B2020;line-height:1.65}
 .oh-error[hidden]{display:none}
 .oh-error b{color:#5A1414}
+.oh-info{background:#FBF7EC;border:1px solid #E6D7B2;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:12.6px;color:#6E4B0C;line-height:1.6}
+.oh-info[hidden]{display:none}
+.oh-info b{color:var(--ink)}
 
 /* macro cross-asset grid */
 .oh-macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}

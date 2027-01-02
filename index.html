@@ -14,6 +14,7 @@ try{var _cd=localStorage.getItem("mokmok-color-dir");if(_cd==="green-up"||_cd===
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/offhours.css">
 <style>
 :root{
 --bg:#F7F6F3;--card:#FFFFFF;--line:#E6E4DF;--line2:#EFEEE9;
@@ -670,7 +671,9 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     <button class="tab" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-tab="journal"><span class="tab-en">JOURNAL</span>交易流水</button>
     <button class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="false" data-tab="radar"><span class="tab-en">RADAR &amp; TRIGGERS</span>雷达与触发</button>
     <button class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" data-tab="research"><span class="tab-en">RESEARCH</span>研究</button>
+    <button class="tab" role="tab" id="tab-offhours" aria-controls="panel-offhours" aria-selected="false" data-tab="offhours"><span class="tab-en">24/7 CHAIN</span>休市行情</button>
   </nav>
+  <div id="offhoursBanner" class="oh-banner" hidden></div>
 
   <!-- ============ OVERVIEW ============ -->
   <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
@@ -1000,6 +1003,10 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
     <!-- RESEARCH STUDY: CRYPTO FINTECH TRIO END -->
     <div class="research-grid" id="researchGrid"></div>
   </section>
+
+  <!-- OFFHOURS PANEL START -->
+  <section class="panel" id="panel-offhours" role="tabpanel" aria-labelledby="tab-offhours"></section>
+  <!-- OFFHOURS PANEL END -->
 
   <footer>
     <div class="f-mark">mokm<span class="o-ring" style="display:inline-block;width:.56em;height:.56em;border:.11em solid var(--green);border-radius:50%;vertical-align:baseline;position:relative;top:.02em"></span>k trade</div>
@@ -3059,11 +3066,18 @@ document.addEventListener("click",function(e){
 
   fetch(url,{cache:"no-store"})
     .then(function(res){return res.ok?res.json():null;})
-    .then(function(data){if(data)applyMarketData(data);})
+    .then(function(data){
+      if(data){
+        window.__MOKMOK_DAILY_MARKET=data;
+        try{window.dispatchEvent(new CustomEvent("mokmok:marketdata",{detail:data}));}catch(e){}
+        applyMarketData(data);
+      }
+    })
     .catch(function(){});
 })();
 /* AUTO MARKET HYDRATION END */
 })();
 </script>
+<script src="./assets/offhours.js" defer></script>
 </body>
 </html>

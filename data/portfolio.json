@@ -55,5 +55,26 @@
     "usdjpy": "JPY=X",
     "brent": "BZ=F",
     "wti": "CL=F"
+  },
+  "offhours_baselines": {
+    "NDX": "^NDX",
+    "GOLD": "GC=F",
+    "SILVER": "SI=F",
+    "COPPER": "HG=F",
+    "EUR": "EURUSD=X",
+    "TLT": "TLT",
+    "BTC": "BTC-USD",
+    "AAPL": "AAPL",
+    "MSFT": "MSFT",
+    "GOOGL": "GOOGL",
+    "AMZN": "AMZN",
+    "META": "META",
+    "TSLA": "TSLA",
+    "SKHY": "SKHY",
+    "MU": "MU",
+    "SOXL": "SOXL",
+    "SOXS": "SOXS",
+    "SPCX": "SPCX",
+    "STRC": "STRC"
   }
 }

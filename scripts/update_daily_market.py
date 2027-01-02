@@ -72,7 +72,13 @@ def extract_completed_quote(symbol: str, allow_intraday: bool, now_ny: dt.dateti
     today_ny_str = now_ny.strftime("%Y-%m-%d")
     # For US equities/indices/ETFs during regular session before 16:05 NY time,
     # exclude today's incomplete intraday bar unless explicitly allowed.
-    us_session_ticker = not symbol.endswith(".SS") and symbol != "^HSI" and not symbol.endswith("=X") and not symbol.endswith("=F")
+    us_session_ticker = (
+        not symbol.endswith(".SS")
+        and symbol != "^HSI"
+        and not symbol.endswith("=X")
+        and not symbol.endswith("=F")
+        and not symbol.endswith("-USD")
+    )
     if (not allow_intraday) and us_session_ticker and bars and bars[-1][0] == today_ny_str:
         if (now_ny.hour, now_ny.minute) < (16, 5):
             bars.pop()
@@ -141,6 +147,8 @@ def main() -> int:
     # Collect unique tickers to fetch
     tickers: set[str] = set()
     for sym in portfolio.get("macro_tickers", {}).values():
+        tickers.add(sym)
+    for sym in portfolio.get("offhours_baselines", {}).values():
         tickers.add(sym)
     for pos in portfolio.get("active_positions", []):
         tickers.add(pos["ticker"])
@@ -315,6 +323,18 @@ def main() -> int:
                 "date": q["date"],
             }
 
+    offhours_out: dict[str, dict] = {}
+    for key, sym in portfolio.get("offhours_baselines", {}).items():
+        if sym in quotes:
+            q = quotes[sym]
+            dec = 4 if sym.endswith("=X") else (3 if sym == "HG=F" else 2)
+            offhours_out[key] = {
+                "symbol": sym,
+                "close": round(q["close"], dec),
+                "chg_pct": q["chg_pct"],
+                "date": q["date"],
+            }
+
     # Update nav_history.json idempotently
     short_d = f"{int(as_of_date[5:7])}/{as_of_date[8:10]}"
     updated_hist = [row for row in nav_history if row.get("date") != as_of_date]
@@ -344,6 +364,7 @@ def main() -> int:
         "macro": macro_out,
         "radar": radar_out,
         "extra_watchlist": extra_out,
+        "offhours_baselines": offhours_out,
         "nav_history": updated_hist,
         "fetch_errors": errors,
     }

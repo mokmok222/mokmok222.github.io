@@ -27,7 +27,26 @@ REQUIRED_MARKERS = [
     "JOURNAL PNL CHART END",
     "AUTO MARKET HYDRATION START",
     "AUTO MARKET HYDRATION END",
+    "OFFHOURS PANEL START",
+    "OFFHOURS PANEL END",
 ]
+
+EXTERNAL_JS_FILES = [
+    ROOT / "assets" / "offhours.js",
+]
+
+
+JS_TOKEN_RE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+
+
+def extract_js_strings(src_text: str) -> str:
+    parts: list[str] = []
+    for m in JS_TOKEN_RE.finditer(src_text):
+        tok = m.group(0)
+        if tok.startswith("/*") or tok.startswith("//"):
+            continue
+        parts.append(tok[1:-1])
+    return "".join(parts)
 
 
 def main() -> int:
@@ -57,7 +76,26 @@ def main() -> int:
             checked += 1
         finally:
             tmp_path.unlink(missing_ok=True)
-    print(f"[ok] Passed node --check on {checked} script blocks")
+    print(f"[ok] Passed node --check on {checked} inline script blocks")
+
+    # 2b. Validate external JS assets with node --check and string checks
+    for js_path in EXTERNAL_JS_FILES:
+        if not js_path.exists():
+            print(f"[fail] Missing external JS asset: {js_path.relative_to(ROOT)}", file=sys.stderr)
+            return 1
+        res = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
+        if res.returncode != 0:
+            print(f"[fail] JS syntax error in {js_path.relative_to(ROOT)}:\n{res.stderr}", file=sys.stderr)
+            return 1
+        flat = extract_js_strings(js_path.read_text(encoding="utf-8"))
+        if "!" in flat or "！" in flat:
+            print(f"[fail] Exclamation mark found in {js_path.relative_to(ROOT)}", file=sys.stderr)
+            return 1
+        non_gb = sorted(set(ch for ch in flat if "\u4e00" <= ch <= "\u9fff" and not ch.encode("gb2312", "ignore")))
+        if non_gb:
+            print(f"[fail] Non-GB2312 (likely Traditional) chars in {js_path.relative_to(ROOT)}: {non_gb}", file=sys.stderr)
+            return 1
+        print(f"[ok] Validated external JS: {js_path.relative_to(ROOT)}")
 
     # 3. Validate custom blocks contain zero exclamation marks in strings and zero Traditional-only CJK
     custom_blocks = [
@@ -69,8 +107,7 @@ def main() -> int:
     for name, pattern in custom_blocks:
         matches = re.findall(pattern, html, re.S)
         for m in matches:
-            strings = re.findall(r'"([^"]*)"|\'([^\']*)\'', m)
-            flat = "".join(a + b for a, b in strings)
+            flat = extract_js_strings(m)
             if "!" in flat or "！" in flat:
                 print(f"[fail] Exclamation mark found in custom block: {name}", file=sys.stderr)
                 return 1

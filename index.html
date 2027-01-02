@@ -583,6 +583,48 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 .trio-scen-grid.single{grid-template-columns:1fr}
 /* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
 /* RESEARCH STUDY: STABLECOIN TBILL CHAIN START */
+.impact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:10px 0 16px}
+@media(max-width:760px){.impact-grid{grid-template-columns:1fr}}
+.impact-card{border:1px solid var(--line);border-left:3.5px solid var(--slate);border-radius:10px;padding:12px 14px;background:#FCFBF8}
+.impact-card.g{border-left-color:var(--green)}
+.impact-card.a{border-left-color:#C88A1E}
+.impact-card.r{border-left-color:#C43B3B}
+.impact-card .imp-k{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:3px}
+.impact-card h5{margin:0 0 5px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.impact-card p{margin:0;font-size:12.6px;color:var(--muted);line-height:1.68}
+.impact-card p b{color:var(--ink)}
+.fisher-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#FCFBF8;margin:10px 0 14px}
+.fisher-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.fisher-head b{font-size:13.8px;color:var(--ink)}
+.fisher-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.fisher-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:9px}
+.fisher-seg{display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;padding:0 8px}
+.fisher-seg.inf{background:linear-gradient(90deg,#5C7686,#3F5B6D)}
+.fisher-seg.real{background:linear-gradient(90deg,#D25454,#A82E2E)}
+@media(max-width:540px){.fisher-seg{font-size:10.5px;padding:0 4px}}
+.fisher-desc{margin:0;font-size:12.8px;color:#39443D;line-height:1.72}
+.fisher-desc b{color:var(--ink)}
+.sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+@media(max-width:820px){.sd-grid{grid-template-columns:1fr}}
+.sd-card{border:1px solid var(--line);border-top:3.5px solid var(--slate);border-radius:12px;padding:14px 16px;background:#FCFBF8}
+.sd-card.sup{border-top-color:#C43B3B}
+.sd-card.dem{border-top-color:#2D6A9F}
+.sd-card .sd-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:7px}
+.sd-card.sup .sd-badge{background:#FCECEC;color:#A62D2D;border:1px solid #EBC3C3}
+.sd-card.dem .sd-badge{background:#E8F1F8;color:#1F5585;border:1px solid #C2D8EC}
+.sd-card h5{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.sd-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:12.8px;color:#39443D;line-height:1.68}
+.sd-list li b{color:var(--ink)}
+.sd-sum{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.3px;color:var(--muted);line-height:1.65}
+.sd-sum b{color:var(--ink)}
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 16px}
+@media(max-width:900px){.flow-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow-steps{grid-template-columns:1fr}}
+.flow-step{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#FCFBF8;position:relative}
+.flow-step .fs-num{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.flow-step h5{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.flow-step p{margin:0;font-size:12.3px;color:var(--muted);line-height:1.64}
+.flow-step p b{color:var(--ink)}
 .ret-bar-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;background:#FCFBF8;margin-bottom:14px}
 .ret-rows{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
 .ret-row{display:grid;grid-template-columns:205px 1fr 68px;align-items:center;gap:12px}
@@ -1016,7 +1058,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
       </div>
     </div>
     <!-- RESEARCH STUDY: STABLECOIN TBILL CHAIN START -->
-    <article class="res-card res-full" id="researchStablecoinChain" data-rcard="card-7" data-cat="stock" aria-label="美国金融科技新一轮大战：稳定币吸纳美债 T-Bills 全链净利分配与美股真赢家审计"></article>
+    <article class="res-card res-full" id="researchStablecoinChain" data-rcard="card-7" data-cat="macro stock" aria-label="从美债供需到金融科技新一轮大战：实际利率冲破 3% 影响谁、美债供需拆解与短债利润全链审计"></article>
     <!-- RESEARCH STUDY: STABLECOIN TBILL CHAIN END -->
     <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST START -->
     <article class="res-card res-full" id="researchLockupStudy" data-rcard="card-5" data-cat="quant" aria-label="14 只明星科技股解禁量价 Python 实证回测"></article>
@@ -2434,7 +2476,8 @@ $("#researchGrid").innerHTML=research.map(function(r){
 function setResearchCat(cat){
   $$("#researchCatBar [data-rcat]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.rcat===cat?"true":"false");});
   $$("#panel-research [data-cat]").forEach(function(el){
-    el.classList.toggle("is-hidden",cat!=="all"&&el.dataset.cat!==cat);
+    var cats=(el.dataset.cat||"").split(/\s+/);
+    el.classList.toggle("is-hidden",cat!=="all"&&cats.indexOf(cat)===-1);
   });
 }
 $$("#researchCatBar [data-rcat]").forEach(function(btn){
@@ -2740,25 +2783,78 @@ document.addEventListener("click",function(e){
   }).join("");
 
   host.innerHTML=''
-    +'<div class="res-verify verified">SEC 10-Q / 8-K 取证审计 · 财政部原始曲线复核<span>数据源：美国财政部 2026-12-31 曲线、COIN / CRCL / IBKR / BLK Q3 2026 财报、BK Q2 2026、Tracee / DefiLlama 12 月末 · 归档日期 2027-01-02</span></div>'
-    +'<div class="res-head"><h3>美国金融科技新一轮大战：稳定币吸纳美债 T-Bills 全链净利分配与美股真赢家审计</h3><span class="pill green">归档卡 7 · 个股与赛道拆解</span></div>'
-    +'<p class="res-lead"><b>核心结论前置（<button type="button" class="jump-link" data-jump-research="card-6">承接归档卡 6</button>）：</b>「美国借稳定币吸纳海量短期国库券 T-Bills」的宏观方向属实——截至 2026/12/31，10 年期名义美债升至 <b>5.21%</b>、10Y TIPS 实际利率达 <b>3.01%</b>（2003 年以来 99.78% 分位）、短债占比推升至 <b>22.4%</b>，叠加 <b>2027/01/18《GENIUS Act》生效</b>，合规律令正把稳定币锁定为 93 天以内短债的结构性买家。但落到美股投资，必须先打破一个核心幻觉：<b>美股公开市场并不存在「高纯度＋吃净 100% 稳定币底货美债息」的上市公司</b>。全球唯一几乎吃净稳定币短债暴利的霸主 <b>Tether（USDT，市占 62.0%，持仓 $1,323 亿美债，全球第 19 大持有方）</b> 及其美国境内部署 USAT、托管行 Cantor Fitzgerald <b>全为私人公司</b>；美股所有参与者均受困于<b>「业务纯度 × 净留存率 × 周期噪音」不可能三角</b>。</p>'
+    +'<div class="res-verify verified">美国财政部 24 年原始曲线 × SEC 10-Q 联合审计<span>数据源：美国财政部日度名义与实际利率（2003–2026，N=5,993 日）、Yahoo ^GSPC、COIN / CRCL / IBKR / BLK Q3 2026 财报、BK Q2 2026 · 更新 2027-01-02</span></div>'
+    +'<div class="res-head"><h3>从美债供需到金融科技新一轮大战：实际利率破 3% 影响谁、美债为何供多求少，以及美股谁真正赚走短债息</h3><span class="pill green">归档卡 7 · 宏观传导与赛道深拆</span></div>'
+    +'<p class="res-lead"><b>这篇研究写给想慢慢看懂底层逻辑的读者（<button type="button" class="jump-link" data-jump-research="card-6">承接归档卡 6</button>）：</b>新闻天天提「美债收益率破 5%」「实际利率破 3%」「美国狂发短债」「稳定币立法」，但这些词放在一起究竟意味着什么？本篇按<b>「影响谁 → 为什么美债供多求少 → 24 年历史回测真相 → 怎么烧到金融科技与稳定币 → 美股谁真留住净利润」</b>五步由浅入深拆解，把宏观债市与个股投资真正串成一条线。</p>'
 
-    +'<div class="res-stat-grid">'
-      +'<div class="res-stat accent"><div class="rs-k">美国短债与实际利率座标</div><div class="rs-v">3.01% <small>10Y TIPS</small></div><div class="rs-sub">12/31 官收 10Y <b>5.21%</b> · 3M T-Bill <b>4.46%</b> · T-Bills 占比 <b>22.4%</b> · 实际利率占名义达 57.8%</div></div>'
-      +'<div class="res-stat warn"><div class="rs-k">私人霸主 Tether（美股买不到）</div><div class="rs-v">$1,323 亿 <small>美债敞口</small></div><div class="rs-sub">12 月市占 <b>62.0%</b> · 全球第 19 大美债持有方 · 2026 Q2 / Q3 营运利润各约 $15 亿（非上市）</div></div>'
-      +'<div class="res-stat"><div class="rs-k">COIN 扣奖励后 USDC 净留存</div><div class="rs-v">60.6% <small>$1.988 亿</small></div><div class="rs-sub">Q3 总 USDC 收入 $3.28 亿（GAAP 行项 $3.07 亿）· 扣 <b>$1.292 亿</b> 客户奖励（+16% YoY）</div></div>'
-      +'<div class="res-stat accent"><div class="rs-k">美股高净留存短端息差对照</div><div class="rs-v">78% / 98% <small>IBKR / SGOV</small></div><div class="rs-sub">IBKR NII 占营收 <b>≥57.5%</b>、税前利润率 <b>78%</b> · SGOV 扣 0.09% 费率直留 3M 短债 <b>98.0%</b></div></div>'
+    +'<div class="res-subhead"><h4>一、先讲清楚：我们研究的方向，究竟影响着什么？</h4><span>美债利率不是书本数字，而是全球资产与借贷成本的总阀门</span></div>'
+    +'<div class="impact-grid">'
+      +'<div class="impact-card r"><div class="imp-k">影响 01 · 股市与科技股估值</div><h5>所有高估值资产的「地心引力」</h5><p>把 10Y TIPS 实际利率（<b>3.01%</b>）想象成无风险回报的重力基准。当买美国国债扣除通胀后都能稳收 3% 真回报，资金就不愿为讲远期故事、没有现金流的高市销率科技股给高倍数——它未必明天就引爆股灾，但会把市场拖入<b>高波动、反复杀估值倍数的慢磨期</b>。</p></div>'
+      +'<div class="impact-card a"><div class="imp-k">影响 02 · 银行借钱与普通人账单</div><h5>直接决定企业融资与买房供楼有多贵</h5><p>央行政策与美债走势会层层传导到实体经济：美国企业浮息贷款跟 <b>SOFR（约 4.21%）</b>、信用卡与小微贷款跟 <b>Prime（约 7.25%）</b>、30 年固定房贷直接锚定 10 年期美债（现约 <b>7.25%</b>）。利率高挂越久，高负债企业与普通居民的现金流越受挤压。</p></div>'
+      +'<div class="impact-card"><div class="imp-k">影响 03 · 黄金、美元与加密资产</div><h5>无息资产与风险偏好的跷跷板</h5><p>黄金的定价锚正是 <b>10Y TIPS 实际利率</b>——短期看，实际利率急升会压制不生息的黄金与高风险加密资产；但长期看，背后居高不下的美国财政赤字与信用稀释，又正是黄金与核心硬资产的底层支撑，两者形成拉锯。</p></div>'
+      +'<div class="impact-card g"><div class="imp-k">影响 04 · 美国金融科技新一轮大战</div><h5>债市困局直接催生「链上美元」新赛道</h5><p>正因为美国长债供过于求、息率压不下来，财政部被迫改狂发<b>短期国库券 T-Bills（占比升至 22.4%）</b>，并借《GENIUS Act》把全球美元稳定币锁定为 93 天以内短债的刚性买家——宏观发债压力，直接点燃了金融科技巨头争抢底层短债息差的新一轮大战。</p></div>'
     +'</div>'
 
-    +'<div class="res-subhead"><h4>一、短端利率与稳定币底层价值转化效率对照（跨层实证）</h4><span>经 Python 复核 Q2 / Q3 2026 财报与 12/31 财政部曲线 · 直观拆解「谁真留住净利润」</span></div>'
+    +'<div class="res-subhead"><h4>二、白话概念拆解：美债「供应」为什么爆多、「需求」为什么变少？</h4><span>先懂两张图，就看透 2026–2027 债市核心矛盾</span></div>'
+    +'<div class="fisher-box">'
+      +'<div class="fisher-head"><b>概念 1 · 为什么联储局加息打通胀，实际利率反而越扯越高？</b><span>12/31 官收：名义 5.21% = 通胀预期 2.20% ＋ 实际利率 3.01%</span></div>'
+      +'<div class="fisher-bar" role="img" aria-label="10 年期名义美债 5.21% 拆分：市场通胀预期 2.20% 占 42.2%，10Y TIPS 实际利率 3.01% 占 57.8%">'
+        +'<div class="fisher-seg inf" style="width:42.2%">通胀预期 2.20%（42.2%）</div>'
+        +'<div class="fisher-seg real" style="width:57.8%">实际利率 3.01%（57.8%）</div>'
+      +'</div>'
+      +'<p class="fisher-desc"><b>三句大白话看懂费雪公式：</b>① 市场给 10 年期美债开出的总利息（名义 <b>5.21%</b>），拆开来就是「未来通胀补偿（<b>2.20%</b>）」加上「扣除通胀后的真实资金回报（实际利率 <b>3.01%</b>）」。② 当联储局在 2026 年 9 月、12 月接连加息至 4.00%–4.25% 并放鹰打通胀时，市场相信未来通胀会被压住，所以左边那截通胀预期老实停在 2.20%（处在 24 年中位附近）。③ 但因为下面讲的<b>美债供过于求</b>，总利息 5.21% 就是掉不下来——左边被压住、总长又变长，<b>夹在右边的「实际利率」就被迫拉到 24 年第 99.78% 分位的高点</b>。</p>'
+    +'</div>'
+
+    +'<div class="sd-grid">'
+      +'<div class="sd-card sup">'
+        +'<span class="sd-badge">供应端（货架上的债券太多）</span>'
+        +'<h5>为什么美债与债券供应源源不断？</h5>'
+        +'<ul class="sd-list">'
+          +'<li><b>美国政府巨额赤字：</b>联邦每年赤字约 <b>$2 万亿</b>，旧债到期还要借新债滚存，市场要求更高的长债风险补偿（ACM 10 年期限溢价升至 <b>0.71%</b>）。</li>'
+          +'<li><b>AI 科技巨头下场抢同一池钱：</b>超大规模云厂与 AI 算力基建年度资本开支高达 <b>$7,300–7,900 亿</b>，企业大举发债融资，等于和美国政府争夺全球同一池储蓄资金。</li>'
+        +'</ul>'
+        +'<p class="sd-sum"><b>白话结果：</b>借钱的人太多、货架上的债券卖不完，发债方只能<b>把利息越开越高</b>来吸引买家。</p>'
+      +'</div>'
+      +'<div class="sd-card dem">'
+        +'<span class="sd-badge">需求端（以前的大金主不买了）</span>'
+        +'<h5>为什么抢着买美债的大买家变少了？</h5>'
+        +'<ul class="sd-list">'
+          +'<li><b>联储局退场不再兜底：</b>联储持续缩表、不再像疫情期那样印钱买长债，少了一个「不计价格接盘」的超级买家。</li>'
+          +'<li><b>日本高息抽走外资边际买盘：</b>日本央行加息至 <b>1.50%</b> 叠加政府扩张财政，把 10 年期日债（JGB）顶上 30 年高位（<b>2.73%–3.005%</b>）。手握约 <b>$1.1 万亿</b> 美债的日本机构发现「本土收息都够高、免冒汇率险」，自然减少买美债。</li>'
+        +'</ul>'
+        +'<p class="sd-sum"><b>白话结果：</b>货越印越多、两个最大老主顾同时缩手，美债价格承压、收益率就被顶在 <b>5% 以上</b>难回落。</p>'
+      +'</div>'
+    +'</div>'
+
+    +'<details class="note-fold"><summary>延伸科普 1：一般政府扩财政不是配合减息吗？为什么日本反而「扩财政＋加息」一起出现？</summary><div class="fold-body">正常经济衰退期确实常见「政府花钱＋央行减息」同步救市。但 2026 下半年的日本处在特殊错位：一方面日本结束三十年通缩后，通胀黏性回归且日元长期偏弱，<b>日本央行（BoJ）被迫加息至 1.50%</b> 来防物价失控；另一方面日本新政府（高市早苗内阁）同时推进减税与财政刺激拉内需。结果变成<b>「财政踩油门多发债、央行踩刹车不印钱」</b>——市场既担心债务膨胀、又失去央行兜底，10 年期日债收益率因此冲向 <b>3.005%</b> 前高，连带抽走全球美债边际买盘。</div></details>'
+    +'<details class="note-fold"><summary>延伸科普 2：普通人与企业去银行借钱，究竟跟哪条利率？实际利率怎么管住借钱冲动？</summary><div class="fold-body">银行放贷按期限分三条锚：① <b>短期与企业浮息贷</b>跟联储基金利率（4.00%–4.25%）及 <b>SOFR（约 4.21%）</b>再加信用点差；② <b>信用卡、车贷与小微贷</b>跟最优惠利率 <b>Prime（约 7.25%）</b>；③ <b>30 年固定房贷</b>直接盯住 10 年期美债（5.21%）加按揭利差（现约 <b>7.25%</b>）。实际利率（3.01%）之所以能管住借钱，是因为当通胀放缓而借钱利息不下，借款人未来不能再靠「货币贬值」轻松还债，必须拿真实利润硬扛高息，扩张和加杠杆冲动就会自然降温。</div></details>'
+
+    +'<div class="res-subhead"><h4>三、24 年历史回测实证：实际利率冲破 3%，股市会立刻崩盘吗？</h4><span>Python 实测美国财政部官方数据（2003–2026，N=5,993 日）· 用概率代替恐慌</span></div>'
+    +'<div class="res-stat-grid">'
+      +'<div class="res-stat"><div class="rs-k">常态区（DFII10 &lt; 2.5%）</div><div class="rs-v">+3.1~5.6% <small>3M 中位</small></div><div class="rs-sub">过去 24 年绝大多数交易日在此区间 · 标普 3 个月下跌概率仅 <b>26%–30%</b> · 6M 回撤 ≥10% 概率 17%–28%</div></div>'
+      +'<div class="res-stat warn"><div class="rs-k">极端高息区（DFII10 ≥ 2.5%）</div><div class="rs-v">−2.18% <small>3M 中位</small></div><div class="rs-sub">24 年共 188 日（5 年份）· 3M 下跌率翻倍至 <b>60.0%</b> · 6M 跌破 −10% 概率跳至 <b>56.8%</b>（12M 达 74.8%）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">首次破 2.5% 独立事件（n=8）</div><div class="rs-v">57.1% <small>3M 下跌 4/7</small></div><div class="rs-sub">95% 置信区间 [18.4%, 90.1%] · 贝叶斯校准 <b>46.7%</b> · 但 12M 中位仍有 <b>+9.47%</b>，非必然崩盘而是中途深撤</div></div>'
+      +'<div class="res-stat warn"><div class="rs-k">占比极值（实/名 ≥ 55% 且 10Y≥4%）</div><div class="rs-v">−11.92% <small>中位最大回撤</small></div><div class="rs-sub">24 年仅 5 次（2003 / 2008 / 2026）· 可观测 3M 下跌 <b>3/4（75%）</b> · 小样本提醒控杠杆而非盲目赌崩盘</div></div>'
+    +'</div>'
+    +'<p class="footnote">回测白话解读：实际利率冲破 3% <b>不等于明天一定股灾</b>（历史上拉长 12 个月标普仍常有正回报），但短中期出现 <b>−10% 级别回撤的概率比平常翻倍</b>，且途中反向夹空同样剧烈（做空 P75 不利夹高可达 +5.7% 至 +14.7%）。这决定了高实际利率市况下的生存纪律：少用高倍杠杆追高，盯紧现金流与短端高息受益链。</p>'
+
+    +'<div class="res-subhead"><h4>四、逻辑闭环：美债供过于求，怎么一步步引爆「美国金融科技新一轮大战」？</h4><span>四步把宏观债市与稳定币链上金融连成一条线</span></div>'
+    +'<div class="flow-steps">'
+      +'<div class="flow-step"><span class="fs-num">STEP 01</span><h5>长债太贵、市场接不住</h5><p>10 年美债冲上 <b>5.21%</b>，财政部如果硬发长期国债，每年利息账单太重，且长债波动容易冲击股市。</p></div>'
+      +'<div class="flow-step"><span class="fs-num">STEP 02</span><h5>改狂发短期国库券</h5><p>财政部把 1 年内到期短债（T-Bills）占未偿国债比例推升至 <b>22.4%</b>，配合长端回购稳住长端利率。</p></div>'
+      +'<div class="flow-step"><span class="fs-num">STEP 03</span><h5>立法为短债找全球新买家</h5><p>狂发短债必须配稳定接盘方——<b>《GENIUS Act》</b>（2027/01/18 生效）规定合规美元稳定币须 <b>100% 买现金与 93 日内短债</b>，且禁止发行商付息。</p></div>'
+      +'<div class="flow-step"><span class="fs-num">STEP 04</span><h5>金融科技利润战开打</h5><p>稳定币变成「帮美国向全球兜售短债」的超级渠道，底层 <b>4.46%</b>（3M T-Bill）巨额利息究竟进了谁口袋，成为美股新战场。</p></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>五、落到美股投资：谁真正「吃净」这笔底层短债利润？（全链取证审计）</h4><span>先破幻觉：全球最肥的稳定币霸主 Tether（$1,323 亿美债，市占 62.0%）是私人公司，美股买不到</span></div>'
+    +'<p class="res-lead" style="margin-bottom:10px">「美国借稳定币吞短债」的大方向完全成立，但在美股公开市场，<b>并不存在一只「高纯度＋吃净 100% 稳定币底货美债息」的上市公司</b>。Tether、其美国合规新币 USAT 及美债托管行 Cantor Fitzgerald 全未上市；落到美股，所有参与者都困在<b>「业务纯度 × 利润净留存率 × 周期噪音」不可能三角</b>——下面用已核实财报数据一层层剥开。</p>'
     +'<div class="ret-bar-box">'
       +'<div class="ret-rows" role="img" aria-label="美股稳定币与短端利率全链利润留存率对照：CRCL 核心净余 0.53%，FIGR 营业利润率 35.5%，BK 税前利润率 40.0%，COIN 扣奖励净留存 60.6%，IBKR 税前利润率 78.0%，SGOV 直接留存短债息 98.0%">'+barsHtml+'</div>'
-      +'<p class="footnote">口径审视提示：各层商业模式口径不同——CRCL 与 COIN 为 USDC 储备息实际净留存比例，FIGR、BK 与 IBKR 为公司级营业或税前利润率，SGOV 为 3 个月短债扣费后净票息留存率；上图仅用于剥离表层叙事、横向对比资本转化效率与渠道漏水幅度，不可机械划等号。</p>'
+      +'<p class="footnote">口径审视提示：各层商业模式口径不同——CRCL 与 COIN 为 USDC 储备息实际净留存比例，FIGR、BK 与 IBKR 为公司级营业或税前利润率，SGOV 为 3 个月短债扣费后净票息留存率；上图用于直观对比资本转化效率与渠道漏水幅度，不可机械划等号。</p>'
     +'</div>'
 
     +'<div class="res-filter-bar">'
-      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>二、美股稳定币与短债利润链 5 层全量审计（10 组标的 / 工具）</h4><span>穿透「链上标签」，逐项核对底货规模、净留存与 50/50 短板</span></div>'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>美股 5 层全量审计表（10 组标的 / 工具可按层级筛选）</h4><span>穿透「链上标签」，逐项核对底货规模、净留存与 50/50 短板</span></div>'
       +'<div class="filters" id="tbillChainFilters">'
         +'<button type="button" class="fbtn" data-tc="all" aria-pressed="true">全部层级（10）</button>'
         +'<button type="button" class="fbtn" data-tc="issuer" aria-pressed="false">发行商对照</button>'
@@ -2772,18 +2868,11 @@ document.addEventListener("click",function(e){
       +'<th>产业链层级</th><th>标的 / 工具</th><th>稳定币或短端底层规模</th><th>已核实盈利留存与纯度</th><th>核心结构性短板（50/50 反面）</th>'
       +'</tr></thead><tbody id="tbillChainBody"></tbody></table></div>'
 
-    +'<div class="res-subhead"><h4>三、三大破框洞察：宏观政策闭环、渠道隐性失血与纯度悖论</h4><span>二阶效应 × 取证会计 × 非对称替代视角</span></div>'
-    +'<div class="res-dir-grid">'
-      +'<div class="res-dir-box"><span class="rd-tag">拆解 1 · 宏观发债与立法闭环</span><h4>为何美国政府必须借稳定币吞短债</h4><p>美国约 <b>$2 万亿</b> 年度赤字（ACM 期限溢价 0.71%）、AI 资本开支潮（$7,300–7,900 亿）争抢储蓄，加上日本央行加息至 <b>1.50%</b> 叠加扩财政推高 10Y 日债至 <b>2.73%–3.005%</b> 抽走美债外资边际买盘，令长端美债难下。财政部转向狂发短期国库券（占比升至 <b>22.4%</b>），而《GENIUS Act》强制合规稳定币 100% 配置现金与 93 日内短债，等于为美国短债引入全球化、零财政补贴的私人承接池。</p></div>'
-      +'<div class="res-dir-box"><span class="rd-tag">拆解 2 · 渠道端并非零成本白赚</span><h4>COIN 60.6% 留存真相与补贴内卷</h4><p>市场常误以为 Coinbase 拿走一半 USDC 息差就是纯利。取证 Q3 2026 财报发现：《GENIUS Act》禁止<b>发行商</b>向持币人付息后，抢客补贴压力全数转嫁至<b>分销商</b>。Coinbase 单季在销售开支中派发 <b>$1.292 亿</b> 客户 USDC 奖励（+16% YoY），实际净留存压降至 <b>60.6%</b>（GAAP 口径 57.9%）；且其余逾七成营收仍受币市现货萎缩拖累（总营收 −35%）。同层 HOOD（USDG 0.9%）与 PYPL（PYUSD 0.8%）体量尚小，未具利润弹性。</p></div>'
-      +'<div class="res-dir-box"><span class="rd-tag">拆解 3 · 卖水人悖论 vs 券商浮存金</span><h4>抛开链上标签，谁才是真短端印钞机</h4><p>BLK（管理 USDXX $625 亿＋BUIDL 逾 $29 亿）与 BK（托管 $62.6 万亿）处于零补贴血战的最佳卡位，但相关资产仅占 BLK 总 AUM（$15.49 万亿）的 <b>0.42%</b>，无法驱动母公司估值重塑。若抽离区块链叙事，稳定币发行商的经济学本质就是「高利润短端浮存金（Short-Rate Float）机器」——美股中最接近这一本质、且无须交 50% 渠道过路费的，反而是 <b>IBKR（NII 占 ≥57.5%、税前利润率 78%）</b> 或直接持有 <b>T-Bills / SGOV（实得 98.0%）</b>。</p></div>'
-    +'</div>'
-
     +'<div class="res-4grid">'
-      +'<div class="res-sec"><h4>产业链定位总结与策略衔接</h4><p>把宏观短债扩表转化为美股头寸时，须严分赛道角色：<b>押注链上生态与周期弹性</b>看 <button type="button" class="jump-link" data-jump-research="card-6">归档卡 6</button> 的 HOOD（C 端盈利杠杆）与 COIN（B2B 托管＋渠道收费），<b>CRCL</b> 仅作 1/18 立法生效与高息对冲的事件筹码；<b>纯粹追求高留存短端利率红利</b>，则应直接对照 <b>IBKR</b> 浮存金模型或无估值压缩风险的 <b>1–3M T-Bills / SGOV</b>。</p></div>'
-      +'<div class="res-sec"><h4>核心硬事实座标（截至 2026-12-31）</h4><p>美国财政部官收曲线：1M <b>4.37%</b>、3M <b>4.46%</b>、6M <b>4.66%</b>、2Y <b>4.98%</b>、10Y <b>5.21%</b>、10Y TIPS <b>3.01%</b>（24 年 99.78% 分位）。全市场稳定币流通量 12/23 约 <b>$2,800 亿</b>（较 5 月峰值 $3,227 亿回落），USDT（62.0%）＋USDC（24.8%）合计垄断 <b>86.8%</b>；USDG（0.9%）＋PYUSD（0.8%）合计仅 <b>1.7%</b>。</p></div>'
-      +'<div class="res-sec risk"><h4>50/50 反面风险与潜在反转剧本</h4><p><b>对看空发行商的反面：</b>若 2027/01/18 后美国监管强势挤压离岸 USDT，迫使机构美元大规模回流合规轨道，叠加 2027 年联储继续鹰派加息（每 +100bp 为 CRCL 增厚约 $3.68 亿年化净储备息），USDC 规模与费率弹性可能超预期。<br><b>对高息浮存金替代的反面：</b>若 2027 下半年美国经济硬着陆迫使联储大幅减息，IBKR 净息收入与 T-Bills / SGOV 票息收益将同步收窄。</p></div>'
-      +'<div class="res-sec kill"><h4>2027 四大客观证伪红线（Kill Switch）</h4><p>① <b>合规迁徙验证：</b>1/18 生效后，若 USDC 流通量无法由 $686 亿重上并企稳 <b>$800 亿</b> 以上，合规红利逻辑弱化；<br>② <b>COIN 渠道防线：</b>每季核验 <code>(USDC 收入 − 奖励) ÷ USDC 收入</code>，守稳 <b>60%</b> 为佳，跌穿 <b>55%</b> 即确认补贴战打穿超额利润；<br>③ <b>生息基金抽血：</b>若 BUIDL / USYC 等代币化货基冲破 <b>$100–200 亿</b> 而无息稳定币横盘于 $2,800–3,000 亿，机构正在绕开稳定币直拿票息；<br>④ <b>白标规模门槛：</b>USDG 或 PYUSD 单币突破 <b>$100 亿</b> 前，对 HOOD / PYPL 盈利均无实质弹性。</p></div>'
+      +'<div class="res-sec"><h4>读完怎么用：产业链定位与衔接</h4><p>把整条逻辑落到投资分工上：① <b>想博链上生态与成长弹性</b>，回到 <button type="button" class="jump-link" data-jump-research="card-6">归档卡 6</button> 比较 HOOD（C 端盈利杠杆）与 COIN（B2B 托管＋渠道分成），CRCL 因 62.2% 渠道抽成只作 1/18 立法生效的事件筹码；② <b>纯粹想高留存吃短端高息红利</b>，抽离区块链标签，美股最接近本质的是 <b>IBKR（税前利润率 78%）</b> 或直接持 <b>1–3M T-Bills / SGOV（实得 98.0%）</b>。</p></div>'
+      +'<div class="res-sec"><h4>核心硬座标备忘（截至 2026-12-31）</h4><p>美国财政部官方曲线：1M <b>4.37%</b>、3M <b>4.46%</b>、6M <b>4.66%</b>、2Y <b>4.98%</b>、10Y <b>5.21%</b>、10Y TIPS <b>3.01%</b>（24 年 99.78% 分位）。全市场稳定币 12/23 流通约 <b>$2,800 亿</b>，USDT（62.0%）＋USDC（24.8%）合计垄断 <b>86.8%</b>；USDG（0.9%）＋PYUSD（0.8%）合计仅 <b>1.7%</b>。</p></div>'
+      +'<div class="res-sec risk"><h4>50/50 反面情景（哪些假设会错）</h4><p><b>宏观反面：</b>若 2027 年美国经济降温、财政部放缓发债或日本停止加息，高盛（4.60%）与瑞银（4.75%）预期 10Y 美债回落，高实际利率重力会提前松绑，同时 IBKR 与短债票息收窄。<br><b>赛道反面：</b>若 1/18 后监管强势挤压离岸 USDT 迫使机构资金涌入 USDC，叠加联储继续加息（每 +100bp 为 CRCL 增厚约 $3.68 亿年化净储备息），发行商弹性可能超预期。</p></div>'
+      +'<div class="res-sec kill"><h4>2027 宏观＋赛道双线客观证伪红线</h4><p>① <b>债市重力线：</b>盯紧 <b>10Y 日债 3.005% 前高</b>（突破则美债外资抽血加剧）与 <b>10Y 美债 4.80% / 5.25%</b> 区间突破方向；<br>② <b>合规迁徙线：</b>1/18 生效后，USDC 若无法由 $686 亿重越 <b>$800 亿</b>，合规律令红利弱化；<br>③ <b>COIN 渠道防线：</b>每季核验 <code>(USDC 收入 − 奖励) ÷ USDC 收入</code>，跌穿 <b>55%</b> 即确认补贴内卷打穿超额利润；<br>④ <b>抽血与门槛：</b>代币化货基（BUIDL / USYC）破 <b>$100–200 亿</b> 说明机构绕开无息稳定币；USDG / PYUSD 未破 <b>$100 亿</b> 前对母公司盈利无实质弹性。</p></div>'
     +'</div>';
 
   function renderChainTable(filter){

@@ -582,6 +582,26 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
 .trio-scen.is-hidden{display:none}
 .trio-scen-grid.single{grid-template-columns:1fr}
 /* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
+/* RESEARCH STUDY: STABLECOIN TBILL CHAIN START */
+.ret-bar-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;background:#FCFBF8;margin-bottom:14px}
+.ret-rows{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.ret-row{display:grid;grid-template-columns:205px 1fr 68px;align-items:center;gap:12px}
+@media(max-width:720px){.ret-row{grid-template-columns:1fr;gap:4px}}
+.ret-lbl{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.ret-lbl small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.ret-track{height:22px;background:#ECEAE4;border-radius:6px;overflow:hidden;position:relative}
+.ret-fill{height:100%;border-radius:6px;transition:width .35s ease;min-width:4px}
+.ret-fill.red{background:linear-gradient(90deg,#D25454,#A82E2E)}
+.ret-fill.slate{background:linear-gradient(90deg,#5C7686,#2F4858)}
+.ret-fill.amber{background:linear-gradient(90deg,#E5B55B,#B87B14)}
+.ret-fill.green{background:linear-gradient(90deg,#3C9E78,#157A54)}
+.ret-pct{font-family:"IBM Plex Mono",monospace;font-size:12.8px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+@media(max-width:720px){.ret-pct{text-align:left;font-size:12px}}
+.layer-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--slate-bg);color:var(--slate)}
+.layer-badge.red{background:#FCECEC;color:#A62D2D;border-color:#EBC3C3}
+.layer-badge.amber{background:#FAF3E0;color:#8E6110;border-color:#E5CE94}
+.layer-badge.green{background:var(--green-bg);color:var(--green);border-color:#B7DAC7}
+/* RESEARCH STUDY: STABLECOIN TBILL CHAIN END */
 /* merged Germaine research tables: reflow instead of sideways scroll on phones */
 @media(max-width:680px){
   .res-tbl-wrap{overflow:visible}
@@ -987,7 +1007,7 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
   <!-- ============ RESEARCH ============ -->
   <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
     <div class="res-cat-bar" id="researchCatBar" role="group" aria-label="研究主题筛选">
-      <span class="rc-label">研究目录快筛（共 10 篇）</span>
+      <span class="rc-label">研究目录快筛（共 11 篇）</span>
       <div class="filters">
         <button type="button" class="fbtn" data-rcat="all" aria-pressed="true">全部研究</button>
         <button type="button" class="fbtn" data-rcat="quant" aria-pressed="false">量化实证</button>
@@ -995,6 +1015,9 @@ html[data-hatch-size="medium"] .widget-sub{display:none}
         <button type="button" class="fbtn" data-rcat="stock" aria-pressed="false">个股与赛道拆解</button>
       </div>
     </div>
+    <!-- RESEARCH STUDY: STABLECOIN TBILL CHAIN START -->
+    <article class="res-card res-full" id="researchStablecoinChain" data-rcard="card-7" data-cat="stock" aria-label="美国金融科技新一轮大战：稳定币吸纳美债 T-Bills 全链净利分配与美股真赢家审计"></article>
+    <!-- RESEARCH STUDY: STABLECOIN TBILL CHAIN END -->
     <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST START -->
     <article class="res-card res-full" id="researchLockupStudy" data-rcard="card-5" data-cat="quant" aria-label="14 只明星科技股解禁量价 Python 实证回测"></article>
     <!-- RESEARCH STUDY: IPO LOCKUP BACKTEST END -->
@@ -2679,6 +2702,112 @@ document.addEventListener("click",function(e){
   });
 })();
 /* RESEARCH STUDY: CRYPTO FINTECH TRIO END */
+
+/* RESEARCH STUDY: STABLECOIN TBILL CHAIN START */
+(function(){
+  var host=$("#researchStablecoinChain");
+  if(!host)return;
+
+  var retBars=[
+    {name:"CRCL（发行商核心净余）",sub:"扣 62.2% 分销及日常营运开支，剔除一次性 ARC",pct:0.53,cls:"red",txt:"0.53%"},
+    {name:"FIGR（链上信贷营业利润率）",sub:"主力为 HELOC 放贷撮合，YLDS 规模 $5.04 亿",pct:35.5,cls:"slate",txt:"35.5%"},
+    {name:"BK（托管行税前利润率）",sub:"稳赚 USDC/BUIDL 净费，但总托管 $62.6 万亿纯度极低",pct:40.0,cls:"slate",txt:"40.0%"},
+    {name:"COIN（USDC 扣奖励净留存）",sub:"Q3 总收入 $3.28 亿扣 $1.292 亿客户奖励（GAAP 口径 57.9%）",pct:60.6,cls:"amber",txt:"60.6%"},
+    {name:"IBKR（电子券商税前利润率）",sub:"Q3 NII 逾 $11 亿占营收 ≥57.5%，零 50% 渠道过路费",pct:78.0,cls:"green",txt:"78.0%"},
+    {name:"3M T-Bill / SGOV（直留短债息）",sub:"12/31 3M 息率 4.46% 扣 0.09% 费率 = 4.37%，零股权杀估值",pct:98.0,cls:"green",txt:"98.0%"}
+  ];
+
+  var chainRows=[
+    {grp:"issuer",layer:"发行商对照",badge:"red",sym:"CRCL（USDC）",scale:"流通 $686 亿（12/23，市占 24.8%）；Q3 储备息 $6.576 亿",keep:"扣分销 62.2% 后毛留存 $2.484 亿（37.8%）；再扣日常营运开支仅余 <b>$350 万（0.53%）</b>",risk:"账面 $2.083 亿营业利润靠一次性 $1.818 亿 ARC 预售；Coinbase 协议锁死至 2029 年，且 CFO 已于 12/31 离任"},
+    {grp:"channel",layer:"渠道收租层",badge:"amber",sym:"COIN（Coinbase）",scale:"平台内平均 USDC $220 亿；Q3 USDC 总收入 $3.28 亿（GAAP 行项 $3.07 亿）",keep:"扣销售开支中 $1.292 亿客户奖励后净留 <b>$1.988 亿（60.6%</b>；GAAP 口径 57.9%）",risk:"并非零成本白赚：发行商禁息后补贴抢客战压向渠道（奖励 +16% YoY）；且其余逾七成营收绑定币市周期（Q3 总营收 −35%）"},
+    {grp:"channel",layer:"渠道收租层",badge:"amber",sym:"HOOD（USDG）",scale:"Paxos 联盟币 USDG 流通约 $25 亿（12 月下旬，市占 0.9%）",keep:"联盟结构把绝大部分储备息留给分发方，免背发行商沉重架构",risk:"USDG 市占不足 1%，对母公司盈利贡献微乎其微；HOOD 真正短端息差仍来自传统证券客户现金与融资余额"},
+    {grp:"channel",layer:"渠道收租层",badge:"amber",sym:"PYPL（PYUSD）",scale:"Paxos 托管发行 PYUSD 流通约 $25 亿（12 月下旬，市占 0.8%）",keep:"白标协议留存较高渠道息差，配合自身支付生态导流",risk:"规模与 USDG 合计仅占全市场 1.7%，远未跨过 $100 亿盈利弹性门槛，且需向持币用户发放补贴维系留存"},
+    {grp:"infra",layer:"卖水人层",badge:"",sym:"BLK（贝莱德）",scale:"管理 USDXX $625 亿（占 USDC 储备 84.5%）＋ BUIDL 逾 $29 亿（6 条公链）",keep:"无论哪只合规币胜出都稳收净管理费，零渠道补贴血战，另持 Circle 少数股权",risk:"<b>纯度极低：</b>截至 2026/09/30 总 AUM 达 $15.49 万亿，USDXX＋BUIDL 合计 $654 亿仅占 <b>0.42%</b>，对 EPS 拉动极微"},
+    {grp:"infra",layer:"卖水人层",badge:"",sym:"BK（纽约梅隆）",scale:"USDC 核心托管与铸赎通道＋BUIDL 托管行＋美国财政部代理",keep:"Q2 2026 税前营运利润率 <b>40.0%</b>、ROTCE 31%，稳收机构级清算与托管净费",risk:"<b>纯度极低：</b>截至 Q2 2026 总托管与行政管理资产（AUC/A）达 $62.6 万亿，稳定币仅作长线增量期权"},
+    {grp:"bank",layer:"银行与 RWA",badge:"",sym:"JPM（Kinexys / JPMD）",scale:"机构私有链日清算＋Base 公链 JPMD 试点约 100 万枚（11 月）",keep:"制度红利：银行代币化存款不受 GENIUS Act 稳定币禁息约束，保留保险框架与放贷息差",risk:"公链 JPMD 仅处极早期白名单试点，本质是传统大行防止企业活期存款流失的防御基建，而非新增暴利引擎"},
+    {grp:"bank",layer:"银行与 RWA",badge:"",sym:"FIGR（YLDS）",scale:"SEC 注册生息证券 YLDS 流通 $5.04 亿（较 3 月 $5.98 亿回落）",keep:"绕开支付稳定币禁息红线；Q3 2026 净营收 $2.87 亿（+83.6% YoY）、营业利润率 <b>35.5%</b>",risk:"盈利核心为链上房屋净值信贷（HELOC）放贷撮合（$58 亿放款量），本质属非银信贷平台而非纯短债储备收息股"},
+    {grp:"float",layer:"高净留存替代",badge:"green",sym:"IBKR（盈透证券）",scale:"全球自动化电子券商客户现金与融资浮存金池",keep:"Q3 2026 GAAP 净营收 $19.14 亿，NII 逾 <b>$11 亿（≥57.5%</b>，+19% YoY），税前利润率 <b>78.0%</b>",risk:"非无风险印钞机：大额客户闲置现金须付基准减点差利息，一旦联储重启减息周期 NII 将直接回吐，并带股权估值波动"},
+    {grp:"float",layer:"高净留存替代",badge:"green",sym:"直买 T-Bills / SGOV",scale:"12/31 官方曲线 1M 4.37% / 3M 4.46% / 6M 4.66%；SGOV 价差 0.01%",keep:"扣 SGOV 0.09% 费率后直留 3M 短债 <b>98.0%</b> 收益（约 4.37%）；12/29 30 日 SEC 息率 4.04% 正随加息重定价",risk:"仅赚取无风险短端票息，无股权重估弹性；非美籍免 30% 预扣税须按直债或券商 QII 认定口径核实"}
+  ];
+
+  var barsHtml=retBars.map(function(b){
+    var w=Math.max(2,Math.min(100,b.pct));
+    return '<div class="ret-row">'
+      +'<div class="ret-lbl">'+b.name+'<small>'+b.sub+'</small></div>'
+      +'<div class="ret-track"><div class="ret-fill '+b.cls+'" style="width:'+w+'%"></div></div>'
+      +'<div class="ret-pct">'+b.txt+'</div>'
+      +'</div>';
+  }).join("");
+
+  host.innerHTML=''
+    +'<div class="res-verify verified">SEC 10-Q / 8-K 取证审计 · 财政部原始曲线复核<span>数据源：美国财政部 2026-12-31 曲线、COIN / CRCL / IBKR / BLK Q3 2026 财报、BK Q2 2026、Tracee / DefiLlama 12 月末 · 归档日期 2027-01-02</span></div>'
+    +'<div class="res-head"><h3>美国金融科技新一轮大战：稳定币吸纳美债 T-Bills 全链净利分配与美股真赢家审计</h3><span class="pill green">归档卡 7 · 个股与赛道拆解</span></div>'
+    +'<p class="res-lead"><b>核心结论前置（<button type="button" class="jump-link" data-jump-research="card-6">承接归档卡 6</button>）：</b>「美国借稳定币吸纳海量短期国库券 T-Bills」的宏观方向属实——截至 2026/12/31，10 年期名义美债升至 <b>5.21%</b>、10Y TIPS 实际利率达 <b>3.01%</b>（2003 年以来 99.78% 分位）、短债占比推升至 <b>22.4%</b>，叠加 <b>2027/01/18《GENIUS Act》生效</b>，合规律令正把稳定币锁定为 93 天以内短债的结构性买家。但落到美股投资，必须先打破一个核心幻觉：<b>美股公开市场并不存在「高纯度＋吃净 100% 稳定币底货美债息」的上市公司</b>。全球唯一几乎吃净稳定币短债暴利的霸主 <b>Tether（USDT，市占 62.0%，持仓 $1,323 亿美债，全球第 19 大持有方）</b> 及其美国境内部署 USAT、托管行 Cantor Fitzgerald <b>全为私人公司</b>；美股所有参与者均受困于<b>「业务纯度 × 净留存率 × 周期噪音」不可能三角</b>。</p>'
+
+    +'<div class="res-stat-grid">'
+      +'<div class="res-stat accent"><div class="rs-k">美国短债与实际利率座标</div><div class="rs-v">3.01% <small>10Y TIPS</small></div><div class="rs-sub">12/31 官收 10Y <b>5.21%</b> · 3M T-Bill <b>4.46%</b> · T-Bills 占比 <b>22.4%</b> · 实际利率占名义达 57.8%</div></div>'
+      +'<div class="res-stat warn"><div class="rs-k">私人霸主 Tether（美股买不到）</div><div class="rs-v">$1,323 亿 <small>美债敞口</small></div><div class="rs-sub">12 月市占 <b>62.0%</b> · 全球第 19 大美债持有方 · 2026 Q2 / Q3 营运利润各约 $15 亿（非上市）</div></div>'
+      +'<div class="res-stat"><div class="rs-k">COIN 扣奖励后 USDC 净留存</div><div class="rs-v">60.6% <small>$1.988 亿</small></div><div class="rs-sub">Q3 总 USDC 收入 $3.28 亿（GAAP 行项 $3.07 亿）· 扣 <b>$1.292 亿</b> 客户奖励（+16% YoY）</div></div>'
+      +'<div class="res-stat accent"><div class="rs-k">美股高净留存短端息差对照</div><div class="rs-v">78% / 98% <small>IBKR / SGOV</small></div><div class="rs-sub">IBKR NII 占营收 <b>≥57.5%</b>、税前利润率 <b>78%</b> · SGOV 扣 0.09% 费率直留 3M 短债 <b>98.0%</b></div></div>'
+    +'</div>'
+
+    +'<div class="res-subhead"><h4>一、短端利率与稳定币底层价值转化效率对照（跨层实证）</h4><span>经 Python 复核 Q2 / Q3 2026 财报与 12/31 财政部曲线 · 直观拆解「谁真留住净利润」</span></div>'
+    +'<div class="ret-bar-box">'
+      +'<div class="ret-rows" role="img" aria-label="美股稳定币与短端利率全链利润留存率对照：CRCL 核心净余 0.53%，FIGR 营业利润率 35.5%，BK 税前利润率 40.0%，COIN 扣奖励净留存 60.6%，IBKR 税前利润率 78.0%，SGOV 直接留存短债息 98.0%">'+barsHtml+'</div>'
+      +'<p class="footnote">口径审视提示：各层商业模式口径不同——CRCL 与 COIN 为 USDC 储备息实际净留存比例，FIGR、BK 与 IBKR 为公司级营业或税前利润率，SGOV 为 3 个月短债扣费后净票息留存率；上图仅用于剥离表层叙事、横向对比资本转化效率与渠道漏水幅度，不可机械划等号。</p>'
+    +'</div>'
+
+    +'<div class="res-filter-bar">'
+      +'<div class="res-subhead" style="margin:0;border:none;padding:0"><h4>二、美股稳定币与短债利润链 5 层全量审计（10 组标的 / 工具）</h4><span>穿透「链上标签」，逐项核对底货规模、净留存与 50/50 短板</span></div>'
+      +'<div class="filters" id="tbillChainFilters">'
+        +'<button type="button" class="fbtn" data-tc="all" aria-pressed="true">全部层级（10）</button>'
+        +'<button type="button" class="fbtn" data-tc="issuer" aria-pressed="false">发行商对照</button>'
+        +'<button type="button" class="fbtn" data-tc="channel" aria-pressed="false">渠道收租层</button>'
+        +'<button type="button" class="fbtn" data-tc="infra" aria-pressed="false">资管托管卖水人</button>'
+        +'<button type="button" class="fbtn" data-tc="bank" aria-pressed="false">银行与 RWA</button>'
+        +'<button type="button" class="fbtn" data-tc="float" aria-pressed="false">高净留存替代</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="res-tbl-wrap"><table class="res-tbl"><thead><tr>'
+      +'<th>产业链层级</th><th>标的 / 工具</th><th>稳定币或短端底层规模</th><th>已核实盈利留存与纯度</th><th>核心结构性短板（50/50 反面）</th>'
+      +'</tr></thead><tbody id="tbillChainBody"></tbody></table></div>'
+
+    +'<div class="res-subhead"><h4>三、三大破框洞察：宏观政策闭环、渠道隐性失血与纯度悖论</h4><span>二阶效应 × 取证会计 × 非对称替代视角</span></div>'
+    +'<div class="res-dir-grid">'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 1 · 宏观发债与立法闭环</span><h4>为何美国政府必须借稳定币吞短债</h4><p>美国约 <b>$2 万亿</b> 年度赤字（ACM 期限溢价 0.71%）、AI 资本开支潮（$7,300–7,900 亿）争抢储蓄，加上日本央行加息至 <b>1.50%</b> 叠加扩财政推高 10Y 日债至 <b>2.73%–3.005%</b> 抽走美债外资边际买盘，令长端美债难下。财政部转向狂发短期国库券（占比升至 <b>22.4%</b>），而《GENIUS Act》强制合规稳定币 100% 配置现金与 93 日内短债，等于为美国短债引入全球化、零财政补贴的私人承接池。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 2 · 渠道端并非零成本白赚</span><h4>COIN 60.6% 留存真相与补贴内卷</h4><p>市场常误以为 Coinbase 拿走一半 USDC 息差就是纯利。取证 Q3 2026 财报发现：《GENIUS Act》禁止<b>发行商</b>向持币人付息后，抢客补贴压力全数转嫁至<b>分销商</b>。Coinbase 单季在销售开支中派发 <b>$1.292 亿</b> 客户 USDC 奖励（+16% YoY），实际净留存压降至 <b>60.6%</b>（GAAP 口径 57.9%）；且其余逾七成营收仍受币市现货萎缩拖累（总营收 −35%）。同层 HOOD（USDG 0.9%）与 PYPL（PYUSD 0.8%）体量尚小，未具利润弹性。</p></div>'
+      +'<div class="res-dir-box"><span class="rd-tag">拆解 3 · 卖水人悖论 vs 券商浮存金</span><h4>抛开链上标签，谁才是真短端印钞机</h4><p>BLK（管理 USDXX $625 亿＋BUIDL 逾 $29 亿）与 BK（托管 $62.6 万亿）处于零补贴血战的最佳卡位，但相关资产仅占 BLK 总 AUM（$15.49 万亿）的 <b>0.42%</b>，无法驱动母公司估值重塑。若抽离区块链叙事，稳定币发行商的经济学本质就是「高利润短端浮存金（Short-Rate Float）机器」——美股中最接近这一本质、且无须交 50% 渠道过路费的，反而是 <b>IBKR（NII 占 ≥57.5%、税前利润率 78%）</b> 或直接持有 <b>T-Bills / SGOV（实得 98.0%）</b>。</p></div>'
+    +'</div>'
+
+    +'<div class="res-4grid">'
+      +'<div class="res-sec"><h4>产业链定位总结与策略衔接</h4><p>把宏观短债扩表转化为美股头寸时，须严分赛道角色：<b>押注链上生态与周期弹性</b>看 <button type="button" class="jump-link" data-jump-research="card-6">归档卡 6</button> 的 HOOD（C 端盈利杠杆）与 COIN（B2B 托管＋渠道收费），<b>CRCL</b> 仅作 1/18 立法生效与高息对冲的事件筹码；<b>纯粹追求高留存短端利率红利</b>，则应直接对照 <b>IBKR</b> 浮存金模型或无估值压缩风险的 <b>1–3M T-Bills / SGOV</b>。</p></div>'
+      +'<div class="res-sec"><h4>核心硬事实座标（截至 2026-12-31）</h4><p>美国财政部官收曲线：1M <b>4.37%</b>、3M <b>4.46%</b>、6M <b>4.66%</b>、2Y <b>4.98%</b>、10Y <b>5.21%</b>、10Y TIPS <b>3.01%</b>（24 年 99.78% 分位）。全市场稳定币流通量 12/23 约 <b>$2,800 亿</b>（较 5 月峰值 $3,227 亿回落），USDT（62.0%）＋USDC（24.8%）合计垄断 <b>86.8%</b>；USDG（0.9%）＋PYUSD（0.8%）合计仅 <b>1.7%</b>。</p></div>'
+      +'<div class="res-sec risk"><h4>50/50 反面风险与潜在反转剧本</h4><p><b>对看空发行商的反面：</b>若 2027/01/18 后美国监管强势挤压离岸 USDT，迫使机构美元大规模回流合规轨道，叠加 2027 年联储继续鹰派加息（每 +100bp 为 CRCL 增厚约 $3.68 亿年化净储备息），USDC 规模与费率弹性可能超预期。<br><b>对高息浮存金替代的反面：</b>若 2027 下半年美国经济硬着陆迫使联储大幅减息，IBKR 净息收入与 T-Bills / SGOV 票息收益将同步收窄。</p></div>'
+      +'<div class="res-sec kill"><h4>2027 四大客观证伪红线（Kill Switch）</h4><p>① <b>合规迁徙验证：</b>1/18 生效后，若 USDC 流通量无法由 $686 亿重上并企稳 <b>$800 亿</b> 以上，合规红利逻辑弱化；<br>② <b>COIN 渠道防线：</b>每季核验 <code>(USDC 收入 − 奖励) ÷ USDC 收入</code>，守稳 <b>60%</b> 为佳，跌穿 <b>55%</b> 即确认补贴战打穿超额利润；<br>③ <b>生息基金抽血：</b>若 BUIDL / USYC 等代币化货基冲破 <b>$100–200 亿</b> 而无息稳定币横盘于 $2,800–3,000 亿，机构正在绕开稳定币直拿票息；<br>④ <b>白标规模门槛：</b>USDG 或 PYUSD 单币突破 <b>$100 亿</b> 前，对 HOOD / PYPL 盈利均无实质弹性。</p></div>'
+    +'</div>';
+
+  function renderChainTable(filter){
+    var rows=chainRows.filter(function(r){return filter==="all"||r.grp===filter;});
+    $("#tbillChainBody").innerHTML=rows.map(function(r){
+      var rowCls=r.grp==="issuer"?"hl-peak":(r.grp==="float"?"hl-row":"");
+      return '<tr class="'+rowCls+'">'
+        +'<td><span class="layer-badge '+r.badge+'">'+r.layer+'</span></td>'
+        +'<td class="mono wrap"><b>'+r.sym+'</b></td>'
+        +'<td class="wrap" style="font-size:12px">'+r.scale+'</td>'
+        +'<td class="wrap" style="font-size:12px">'+r.keep+'</td>'
+        +'<td class="wrap mut" style="font-size:12px">'+r.risk+'</td>'
+        +'</tr>';
+    }).join("");
+  }
+  renderChainTable("all");
+  $$("#tbillChainFilters .fbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      $$("#tbillChainFilters .fbtn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      renderChainTable(btn.dataset.tc);
+    });
+  });
+})();
+/* RESEARCH STUDY: STABLECOIN TBILL CHAIN END */
 
 /* AUTO MARKET HYDRATION START */
 (function(){
